@@ -7,3 +7,6 @@ storybook-static/
 .env.*
 .DS_Store
 *.log
+dist-playground/
+test-results/
+playwright-report/

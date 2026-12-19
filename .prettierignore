@@ -1,0 +1,6 @@
+dist
+dist-playground
+package-lock.json
+.kiro
+playwright-report
+test-results

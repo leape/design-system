@@ -74,7 +74,7 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 #### Acceptance Criteria
 
 1. THE DS SHALL Motion-Tokens für Dauer (`fast`, `moderate`, `slow`), Kurven (`standard`, `spring`) und Distanzen für Einblenden bereitstellen
-2. THE DS SHALL Mikroanimationen der Komponenten (Hover, Drücken, Öffnen/Schließen von Dialog, Sheet, Toast, Wechsel bei Tabs/Segment) ausschließlich über diese Tokens umsetzen
+2. THE DS SHALL Mikroanimationen der Komponenten (Hover, Drücken, Öffnen/Schließen von Dialog, Sheet, Toast, Wechsel bei SegmentedControl) ausschließlich über diese Tokens umsetzen
 3. THE DS SHALL drei Bewegungsstufen über `data-motion="full|reduced|off"` am Wurzelelement unterstützen: `full` alle Animationen; `reduced` kurze Ein- und Ausblendungen ohne Bewegung im Raum, ohne Federn und Skalierung; `off` keine Animationen
 4. WHILE kein `data-motion` gesetzt ist, THE DS SHALL `prefers-reduced-motion: reduce` als `reduced` und sonst `full` behandeln
 5. THE DS SHALL das Setzen von `data-motion` dem Produkt überlassen; ob ein Produkt `full` trotz Systemeinstellung erlaubt, ist eine Produktentscheidung
@@ -87,8 +87,8 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 
 #### Acceptance Criteria
 
-1. THE DS SHALL in v0.1 folgende Komponenten bereitstellen: Button, IconButton, Input, Textarea, Label, Pill (umschaltbar, mit Akzent), Switch, RadioGroup, Select, Tabs, SegmentedControl, TabBar (untere Navigation), Dialog, Sheet (von unten), Toast, Card, Collapsible, VisuallyHidden
-2. THE DS SHALL interaktive Komponenten auf Radix-Primitives aufbauen, wo Radix eine passende Primitive hat (Dialog, Select, Switch, RadioGroup, Tabs, Toggle, ToggleGroup, Collapsible, Toast, VisuallyHidden)
+1. THE DS SHALL in v0.1 folgende Komponenten bereitstellen: Button, IconButton, Input, Textarea, Label, Pill (umschaltbar, mit Akzent), Switch, RadioGroup, SegmentedControl, TabBar (untere Navigation), Dialog, Sheet (von unten), Toast, Card, VisuallyHidden
+2. THE DS SHALL interaktive Komponenten auf Radix-Primitives aufbauen, wo Radix eine passende Primitive hat (Dialog, Switch, RadioGroup, Toggle, ToggleGroup, Toast, VisuallyHidden, Label, Slot)
 3. THE DS SHALL für jede Komponente die Zustände Standard, Hover, Fokus, Gedrückt, Ausgewählt (falls zutreffend) und Deaktiviert gestalten
 4. THE DS SHALL Varianten sparsam halten (z. B. Button: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`; Größen `sm`, `md`, `lg`, `icon`)
 5. THE DS SHALL bei Pill die Stile `outline` (Rahmen in Akzentfarbe) und `filled` (Fläche in Akzentfarbe) anbieten, sowie den Zustand `pressed` über `aria-pressed`
@@ -103,7 +103,7 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 
 1. THE DS SHALL WCAG 2.2 AA als Zielniveau für alle Komponenten anstreben
 2. THE DS SHALL alle Komponenten per Tastatur bedienbar machen und Rollen, Zustände und Bezeichnungen korrekt auszeichnen
-3. THE DS SHALL Informationen nie nur über Farbe vermitteln; ausgewählte Pills und Tabs haben neben der Farbe ein zweites Merkmal (Füllung, Gewicht oder Markierung)
+3. THE DS SHALL Informationen nie nur über Farbe vermitteln; ausgewählte Pills, Segmente und TabBar-Einträge haben neben der Farbe ein zweites Merkmal (Füllung, Gewicht oder Markierung)
 4. THE DS SHALL Textvergrößerung bis 200 % ohne abgeschnittene Inhalte unterstützen (Größen in `rem`, keine festen Höhen für Text)
 5. THE DS SHALL jede Komponente mit einem automatisierten axe-Test im Playground prüfen
 
@@ -149,6 +149,7 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 - Datenvisualisierung und Diagramme
 - Layout-Komponenten für Seiten und Raster
 - Veröffentlichung in einer npm-Registry (vorerst Git-Tags)
+- Tabs, Select, Collapsible (kommen bei Bedarf)
 
 ## Entschieden
 

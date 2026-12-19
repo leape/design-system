@@ -1,0 +1,62 @@
+/*
+ * Motion tokens and motion levels.
+ *
+ * Duration, easing and reveal values are taken from the MDK by Tobias Oberpaul
+ * (@tobiasoberpaul/mdk 0.6.0, MIT); see licenses/MDK-NOTICE.md for the mapping.
+ *
+ * Levels via data-motion on the root element:
+ *   full     all animations (no rule needed; also overrides the system setting)
+ *   reduced  short fades only: no movement in space, no springs, no scaling
+ *   off      no animations
+ * Without data-motion, prefers-reduced-motion: reduce counts as reduced.
+ * src/motion.ts (motionLevel, useMotionLevel) resolves the same way.
+ */
+:root {
+  --ds-duration-fast: 160ms;
+  --ds-duration-moderate: 280ms;
+  --ds-duration-slow: 420ms;
+  --ds-ease-standard: cubic-bezier(0.42, 0, 0.58, 1);
+  --ds-ease-spring: linear(0, 0.13 8%, 0.38 20%, 0.7 37%, 0.91 53%, 1.035 72%, 1.025 83%, 1 100%);
+  --ds-reveal-distance: 0.75rem;
+  --ds-reveal-blur: 7px;
+  --ds-reveal-scale: 0.96;
+  --ds-stagger: 40ms;
+  /* Multiplier for durations of spatial transitions (indicators, slides); 0 disables them */
+  --ds-motion-space: 1;
+}
+
+/* Browsers without linear(): cubic curve with a slight overshoot */
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ds-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  }
+}
+
+/* reduced: set explicitly … */
+:root[data-motion='reduced'] {
+  --ds-reveal-distance: 0;
+  --ds-reveal-blur: 0px;
+  --ds-reveal-scale: 1;
+  --ds-ease-spring: var(--ds-ease-standard);
+  --ds-motion-space: 0;
+}
+
+/* … or from the system setting while the product sets nothing */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --ds-reveal-distance: 0;
+    --ds-reveal-blur: 0px;
+    --ds-reveal-scale: 1;
+    --ds-ease-spring: var(--ds-ease-standard);
+    --ds-motion-space: 0;
+  }
+}
+
+/* off: no animations */
+:root[data-motion='off'] {
+  --ds-duration-fast: 0ms;
+  --ds-duration-moderate: 0ms;
+  --ds-duration-slow: 0ms;
+  --ds-stagger: 0ms;
+  --ds-motion-space: 0;
+}

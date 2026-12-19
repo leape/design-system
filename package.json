@@ -1,0 +1,85 @@
+{
+  "name": "@leape/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A small, reusable design system for personal web apps: tokens and React components on Radix primitives, plain CSS.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "styles",
+    "licenses",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    "./ui/*": {
+      "types": "./dist/ui/*.d.ts",
+      "import": "./dist/ui/*.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.js"
+    },
+    "./styles/tokens.css": "./styles/tokens.css",
+    "./styles/components.css": "./styles/components.css"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "playground:dev": "vite",
+    "playground:build": "vite build",
+    "playground:preview": "vite preview --port 4173 --strictPort",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run playground:build && npm run test:e2e",
+    "release": "node scripts/release.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "1.3.6",
+    "@radix-ui/react-label": "2.1.21",
+    "@radix-ui/react-radio-group": "1.5.6",
+    "@radix-ui/react-slot": "1.5.4",
+    "@radix-ui/react-switch": "1.4.6",
+    "@radix-ui/react-toast": "1.3.6",
+    "@radix-ui/react-toggle": "1.2.5",
+    "@radix-ui/react-toggle-group": "1.2.6",
+    "@radix-ui/react-visually-hidden": "1.2.17"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

@@ -16,7 +16,7 @@ Es gibt kein Tailwind, keine CSS-in-JS-Bibliothek und keine Laufzeit-Styles. Pro
 flowchart LR
   subgraph DS["@leape/design-system"]
     T[Tokens: neutral, semantisch]
-    C[Komponenten: Button, Pill, Tabs, TabBar, Sheet …]
+    C[Komponenten: Button, Pill, SegmentedControl, TabBar, Sheet …]
     M[Motion-Tokens + motionLevel]
   end
   subgraph P["Produkt (z. B. Tides)"]
@@ -40,24 +40,39 @@ flowchart LR
 
 ```
 design-system/
-  package.json                 # "@leape/design-system", exports, peerDependencies
+  package.json  package-lock.json  .npmrc   # "@leape/design-system", exports, peerDependencies, save-exact
+  tsconfig.json  tsconfig.build.json
+  eslint.config.js  .prettierrc.json  .prettierignore
+  vitest.config.ts  vite.config.ts  playwright.config.ts
+  .github/workflows/ci.yml
   src/
-    ui/
-      button.tsx  icon-button.tsx  input.tsx  textarea.tsx  label.tsx
-      pill.tsx  switch.tsx  radio-group.tsx  select.tsx
-      tabs.tsx  segmented-control.tsx  tab-bar.tsx
-      dialog.tsx  sheet.tsx  toast.tsx  card.tsx  collapsible.tsx  visually-hidden.tsx
+    lib/                       # gemeinsame Hilfen: cx.ts, tone.ts, dev.ts, scroll-lock.ts, modal.tsx
     motion.ts                  # motionLevel(), useMotionLevel()
-    utils.ts                   # cx(), Slot-Hilfen
+    ui/                        # ein Modul je Komponente
+      button.tsx  icon-button.tsx  input.tsx  textarea.tsx  label.tsx  card.tsx  visually-hidden.tsx
+      pill.tsx  switch.tsx  radio-group.tsx  segmented-control.tsx  tab-bar.tsx
+      dialog.tsx  sheet.tsx  toast.tsx
   styles/
-    tokens.css                 # Grundwerte + semantische Tokens + Motion
-    components.css             # @import "./tokens.css" + ds-* Komponenten
+    tokens.css                 # @import tokens/base.css, semantic.css, motion.css
+    tokens/
+      base.css                 # Grundwerte: Zink- und Rot-Skala, Typo, Abstände, Radien
+      semantic.css             # semantische Tokens hell/dunkel, Akzent, Fokus, Höhen, Safe-Area
+      motion.css               # Motion-Tokens (MDK) + Bewegungsstufen
+    components.css             # @import tokens.css, components/_shared.css, eine Zeile je Komponente
+    components/
+      _shared.css              # Overlay, Scroll-Sperre, Keyframes
+      <komponente>.css         # eine Datei je Komponente
   playground/                  # Vite-App, nicht im Paket
-    index.html  main.tsx  pages/*.tsx  csp.html
-  tests/                       # Vitest + Testing Library + axe, Kontrast-Test
+    index.html  csp.html  main.tsx  csp.tsx  registry.ts  toolbar.tsx  playground.css  vite-env.d.ts
+    pages/<komponente>.tsx  pages/accent.tsx  pages/fixtures.tsx
+  tests/
+    setup.ts  tokens/contrast.test.ts  motion.test.ts  ui/<komponente>.test.tsx
+    e2e/                       # Playwright gegen den gebauten Playground: csp, a11y, overlays, text-zoom, accent
+  docs/components/<komponente>.md
   licenses/ LICENSE  SHADCN-LICENSE  MDK-NOTICE.md
-  dist/                        # gebaut, im Release-Tag enthalten
-  CHANGELOG.md
+  scripts/ clean.mjs  release.mjs
+  dist/                        # gebaut, nur im Release-Commit enthalten
+  CHANGELOG.md  README.md
 ```
 
 ### Exporte
@@ -171,15 +186,12 @@ export function useMotionLevel(): MotionLevel;                              // r
 | Pill | Radix Toggle | `pressed`, `onPressedChange`, `appearance: 'outline' \| 'filled'`, `tone` | ja |
 | Switch | Radix Switch | – | – |
 | RadioGroup | Radix RadioGroup | – | – |
-| Select | Radix Select | – | – |
-| Tabs | Radix Tabs | – | – |
 | SegmentedControl | Radix ToggleGroup (single) | `value`, `onValueChange`, `items` | – |
 | TabBar | `nav` + Liste | `items: { id, label, icon?, href? }[]`, `activeId`, `asChild` für Links | – |
 | Dialog | Radix Dialog | – | – |
 | Sheet | Radix Dialog | `side: 'bottom'` (v0.1 nur unten) | – |
 | Toast | Radix Toast | `duration`, `action` | – |
 | Card | `div` | – | – |
-| Collapsible | Radix Collapsible | – | – |
 | VisuallyHidden | Radix VisuallyHidden | – | – |
 
 - **Pill:** Höhe `--ds-control-md`, Radius `--ds-radius-full`, Breite nach Inhalt. `outline`: Rahmen 1,5 px in `--ds-tone`, Hintergrund `--background`; bei `pressed` gefüllt mit `--ds-tone`, Text `--ds-tone-foreground`. `filled`: immer gefüllt, `pressed` zusätzlich mit Häkchen bzw. stärkerem Gewicht (Requirement 6.3). Die Prop `tone` setzt nur `style={{ '--ds-tone': …, '--ds-tone-foreground': … }}`.
@@ -190,12 +202,13 @@ export function useMotionLevel(): MotionLevel;                              // r
 ### CSS-Konventionen
 
 - Klassen: `ds-<komponente>`, Varianten `ds-<komponente>--<variante>`, Teile `ds-<komponente>-<teil>`. Zustände über Attribute (`[data-state]`, `[aria-pressed]`, `[aria-current]`).
-- Basis-Selektoren in `:where()`, damit Produkt-Regeln mit einer Klasse gewinnen (Requirement 1.4).
+- Jede Regel hat genau die Spezifität einer Klasse: Basis `.ds-x`, Varianten, Zustände und Teile innerhalb von `:where()` (siehe D6), damit später geladene Produkt-Regeln mit einer Klasse gewinnen (Requirement 1.4).
 - Keine Schatten außer `0 1px 2px` für schwebende Elemente; Trennung über `--border`.
 
 ### CSP (Requirement 7)
 
-- Die Scroll-Sperre von Radix Dialog (`react-remove-scroll`) fügt ein `<style>`-Element ein. Task 3 prüft das unter strikter CSP. Erwarteter Ausweg: eigene Scroll-Sperre über eine Klasse `ds-scroll-locked` auf `html` (`overflow: hidden`, `overscroll-behavior: none`) und Radix mit `modal` plus deaktivierter interner Sperre, falls die Version das erlaubt; sonst Dokumentation der Lockerung `style-src 'self' 'unsafe-inline'`.
+- Die Scroll-Sperre von Radix Dialog (`react-remove-scroll`) fügt ein `<style>`-Element ein. Geprüft in `@radix-ui/react-dialog@1.3.6`: `RemoveScroll` wird nur innerhalb von `Dialog.Overlay` gerendert; dessen `react-style-singleton` ruft `document.createElement('style')` auf und wird von `style-src 'self'` blockiert.
+- **Entscheidung (D5):** Das DS rendert `Dialog.Overlay` nie. Dialog und Sheet rendern ein eigenes Overlay `<div class="ds-overlay">` als direktes Kind von `Dialog.Portal` und eine eigene, referenzgezählte Scroll-Sperre, die die Klasse `ds-scroll-locked` auf `html` setzt (`overflow: hidden`, `overscroll-behavior: none`). Eine Lockerung der CSP ist nicht nötig. Einschränkung: iOS Safari kann die Seite dahinter weiterhin federn lassen; für v0.1 akzeptiert. Stil-Zuweisungen über das CSSOM (`element.style.x = …`, React-Prop `style`) sind unter `style-src 'self'` erlaubt.
 - `playground/csp.html` setzt die CSP der Produkte (`default-src 'self'; script-src 'self'; style-src 'self'`) und rendert alle Komponenten; der E2E-Test bricht bei CSP-Verletzungen ab.
 
 ## Data Models
@@ -206,7 +219,7 @@ Keine. Das DS speichert nichts.
 
 ### Property 1: Kontrast der semantischen Paare
 
-*For any* Paar aus Vorder- und Hintergrund-Token (z. B. `foreground`/`background`, `muted-foreground`/`muted`, `primary-foreground`/`primary`) in Hell und Dunkel ist der Kontrast mindestens 4,5 : 1; `ring` und `border` gegenüber `background` mindestens 3 : 1.
+*For any* Paar aus Vorder- und Hintergrund-Token (z. B. `foreground`/`background`, `muted-foreground`/`muted`, `primary-foreground`/`primary`) in Hell und Dunkel ist der Kontrast mindestens 4,5 : 1; `ring` und `input` gegenüber `background` mindestens 3 : 1. `border` ist dekorativ und wird nicht geprüft (siehe D9).
 **Validates: Requirements 2.5, 6.1**
 
 ### Property 2: Akzent ändert nur Akzent
@@ -226,7 +239,37 @@ Komponenten werfen keine Fehler zur Laufzeit. Fehlende Pflicht-Props (z. B. `lab
 ## Testing Strategy
 
 - **Unit (Vitest, Testing Library):** Rendering, Props, Zustände, Tastaturbedienung je Komponente.
-- **axe:** jede Komponente in Hell und Dunkel.
-- **Kontrast-Test:** liest `tokens.css`, berechnet Kontraste der definierten Paare (Property 1).
+- **axe:** jede Komponente in Hell und Dunkel, per Playwright im gebauten Playground (siehe D13).
+- **Kontrast-Test:** liest `styles/tokens/base.css` und `styles/tokens/semantic.css`, berechnet Kontraste der definierten Paare (Property 1, Paare siehe D9).
 - **Motion-Test:** Property 3 mit gemocktem `matchMedia`.
 - **E2E (Playwright, Playground):** CSP-Seite ohne Verstöße, Sheet und Dialog auf Mobile-Viewport, 200 % Textgröße.
+
+## Abweichungen und Entscheidungen (Umsetzung v0.1)
+
+Bei Planung und Umsetzung von v0.1 getroffene Entscheidungen. Wo sie vom Text oben abweichen, gelten sie.
+
+| # | Entscheidung | Grund |
+|---|---|---|
+| D1 | **Umfang (Entscheidung der Nutzerin):** Tabs, Select und Collapsible entfallen in v0.1 („kommen bei Bedarf“). v0.1 = Button, IconButton, Input, Textarea, Label, Pill, Switch, RadioGroup, SegmentedControl, TabBar, Dialog, Sheet, Toast, Card, VisuallyHidden (15). | Das DS bleibt schlank. Spätere Ergänzung = neue Dateien + eine `@import`-Zeile, sonst nichts. |
+| D2 | **TypeScript 6.0.3** statt der neuesten 7.1.2. | `typescript-eslint@8.76.0` verlangt `typescript >=4.8.4 <6.1.0`. |
+| D3 | **`@playwright/test` 1.66.0** statt 1.66.1. | 1.66.0 nutzt `chromium_headless_shell-1259`, das lokal bereits vorhanden ist; kein Browser-Download nötig. |
+| D4 | **Radix als Einzelpakete** (`@radix-ui/react-*`) statt Meta-Paket `radix-ui`. | Nur neun Primitives nötig; kleinere, explizite Abhängigkeitsliste. |
+| D5 | **Scroll-Sperre / CSP:** `Dialog.Overlay` wird nie gerendert (dort steckt `react-remove-scroll`, das ein `<style>` einfügt). Eigenes Overlay `<div class="ds-overlay">` direkt in `Dialog.Portal` und eigene referenzgezählte Sperre über `ds-scroll-locked` auf `html`. Keine CSP-Lockerung. Einschränkung: Federn der Seite in iOS Safari bleibt möglich. Siehe Abschnitt CSP. | Requirement 7.2, 7.3. |
+| D6 | **Spezifität:** jede DS-Regel hat genau eine Klasse Spezifität: Basis `.ds-x`, Varianten, Zustände und Teile in `:where()` angehängt (`.ds-button:where(.ds-button--ghost)`, `.ds-pill:where([aria-pressed="true"])`). Reines `:where(.ds-x)` (Spezifität 0) wird nicht verwendet. | Eine später geladene Produkt-Regel mit einer Klasse gewinnt (Requirement 1.4), Element-Resets im Produkt (`button {…}`) löschen die DS-Stile aber nicht. |
+| D7 | **Token-Ebenen in eigenen Dateien:** `styles/tokens/base.css` (Grundwerte) → `styles/tokens/semantic.css` (Bedeutung, hell/dunkel, Akzent, Fokus, Höhen, Safe-Area) → `styles/tokens/motion.css` (MDK-Tokens + Stufen); `styles/tokens.css` importiert nur. Nutzungs-Tokens je Komponente (`--ds-button-height` …) stehen am Anfang der jeweiligen Komponenten-Datei. Komponenten verwenden nur semantische und Motion-Tokens. | Modularität; Requirement 2.4 („semantisch aus Grundwerten abgeleitet“). |
+| D8 | **Ein Modul je Komponente:** `src/ui/<name>.tsx` + `styles/components/<name>.css` + `tests/ui/<name>.test.tsx` + `docs/components/<name>.md` + `playground/pages/<name>.tsx`; `styles/components.css` = `@import "./tokens.css";` + `@import "./components/_shared.css";` + eine Zeile je Komponente. Gemeinsame TS-Hilfen nur in `src/lib/` (statt `src/utils.ts`). | Erweiterbar, ohne fremde Module anzufassen. |
+| D9 | **Kontrast-Paare (Property 1):** Text ≥ 4,5 : 1 für foreground/background, card-foreground/card, popover-foreground/popover, primary-foreground/primary, secondary-foreground/secondary, muted-foreground/muted, muted-foreground/background, accent-foreground/accent, destructive-foreground/destructive, destructive/background; ≥ 3 : 1 für ring/background und input/background. **`--border` ist dekorativ** (Trennlinien, Kartenränder) und wird nicht geprüft; Grenzen von Bedienelementen nutzen `--input`. | Feine Zink-200-Linien sind gewünscht; Requirement 2.5 verlangt 3 : 1 nur für Bedienelemente und Fokus. |
+| D10 | **Abweichungen von den shadcn-Zink-Werten**, wo sie D9 verfehlen (nur durch Wahl einer anderen Grundstufe; der Kontrast-Test entscheidet): hell `--muted-foreground` = gray-600 (zinc-500 auf zinc-100 ergibt 4,38 : 1); `--input` = gray-500 in beiden Themes; hell `--destructive` = red-600 mit Vordergrund gray-50; dunkel `--destructive` = red-500 mit Vordergrund gray-950. Umsetzung: `tests/tokens/contrast.test.ts` besteht mit genau diesen Startwerten; weitere Änderungen waren nicht nötig. | Requirement 2.5, automatisierte Prüfung. |
+| D11 | **Akzentwerte sind HSL-Kanäle** (`--ds-tone: 200 80% 40%`) wie alle Farb-Tokens; Komponenten nutzen `hsl(var(--ds-tone))` bzw. `hsl(var(--ds-tone) / .08)`. Die Props `tone` / `toneForeground` nehmen Kanal-Strings und setzen über `style` nur diese zwei Variablen. | Requirement 2.2, Standard `--ds-tone: var(--foreground)`. |
+| D12 | **Motion-Ergänzungen:** `--ds-reveal-scale: .96` (1 bei `reduced`), `--ds-motion-space: 1` (0 bei `reduced`/`off`) multipliziert die Dauer räumlicher Übergänge (Indikator im SegmentedControl, Sheet). `motionLevel()` liefert `full`, wenn `data-motion` einen unbekannten Wert hat, wie das CSS (keine Regel greift). Bei `off` sind Dauern `0ms`; falls Radix Presence dann nicht aushängt, `1ms` verwenden und hier festhalten. | Requirement 4.3; JS und CSS stimmen überein. |
+| D13 | **axe läuft per Playwright im gebauten Playground** (je Komponentenseite, hell und dunkel) über `@axe-core/playwright`; jsdom kann keine Farbkontraste berechnen. **Property 2** läuft ebenfalls in Playwright (braucht echtes CSS); ein Unit-Test prüft, dass `tone` nur die zwei Variablen setzt. | Requirement 6.5 „im Playground“. |
+| D14 | **SegmentedControl-Segmente sind gleich breit**; der Indikator bewegt sich über `transform: translateX(calc(var(--ds-segment-index) * 100%))`, Index und Anzahl über die Prop `style`. | Kein Messen, keine Layout-Effekte, SSR- und CSP-tauglich. |
+| D15 | **TabBar positioniert sich nicht** (kein `position: fixed`); sie ergänzt nur den Safe-Area-Abstand unten. Produkte platzieren sie. | Requirement 1.2. |
+| D16 | **Release in diesem Lauf:** `scripts/release.mjs` und CHANGELOG werden vorbereitet und mit `--dry-run` geprüft; Tag `v0.1.0` wird **nicht** gesetzt, Tides wird **nicht** angepasst (Tides Task 2.2). Den Tag setzt die Nutzerin später mit `npm run release -- 0.1.0`. | Entscheidung der Nutzerin. |
+| D17 | Quell-Importe nutzen `.js`-Endungen (`module`/`moduleResolution: "nodenext"`), damit `dist/` gültiges Node-ESM ist; Vite/Vitest lösen `.js` → `.ts(x)` auf. | Konsumenten ohne bundler-spezifische Auflösung. |
+
+### Weitere Abweichungen in der Umsetzung
+
+- **Abgeleitete Tokens je Theme-Bereich:** `--ds-tone`, `--ds-tone-foreground`, `--ds-focus-outline` und `--ds-shadow-float` verweisen auf Theme-Farben. Sie stehen auf `:root, .light, .dark`, damit ein Teilbaum mit `.light`/`.dark` sie aus seinen eigenen Farben neu berechnet (eine Custom Property mit `var()` wird dort aufgelöst, wo sie deklariert ist). Geometrie-Tokens (Fokusbreite, Höhen, Safe-Area, Linienstärke) stehen nur auf `:root`.
+- **Requirement 4.2 und 6.3:** „Wechsel bei Tabs/Segment“ lautet jetzt „Wechsel bei SegmentedControl“, „ausgewählte Pills und Tabs“ lautet „ausgewählte Pills, Segmente und TabBar-Einträge“ (Folge von D1).
+- **Property 1:** Text an D9 angepasst (`input` statt `border`).
