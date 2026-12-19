@@ -5,7 +5,8 @@
   --ds-switch-padding: 0.125rem;
   --ds-switch-thumb-size: calc(var(--ds-switch-height) - 2 * var(--ds-switch-padding));
   --ds-switch-track: hsl(var(--input));
-  --ds-switch-track-hover: hsl(var(--input) / 0.8);
+  /* Hover/press: shift towards the foreground so contrast against the background rises in both themes */
+  --ds-switch-track-hover: color-mix(in srgb, hsl(var(--input)) 82%, hsl(var(--foreground)));
 
   position: relative;
   display: inline-flex;
