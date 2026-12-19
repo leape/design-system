@@ -7,7 +7,7 @@
   --ds-pill-height: var(--ds-control-md);
   --ds-pill-padding-inline: var(--ds-space-4);
   --ds-pill-font-size: var(--ds-text-sm);
-  --ds-pill-border-width: 1.5px;
+  --ds-pill-border-width: var(--ds-border-width);
   --ds-pill-border-color: hsl(var(--ds-tone));
   --ds-pill-background: hsl(var(--background));
   --ds-pill-foreground: hsl(var(--foreground));

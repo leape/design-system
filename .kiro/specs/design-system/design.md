@@ -194,7 +194,7 @@ export function useMotionLevel(): MotionLevel;                              // r
 | Card | `div` | – | – |
 | VisuallyHidden | Radix VisuallyHidden | – | – |
 
-- **Pill:** Höhe `--ds-control-md`, Radius `--ds-radius-full`, Breite nach Inhalt. `outline`: Rahmen 1,5 px in `--ds-tone`, Hintergrund `--background`; bei `pressed` gefüllt mit `--ds-tone`, Text `--ds-tone-foreground`. `filled`: immer gefüllt, `pressed` zusätzlich mit Häkchen bzw. stärkerem Gewicht (Requirement 6.3). Die Prop `tone` setzt nur `style={{ '--ds-tone': …, '--ds-tone-foreground': … }}`.
+- **Pill:** Höhe `--ds-control-md`, Radius `--ds-radius-full`, Breite nach Inhalt. `outline`: Rahmen `--ds-border-width` (1 px, wie alle Linien) in `--ds-tone`, Hintergrund `--background`; bei `pressed` gefüllt mit `--ds-tone`, Text `--ds-tone-foreground`. `filled`: immer gefüllt, `pressed` zusätzlich mit Häkchen bzw. stärkerem Gewicht (Requirement 6.3). Die Prop `tone` setzt nur `style={{ '--ds-tone': …, '--ds-tone-foreground': … }}`.
 - **TabBar:** fest am unteren Rand als Option des Produkts (Positionierung über Produkt-Layout), Safe-Area unten, aktiver Eintrag mit `aria-current="page"` und zweitem Merkmal. Darstellung (Icons, nur Text, Indikator) über Variante `appearance: 'text' | 'icon-text'`.
 - **SegmentedControl:** Indikator gleitet mit `--ds-ease-spring` zum aktiven Element (nur bei `full`).
 - **Sheet:** gleitet von unten mit `--ds-duration-moderate`; bei `reduced` nur Einblenden; Griff oben, Safe-Area unten.
