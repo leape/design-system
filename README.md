@@ -1,32 +1,223 @@
 # Design System
 
-A small, reusable design system for personal web apps.
+A small, reusable design system for personal web apps: design tokens as CSS custom properties and
+accessible React components on [Radix](https://www.radix-ui.com/) primitives, styled with plain CSS.
 
-> Work in progress.
-
-## Approach
-
-- Components derived from [shadcn/ui](https://ui.shadcn.com/) and built on [Radix](https://www.radix-ui.com/) primitives
-- Plain CSS with design tokens (CSS custom properties), no Tailwind
-- Mobile first and accessible by default
+- Components derived from [shadcn/ui](https://ui.shadcn.com/), without Tailwind
+- Plain CSS with semantic `ds-*` classes, no CSS-in-JS, works under a strict Content Security Policy
+- Mobile first, light and dark themes, three motion levels
 - Consumed by apps as a package pinned to a fixed version
 
 ## Building blocks, not products
 
 The design system provides tokens and components. Products decide which components appear where,
-in which colour and in which layout. Product colours, page layout and navigation live in the
-product, not here, and can be changed there without touching the design system.
+in which colour and in which layout.
 
-_Details follow with the first release._
+- **Products own colours.** Module or category colours live in the product. Components that carry a
+  product colour expose the accent interface `--ds-tone` / `--ds-tone-foreground` (HSL channels) and
+  the `tone` / `toneForeground` props, which set only these two variables. The accent never changes
+  size, spacing or typography.
+- **Products own layout and navigation.** Which navigation a product uses (TabBar, SegmentedControl,
+  Pills) and where it sits is decided in the product and can change there without touching the design
+  system. No component positions itself on the page (for example, `TabBar` adds bottom safe-area
+  padding but is not `position: fixed`); only the toast viewport places itself.
+- **Products can override tokens** globally (`:root { --radius: 0.75rem; }`) or for a subtree
+  (`.my-module { --ds-tone: 262 48% 42%; }`).
+- **Product CSS wins.** Every design system rule has the specificity of exactly one class
+  (`.ds-button`, with variants and states inside `:where()`). A product rule with one class loaded
+  after the design system CSS overrides it; element resets such as `button { … }` do not.
 
 ## Installation
 
-_To be completed for v0.1.0._
+The package is installed from its Git repository, pinned to a release tag. Release tags contain the
+built `dist/` folder, so no build step runs on install.
+
+```json
+{
+  "dependencies": {
+    "@leape/design-system": "github:leape/design-system#v0.1.0"
+  }
+}
+```
+
+Peer dependencies: `react` and `react-dom` `^19`. If the repository is private, the installing machine
+(and CI) needs read access to it through the usual GitHub SSH key or token setup.
 
 ## Usage
 
-_To be completed for v0.1.0._
+### CSS
 
-## License
+Load the design system CSS once, before the product CSS:
 
-[MIT](LICENSE). Third-party notices are in [`licenses/`](licenses/).
+```ts
+import '@leape/design-system/styles/components.css'; // tokens + all components
+import './app.css'; // product CSS afterwards
+```
+
+`styles/components.css` includes `styles/tokens.css`. To use only the tokens, import
+`@leape/design-system/styles/tokens.css`.
+
+### Components
+
+Each component has its own entry point:
+
+```tsx
+import { Button } from '@leape/design-system/ui/button';
+import { Pill } from '@leape/design-system/ui/pill';
+
+<Button variant="outline">Save</Button>
+<Pill tone="196 80% 28%" toneForeground="0 0% 100%">Food</Pill>
+```
+
+All components accept `className` (merged with the `ds-*` classes) and `ref` (React 19 ref as prop).
+Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
+renders a router link).
+
+### Themes
+
+Without any setting the theme follows `prefers-color-scheme`. Force a theme with
+`data-theme="light"` / `data-theme="dark"` on `<html>`, or with the classes `.light` / `.dark` on
+`<html>` or on any subtree.
+
+### Motion levels
+
+Set `data-motion` on `<html>`:
+
+| Value     | Effect                                                     |
+| --------- | ---------------------------------------------------------- |
+| `full`    | Full motion (default)                                      |
+| `reduced` | Fades only, no movement, scaling or blur                   |
+| `off`     | No animation (durations `0ms`)                             |
+| (absent)  | `reduced` if `prefers-reduced-motion: reduce`, else `full` |
+
+All animations read the motion tokens, so components follow the level automatically. For motion in
+product code, read the same level in JavaScript:
+
+```tsx
+import { motionLevel, useMotionLevel } from '@leape/design-system/motion';
+
+motionLevel(); // 'full' | 'reduced' | 'off', read once
+const level = useMotionLevel(); // React hook, updates on attribute or media query changes
+```
+
+### Content Security Policy
+
+The package injects no `<style>` elements and loads nothing from a CDN, so it works with
+`style-src 'self'`. Dialog and Sheet lock page scrolling by adding the class `ds-scroll-locked` to
+`<html>` while open (instead of Radix's style-injecting scroll lock).
+
+## Components
+
+| Component                                                | Purpose                                       |
+| -------------------------------------------------------- | --------------------------------------------- |
+| [Button](docs/components/button.md)                      | Action button with variants and sizes         |
+| [IconButton](docs/components/icon-button.md)             | Square button with an icon and required label |
+| [Input](docs/components/input.md)                        | Single-line text field                        |
+| [Textarea](docs/components/textarea.md)                  | Multi-line text field                         |
+| [Label](docs/components/label.md)                        | Form label                                    |
+| [Card](docs/components/card.md)                          | Surface with header, content and footer parts |
+| [VisuallyHidden](docs/components/visually-hidden.md)     | Content for assistive technology only         |
+| [Pill](docs/components/pill.md)                          | Toggle chip with accent colour                |
+| [Switch](docs/components/switch.md)                      | On/off switch                                 |
+| [RadioGroup](docs/components/radio-group.md)             | Single choice from a list                     |
+| [SegmentedControl](docs/components/segmented-control.md) | Single choice with a sliding indicator        |
+| [TabBar](docs/components/tab-bar.md)                     | Bottom navigation building block, router-free |
+| [Dialog](docs/components/dialog.md)                      | Modal dialog                                  |
+| [Sheet](docs/components/sheet.md)                        | Modal sheet sliding in from the bottom        |
+| [Toast](docs/components/toast.md)                        | Short, temporary feedback message             |
+
+Not included in v0.1: Tabs, Select, Collapsible (added when needed).
+
+## Conventions and extension
+
+The design system is modular: every component is a self-contained module, and adding or changing one
+does not require touching unrelated modules.
+
+### Module contract
+
+A component `<name>` (kebab-case) consists of:
+
+- [ ] `src/ui/<name>.tsx`: the React component(s) and their prop types
+- [ ] `styles/components/<name>.css`: its styles, starting with its usage tokens
+- [ ] `tests/ui/<name>.test.tsx`: unit tests (roles, states, keyboard)
+- [ ] `docs/components/<name>.md`: purpose, props, accent interface, accessibility, example
+- [ ] `playground/pages/<name>.tsx`: playground page
+- [ ] one entry in `playground/registry.ts` (import plus list entry; the accessibility tests pick it up)
+- [ ] one `@import './components/<name>.css';` line in `styles/components.css`
+- [ ] one row in the components table above and a `CHANGELOG.md` entry
+
+The package export `./ui/*` covers new components automatically.
+
+### Naming and states
+
+- Classes: `ds-<name>` for the root, `ds-<name>--<variant>` for variants, `ds-<name>-<part>` for parts.
+- States are attributes, not classes: `[data-state]`, `[aria-pressed]`, `[aria-checked]`,
+  `[aria-current]`, `[data-disabled]` / `:disabled`.
+- Specificity is exactly one class: the base rule is `.ds-x`; variants, states and parts are appended
+  inside `:where()`, e.g. `.ds-button:where(.ds-button--ghost)` or `.ds-pill:where([aria-pressed='true'])`.
+- Focus uses `var(--ds-focus-outline)` on `:focus-visible`; transitions use motion tokens only.
+
+### Token layers
+
+1. `styles/tokens/base.css`: raw colour scales (gray, red) and the type, space and radius scales.
+   Components never use the raw colour steps directly.
+2. `styles/tokens/semantic.css`: meaning (shadcn names such as `--background`, `--primary`, as HSL
+   channels), light and dark, accent interface, focus, control heights, safe area, layers.
+3. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
+4. Component usage tokens (`--ds-button-height`, `--ds-pill-border-color`, …) at the top of each
+   component partial, derived from semantic and motion tokens. Products can override them per
+   component.
+
+Colours in components come only from semantic tokens; durations and easings only from motion tokens.
+
+### Extending
+
+- **New component:** add the files of the module contract. Nothing else changes.
+- **New variant:** extend the variant type in `src/ui/<name>.tsx`, add a
+  `.ds-<name>:where(.ds-<name>--<variant>)` rule in the component's partial, and update its test, doc
+  and playground page.
+- **New token:** add a raw value to `base.css` only if no step fits, then the semantic token to
+  `semantic.css` (light and dark). Contrast-relevant pairs belong in `tests/tokens/contrast.test.ts`.
+  A token used by one component only is a usage token in that component's partial.
+- **Shared code:** TypeScript helpers used by more than one component live in `src/lib/` (`cx`, tone
+  style, dev warnings, scroll lock, modal root and overlay); shared CSS (overlay, scroll lock,
+  keyframes) lives in `styles/components/_shared.css`.
+
+## Development
+
+Requires Node 24 and npm 11.
+
+| Script                       | Purpose                                                           |
+| ---------------------------- | ----------------------------------------------------------------- |
+| `npm run typecheck`          | TypeScript check of sources, tests and playground                 |
+| `npm run lint`               | ESLint and Prettier check                                         |
+| `npm run format`             | Format with Prettier                                              |
+| `npm test`                   | Unit, contrast and motion tests (Vitest, jsdom)                   |
+| `npm run build`              | Library build to `dist/`                                          |
+| `npm run playground:dev`     | Playground dev server                                             |
+| `npm run playground:build`   | Playground build to `dist-playground/`                            |
+| `npm run playground:preview` | Serve the built playground on port 4173                           |
+| `npm run test:e2e`           | Playwright: CSP, accessibility (axe), overlays, text zoom, accent |
+| `npm run check`              | All of the above checks in order                                  |
+
+The playground has one page per component, a theme and motion switch, and `csp.html`, which renders
+the components under a strict Content Security Policy.
+
+## Release
+
+1. Update `version` in `package.json` and add a `## [<version>] - <date>` section to `CHANGELOG.md`.
+   Commit.
+2. Check everything without writing to Git: `npm run release -- <version> --dry-run`.
+3. Create the release: `npm run release -- <version>`. The script runs `npm run check`, commits the
+   built `dist/` on a detached commit, creates the annotated tag `v<version>` and switches back to the
+   branch. `dist/` is never committed on the branch itself.
+4. Push the tag with the commands the script prints. Products then pin `#v<version>`.
+
+## Credits and licences
+
+- Components are derived from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT) and built on
+  [Radix Primitives](https://github.com/radix-ui/primitives) (MIT).
+- Motion token values are taken from the MDK by Tobias Oberpaul (MIT); the overall approach is adapted
+  from his design system. Details in [`licenses/MDK-NOTICE.md`](licenses/MDK-NOTICE.md).
+
+This package is licensed under [MIT](LICENSE). Third-party notices are in [`licenses/`](licenses/).
