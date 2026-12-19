@@ -43,7 +43,7 @@ Ziel: Release `v0.1.0`, das Tides einbinden kann. Mit `*` markierte Unteraufgabe
   - axe je Komponente in Hell und Dunkel, Tastatur-Durchgang, 200 % Textgröße; Kurz-Doku je Komponente (Zweck, Props, Akzent, Barrierefreiheit)
   - _Requirements: 6.1, 6.2, 6.4, 6.5, 9.4_
 
-- [ ] 9. Release v0.1.0
+- [x] 9. Release v0.1.0
   - Release-Skript (Build, `dist/` im Release-Commit, Tag), `CHANGELOG.md`, Tag `v0.1.0`; in Tides pinnen (Tides Task 2.2)
   - Hinweis: Tag `v0.1.0` und Pinning in Tides (Tides Task 2.2) bewusst nicht in diesem Lauf; Release-Skript per `--dry-run` geprüft (siehe design.md)
   - _Requirements: 8.2, 8.3_
