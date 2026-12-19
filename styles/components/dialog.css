@@ -1,0 +1,80 @@
+/* Dialog: centred modal surface. Backdrop (.ds-overlay) and scroll lock live in _shared.css. */
+.ds-dialog {
+  --ds-dialog-width: 32rem;
+  --ds-dialog-margin: var(--ds-space-4);
+  --ds-dialog-padding: var(--ds-space-6);
+  --ds-dialog-gap: var(--ds-space-4);
+  --ds-dialog-radius: var(--ds-radius-lg);
+  position: fixed;
+  z-index: var(--ds-layer-modal);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dialog-gap);
+  box-sizing: border-box;
+  width: min(calc(100% - 2 * var(--ds-dialog-margin)), var(--ds-dialog-width));
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--ds-dialog-margin));
+  margin: auto;
+  padding: var(--ds-dialog-padding);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--ds-border-width) solid hsl(var(--border));
+  border-radius: var(--ds-dialog-radius);
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: var(--ds-shadow-float);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-normal);
+}
+.ds-dialog:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+/*
+ * One animation per state (Radix Presence unmounts on the first animationend). The reveal
+ * tokens are 0/1 under `reduced`, so the same keyframes become a plain fade.
+ */
+.ds-dialog:where([data-state='open']) {
+  animation: ds-dialog-in var(--ds-duration-moderate) var(--ds-ease-spring);
+}
+.ds-dialog:where([data-state='closed']) {
+  animation: ds-dialog-out var(--ds-duration-fast) var(--ds-ease-standard) forwards;
+}
+.ds-dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+.ds-dialog-title {
+  margin: 0;
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-tight);
+}
+.ds-dialog-description {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: var(--ds-text-sm);
+}
+.ds-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+}
+@keyframes ds-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-reveal-distance)) scale(var(--ds-reveal-scale));
+    filter: blur(var(--ds-reveal-blur));
+  }
+}
+@keyframes ds-dialog-out {
+  to {
+    opacity: 0;
+    transform: scale(var(--ds-reveal-scale));
+  }
+}

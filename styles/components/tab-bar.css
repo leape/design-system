@@ -50,6 +50,8 @@
   font-weight: var(--ds-weight-medium);
   line-height: var(--ds-leading-tight);
   text-align: center;
+  /* Long labels break instead of running into the next entry (200 % text) */
+  overflow-wrap: anywhere;
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

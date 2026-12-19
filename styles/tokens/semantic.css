@@ -118,6 +118,9 @@
   --ds-border-width: 1px;
   /* Backdrop behind modal layers, dark in both themes (HSL channels; use with alpha) */
   --ds-backdrop: var(--ds-gray-950);
+  /* Stacking order of layers the DS renders at the top level (portals, toast viewport) */
+  --ds-layer-modal: 50;
+  --ds-layer-toast: 60;
 
   /* Safe area for components at the screen edge */
   --ds-safe-top: env(safe-area-inset-top, 0px);

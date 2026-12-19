@@ -13,10 +13,17 @@
   --ds-overlay-background: hsl(var(--ds-backdrop) / 0.5);
 
   position: fixed;
+  z-index: var(--ds-layer-modal);
   inset: 0;
   background: var(--ds-overlay-background);
   /* Radix sets pointer-events: none on <body> while a modal is open; the overlay must stay clickable */
   pointer-events: auto;
+}
+/* iOS Safari fires click (which closes the layer) only on elements it considers clickable */
+@media (pointer: coarse) {
+  .ds-overlay {
+    cursor: pointer;
+  }
 }
 
 .ds-overlay:where([data-state='open']) {

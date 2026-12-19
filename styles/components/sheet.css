@@ -1,0 +1,91 @@
+/* Sheet: modal surface at the bottom edge. Backdrop (.ds-overlay) and scroll lock live in _shared.css. */
+.ds-sheet {
+  --ds-sheet-max-width: 40rem;
+  --ds-sheet-max-height: 85dvh;
+  --ds-sheet-padding: var(--ds-space-6);
+  --ds-sheet-gap: var(--ds-space-4);
+  --ds-sheet-radius: var(--ds-radius-lg);
+  --ds-sheet-handle-color: hsl(var(--muted-foreground) / 0.35);
+  position: fixed;
+  z-index: var(--ds-layer-modal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sheet-gap);
+  box-sizing: border-box;
+  max-width: var(--ds-sheet-max-width);
+  max-height: var(--ds-sheet-max-height);
+  margin-inline: auto;
+  padding: var(--ds-space-3) max(var(--ds-sheet-padding), var(--ds-safe-right))
+    max(var(--ds-space-4), var(--ds-safe-bottom)) max(var(--ds-sheet-padding), var(--ds-safe-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--ds-border-width) solid hsl(var(--border));
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: var(--ds-shadow-float);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-normal);
+}
+.ds-sheet:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: calc(-1 * var(--ds-focus-ring-width));
+}
+.ds-sheet:where(.ds-sheet--bottom) {
+  inset: auto 0 0;
+  border-bottom: 0;
+  border-radius: var(--ds-sheet-radius) var(--ds-sheet-radius) 0 0;
+}
+/*
+ * One animation per state (Radix Presence unmounts on the first animationend).
+ * full: slide without fade. reduced/off (--ds-motion-space: 0): fade without movement.
+ */
+.ds-sheet:where([data-state='open']) {
+  animation: ds-sheet-in var(--ds-duration-moderate) var(--ds-ease-spring);
+}
+.ds-sheet:where([data-state='closed']) {
+  animation: ds-sheet-out var(--ds-duration-fast) var(--ds-ease-standard) forwards;
+}
+.ds-sheet-handle {
+  flex-shrink: 0;
+  align-self: center;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-sheet-handle-color);
+}
+.ds-sheet-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+.ds-sheet-title {
+  margin: 0;
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-tight);
+}
+.ds-sheet-description {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: var(--ds-text-sm);
+}
+.ds-sheet-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+}
+@keyframes ds-sheet-in {
+  from {
+    opacity: var(--ds-motion-space);
+    transform: translateY(calc(100% * var(--ds-motion-space)));
+  }
+}
+@keyframes ds-sheet-out {
+  to {
+    opacity: var(--ds-motion-space);
+    transform: translateY(calc(100% * var(--ds-motion-space)));
+  }
+}

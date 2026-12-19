@@ -1,0 +1,136 @@
+/*
+ * Toast: notifications in a fixed stack at the bottom edge.
+ * The viewport is the only DS part that positions itself (Radix renders toasts into it).
+ */
+.ds-toast-viewport {
+  --ds-toast-viewport-width: 26rem;
+  --ds-toast-viewport-padding: var(--ds-space-4);
+  position: fixed;
+  z-index: var(--ds-layer-toast);
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  max-width: var(--ds-toast-viewport-width);
+  margin: 0 auto;
+  padding: var(--ds-toast-viewport-padding);
+  padding-bottom: max(var(--ds-toast-viewport-padding), var(--ds-safe-bottom));
+  list-style: none;
+  /* Only the toasts themselves take pointer input */
+  pointer-events: none;
+  /* Toasts switch to a stacked layout when the viewport is narrow relative to the text size */
+  container-type: inline-size;
+}
+.ds-toast-viewport:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: calc(-1 * var(--ds-focus-ring-width));
+}
+.ds-toast {
+  --ds-toast-padding: var(--ds-space-4);
+  --ds-toast-radius: var(--ds-radius-lg);
+  --ds-toast-background: hsl(var(--popover));
+  --ds-toast-foreground: hsl(var(--popover-foreground));
+  --ds-toast-border-color: hsl(var(--border));
+  --ds-toast-muted-foreground: hsl(var(--muted-foreground));
+  --ds-toast-hover-background: hsl(var(--accent));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--ds-space-1) var(--ds-space-3);
+  box-sizing: border-box;
+  padding: var(--ds-toast-padding);
+  border: var(--ds-border-width) solid var(--ds-toast-border-color);
+  border-radius: var(--ds-toast-radius);
+  background: var(--ds-toast-background);
+  color: var(--ds-toast-foreground);
+  box-shadow: var(--ds-shadow-float);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+  pointer-events: auto;
+}
+.ds-toast:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+.ds-toast:where(.ds-toast--destructive) {
+  --ds-toast-background: hsl(var(--destructive));
+  --ds-toast-foreground: hsl(var(--destructive-foreground));
+  --ds-toast-border-color: hsl(var(--destructive));
+  --ds-toast-muted-foreground: hsl(var(--destructive-foreground));
+  --ds-toast-hover-background: hsl(var(--destructive-foreground) / 0.15);
+}
+/* Enter and exit: one animation per state (Radix Presence unmounts on animationend) */
+.ds-toast:where([data-state='open']) {
+  animation: ds-toast-in var(--ds-duration-moderate) var(--ds-ease-spring);
+}
+.ds-toast:where([data-state='closed']) {
+  animation: ds-fade-out var(--ds-duration-fast) var(--ds-ease-standard) forwards;
+}
+/* Swipe down to dismiss; Radix sets the offsets as custom properties */
+.ds-toast:where([data-swipe='move']) {
+  transform: translateY(var(--radix-toast-swipe-move-y, 0));
+}
+.ds-toast:where([data-swipe='cancel']) {
+  transform: translateY(0);
+  transition: transform var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-toast:where([data-swipe='end']) {
+  animation: ds-toast-swipe-out var(--ds-duration-fast) var(--ds-ease-standard) forwards;
+}
+.ds-toast-title {
+  grid-column: 1;
+  font-weight: var(--ds-weight-semibold);
+}
+.ds-toast-description {
+  grid-column: 1;
+  color: var(--ds-toast-muted-foreground);
+}
+.ds-toast-action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.ds-toast-close {
+  --ds-button-height: var(--ds-control-sm);
+  --ds-button-foreground: var(--ds-toast-foreground);
+  --ds-button-hover-foreground: var(--ds-toast-foreground);
+  --ds-button-hover-background: var(--ds-toast-hover-background);
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+/*
+ * Narrow viewport for the current text size (rem follows the root font size, e.g. at 200 %
+ * text): the action moves below the text, the close button stays top right.
+ */
+@container (max-width: 20rem) {
+  .ds-toast {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ds-toast-action {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .ds-toast-close {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@keyframes ds-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ds-reveal-distance));
+  }
+}
+@keyframes ds-toast-swipe-out {
+  from {
+    transform: translateY(var(--radix-toast-swipe-end-y, 0));
+  }
+  to {
+    opacity: 0;
+    transform: translateY(
+      calc(var(--radix-toast-swipe-end-y, 0px) + 100% * var(--ds-motion-space))
+    );
+  }
+}

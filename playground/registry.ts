@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import AccentPage from './pages/accent.js';
 import ButtonPage from './pages/button.js';
 import CardPage from './pages/card.js';
+import DialogPage from './pages/dialog.js';
 import FixturesPage from './pages/fixtures.js';
 import IconButtonPage from './pages/icon-button.js';
 import InputPage from './pages/input.js';
@@ -9,9 +10,11 @@ import LabelPage from './pages/label.js';
 import PillPage from './pages/pill.js';
 import RadioGroupPage from './pages/radio-group.js';
 import SegmentedControlPage from './pages/segmented-control.js';
+import SheetPage from './pages/sheet.js';
 import SwitchPage from './pages/switch.js';
 import TabBarPage from './pages/tab-bar.js';
 import TextareaPage from './pages/textarea.js';
+import ToastPage from './pages/toast.js';
 import VisuallyHiddenPage from './pages/visually-hidden.js';
 
 export type PlaygroundPage = {
@@ -37,6 +40,9 @@ export const pages: PlaygroundPage[] = [
   { id: 'radio-group', title: 'RadioGroup', Component: RadioGroupPage },
   { id: 'segmented-control', title: 'SegmentedControl', Component: SegmentedControlPage },
   { id: 'tab-bar', title: 'TabBar', Component: TabBarPage },
+  { id: 'dialog', title: 'Dialog', Component: DialogPage },
+  { id: 'sheet', title: 'Sheet', Component: SheetPage },
+  { id: 'toast', title: 'Toast', Component: ToastPage },
   { id: 'accent', title: 'Accent (product example)', Component: AccentPage },
   { id: 'fixtures', title: 'Fixtures', Component: FixturesPage, hidden: true },
 ];

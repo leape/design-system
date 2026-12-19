@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 type CspWindow = Window & { __cspViolations: string[] };
 
 /**
- * Requirement 7.4: every component renders on the strict-CSP page without a violation.
- * Overlay interactions are added with the overlay components.
+ * Requirements 7.2-7.4: every component renders and works on the strict-CSP page without a
+ * violation, including the modal scroll lock of Dialog and Sheet (design.md D5) and Toast.
  */
 test('strict CSP page renders all components without violations', async ({ page }) => {
   const consoleViolations: string[] = [];
@@ -34,6 +34,30 @@ test('strict CSP page renders all components without violations', async ({ page 
   await page.locator('[data-page="pill"] .ds-pill').first().click();
   await page.locator('[data-page="switch"] [role="switch"]').first().click();
   await page.locator('[data-page="segmented-control"] [role="radio"]').first().click();
+  await page.locator('[data-page="radio-group"] [role="radio"]').nth(1).click();
+
+  // Overlays: open and close Dialog and Sheet (scroll lock), show a Toast.
+  const html = page.locator('html');
+  await page.getByRole('button', { name: 'Open dialog' }).click();
+  await expect(page.getByRole('dialog', { name: 'Delete entry?' })).toBeVisible();
+  await expect(html).toHaveClass(/\bds-scroll-locked\b/);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(html).not.toHaveClass(/\bds-scroll-locked\b/);
+
+  await page.getByRole('button', { name: 'Open sheet', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Sort entries' })).toBeVisible();
+  await expect(html).toHaveClass(/\bds-scroll-locked\b/);
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(html).not.toHaveClass(/\bds-scroll-locked\b/);
+
+  await page.getByRole('button', { name: 'Show toast', exact: true }).click();
+  await expect(page.locator('.ds-toast')).toBeVisible();
+
+  // Theme and motion back to other values after the overlays
+  await page.getByTestId('theme-select').selectOption('light');
+  await page.getByTestId('motion-select').selectOption('off');
 
   const violations = await page.evaluate(() => (window as unknown as CspWindow).__cspViolations);
   expect(violations).toEqual([]);

@@ -16,7 +16,7 @@ Ziel: Release `v0.1.0`, das Tides einbinden kann. Mit `*` markierte Unteraufgabe
   - [x]* 2.3 Kontrast-Test (Property 1) und Motion-Test (Property 3)
     - _Requirements: 2.5, 4.3, 4.4, 4.5_
 
-- [ ] 3. Playground und CSP-Prüfung
+- [x] 3. Playground und CSP-Prüfung
   - Vite-Playground mit Seiten je Komponente, Umschalter für Theme und Bewegungsstufe, Akzent-Demo
   - `csp.html` mit strikter CSP; Radix Dialog unter CSP prüfen und Entscheidung zur Scroll-Sperre im Design festhalten
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 9.1, 9.2_
@@ -35,11 +35,11 @@ Ziel: Release `v0.1.0`, das Tides einbinden kann. Mit `*` markierte Unteraufgabe
   - SegmentedControl (gleitender Indikator), TabBar (`items`, `activeId`, `aria-current`, Safe-Area, `appearance`), ohne Router-Abhängigkeit
   - _Requirements: 1.2, 3.6, 5.1, 5.7, 6.3_
 
-- [ ] 7. Overlays und Rückmeldung
+- [x] 7. Overlays und Rückmeldung
   - Dialog, Sheet (von unten, Griff, Safe-Area), Toast; Animationen über Motion-Tokens in allen Bewegungsstufen
   - _Requirements: 3.6, 4.2, 4.3, 5.1, 5.2, 7.3_
 
-- [ ] 8. Barrierefreiheit und Dokumentation
+- [x] 8. Barrierefreiheit und Dokumentation
   - axe je Komponente in Hell und Dunkel, Tastatur-Durchgang, 200 % Textgröße; Kurz-Doku je Komponente (Zweck, Props, Akzent, Barrierefreiheit)
   - _Requirements: 6.1, 6.2, 6.4, 6.5, 9.4_
 
