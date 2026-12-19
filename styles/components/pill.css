@@ -1,0 +1,86 @@
+/*
+ * Pill: toggle chip with an accent colour.
+ * The accent (--ds-tone, --ds-tone-foreground) changes only border, background and text
+ * colour; box metrics never depend on it (Property 2).
+ */
+.ds-pill {
+  --ds-pill-height: var(--ds-control-md);
+  --ds-pill-padding-inline: var(--ds-space-4);
+  --ds-pill-font-size: var(--ds-text-sm);
+  --ds-pill-border-width: 1.5px;
+  --ds-pill-border-color: hsl(var(--ds-tone));
+  --ds-pill-background: hsl(var(--background));
+  --ds-pill-foreground: hsl(var(--foreground));
+  --ds-pill-hover-background: hsl(var(--ds-tone) / 0.08);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  min-height: var(--ds-pill-height);
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-pill-padding-inline);
+  border: var(--ds-pill-border-width) solid var(--ds-pill-border-color);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-pill-background);
+  color: var(--ds-pill-foreground);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-pill-font-size);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-tight);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-pill:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+@media (hover: hover) {
+  .ds-pill:where(:hover:not(:disabled)) {
+    background: var(--ds-pill-hover-background);
+  }
+}
+
+.ds-pill:where(:disabled, [data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* outline + pressed: filled with the accent (fill is the second cue besides colour) */
+.ds-pill:where([aria-pressed='true']),
+.ds-pill:where(.ds-pill--filled) {
+  --ds-pill-background: hsl(var(--ds-tone));
+  --ds-pill-foreground: hsl(var(--ds-tone-foreground));
+  --ds-pill-hover-background: hsl(var(--ds-tone) / 0.9);
+}
+
+/* filled + pressed: check mark and heavier weight */
+.ds-pill:where(.ds-pill--filled[aria-pressed='true']) {
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-pill-check {
+  display: none;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+
+.ds-pill-check:where(.ds-pill--filled[aria-pressed='true'] *) {
+  display: block;
+}
+
+/* Sizes */
+.ds-pill:where(.ds-pill--sm) {
+  --ds-pill-height: var(--ds-control-sm);
+  --ds-pill-padding-inline: var(--ds-space-3);
+}

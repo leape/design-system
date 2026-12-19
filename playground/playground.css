@@ -1,0 +1,209 @@
+/*
+ * Playground layout. This is "product" CSS: it is not shipped and shows how a product
+ * places DS components and sets accent colours. Classes use the pg- prefix.
+ */
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-normal);
+}
+
+.pg-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4) var(--ds-space-6);
+  border-bottom: var(--ds-border-width) solid hsl(var(--border));
+}
+
+.pg-title {
+  margin: 0;
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-heading);
+  letter-spacing: var(--ds-tracking-tight);
+}
+
+.pg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-4);
+}
+
+.pg-field {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+}
+
+.pg-field select {
+  min-height: var(--ds-control-sm);
+  padding: 0 var(--ds-space-2);
+  border: var(--ds-border-width) solid hsl(var(--input));
+  border-radius: var(--ds-radius-md);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font: inherit;
+}
+
+.pg-field select:focus-visible {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.pg-note {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: var(--ds-text-sm);
+}
+
+.pg-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+}
+
+@media (max-width: 48rem) {
+  .pg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pg-nav {
+  padding: var(--ds-space-4) var(--ds-space-6);
+  border-right: var(--ds-border-width) solid hsl(var(--border));
+  font-size: var(--ds-text-sm);
+}
+
+.pg-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1) var(--ds-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .pg-nav ul {
+    flex-direction: column;
+  }
+}
+
+.pg-nav a {
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+}
+
+.pg-nav a:hover {
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+}
+
+.pg-nav a[aria-current='page'] {
+  color: hsl(var(--foreground));
+  font-weight: var(--ds-weight-semibold);
+}
+
+.pg-nav a:focus-visible {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.pg-main {
+  display: grid;
+  gap: var(--ds-space-10);
+  min-width: 0;
+  padding: var(--ds-space-6);
+}
+
+.pg-page {
+  display: grid;
+  gap: var(--ds-space-6);
+}
+
+.pg-page-title {
+  margin: 0;
+  font-size: var(--ds-text-2xl);
+  font-weight: var(--ds-weight-heading);
+  letter-spacing: var(--ds-tracking-tight);
+  line-height: var(--ds-leading-tight);
+}
+
+.pg-demo {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+
+.pg-demo-title {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-medium);
+}
+
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.pg-stack {
+  display: grid;
+  gap: var(--ds-space-2);
+  width: min(100%, 24rem);
+}
+
+.pg-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+/* Product-placed frame for the TabBar demo (the DS TabBar does not position itself) */
+.pg-device {
+  width: min(100%, 24rem);
+  overflow: hidden;
+  border: var(--ds-border-width) solid hsl(var(--border));
+  border-radius: var(--ds-radius-lg);
+}
+
+.pg-device-screen {
+  min-height: 6rem;
+  padding: var(--ds-space-4);
+  color: hsl(var(--muted-foreground));
+  font-size: var(--ds-text-sm);
+}
+
+/*
+ * Accent demo: product-side colours. A product defines its own palette and hands it to
+ * DS components only through --ds-tone / --ds-tone-foreground (or the tone prop).
+ */
+.pg-product-tones {
+  --product-sleep: 222 62% 36%;
+  --product-mood: 262 48% 42%;
+  --product-move: 178 70% 24%;
+  --product-food: 196 80% 28%;
+  --product-on-tone: 0 0% 100%;
+}
+
+.pg-tone-sleep {
+  --ds-tone: var(--product-sleep);
+  --ds-tone-foreground: var(--product-on-tone);
+}
+
+.pg-tone-mood {
+  --ds-tone: var(--product-mood);
+  --ds-tone-foreground: var(--product-on-tone);
+}
+
+.pg-tone-move {
+  --ds-tone: var(--product-move);
+  --ds-tone-foreground: var(--product-on-tone);
+}

@@ -1,0 +1,128 @@
+/* Button: variants via .ds-button--<variant>, sizes via .ds-button--<size> (D6: one-class specificity) */
+.ds-button {
+  --ds-button-height: var(--ds-control-md);
+  --ds-button-padding-inline: var(--ds-space-4);
+  --ds-button-font-size: var(--ds-text-sm);
+  --ds-button-icon-size: 1rem;
+  --ds-button-radius: var(--ds-radius-md);
+  --ds-button-background: hsl(var(--primary));
+  --ds-button-foreground: hsl(var(--primary-foreground));
+  --ds-button-border-color: transparent;
+  --ds-button-hover-background: hsl(var(--primary) / 0.9);
+  --ds-button-hover-foreground: var(--ds-button-foreground);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  min-height: var(--ds-button-height);
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-button-padding-inline);
+  border: var(--ds-border-width) solid var(--ds-button-border-color);
+  border-radius: var(--ds-button-radius);
+  background: var(--ds-button-background);
+  color: var(--ds-button-foreground);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-button-font-size);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    transform var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-button:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.ds-button :where(svg) {
+  flex-shrink: 0;
+  width: var(--ds-button-icon-size);
+  height: var(--ds-button-icon-size);
+}
+
+@media (hover: hover) {
+  .ds-button:where(:hover:not(:disabled, [aria-disabled='true'], [data-disabled])) {
+    background: var(--ds-button-hover-background);
+    color: var(--ds-button-hover-foreground);
+  }
+}
+
+/* Press feedback; no scaling under reduced/off (--ds-motion-space: 0) */
+.ds-button:where(:active:not(:disabled, [aria-disabled='true'], [data-disabled])) {
+  transform: scale(calc(1 - 0.02 * var(--ds-motion-space)));
+}
+
+.ds-button:where(:disabled, [aria-disabled='true'], [data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.ds-button:where(.ds-button--secondary) {
+  --ds-button-background: hsl(var(--secondary));
+  --ds-button-foreground: hsl(var(--secondary-foreground));
+  --ds-button-hover-background: hsl(var(--secondary) / 0.8);
+}
+
+.ds-button:where(.ds-button--outline) {
+  --ds-button-background: hsl(var(--background));
+  --ds-button-foreground: hsl(var(--foreground));
+  --ds-button-border-color: hsl(var(--input));
+  --ds-button-hover-background: hsl(var(--accent));
+  --ds-button-hover-foreground: hsl(var(--accent-foreground));
+}
+
+.ds-button:where(.ds-button--ghost) {
+  --ds-button-background: transparent;
+  --ds-button-foreground: hsl(var(--foreground));
+  --ds-button-hover-background: hsl(var(--accent));
+  --ds-button-hover-foreground: hsl(var(--accent-foreground));
+}
+
+.ds-button:where(.ds-button--destructive) {
+  --ds-button-background: hsl(var(--destructive));
+  --ds-button-foreground: hsl(var(--destructive-foreground));
+  --ds-button-hover-background: hsl(var(--destructive) / 0.9);
+}
+
+.ds-button:where(.ds-button--link) {
+  --ds-button-background: transparent;
+  --ds-button-foreground: hsl(var(--primary));
+  --ds-button-hover-background: transparent;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) {
+  .ds-button:where(.ds-button--link:hover) {
+    text-decoration: underline;
+  }
+}
+
+/* Sizes */
+.ds-button:where(.ds-button--sm) {
+  --ds-button-height: var(--ds-control-sm);
+  --ds-button-padding-inline: var(--ds-space-3);
+}
+
+.ds-button:where(.ds-button--lg) {
+  --ds-button-height: var(--ds-control-lg);
+  --ds-button-padding-inline: var(--ds-space-6);
+  --ds-button-font-size: var(--ds-text-base);
+}
+
+.ds-button:where(.ds-button--icon) {
+  --ds-button-padding-inline: 0;
+  --ds-button-icon-size: 1.25rem;
+  min-width: var(--ds-button-height);
+  padding-block: 0;
+}

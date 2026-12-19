@@ -1,0 +1,47 @@
+/* Textarea: multi-line text field */
+.ds-textarea {
+  --ds-textarea-min-height: 5rem;
+  --ds-textarea-border-color: hsl(var(--input));
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ds-textarea-min-height);
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-border-width) solid var(--ds-textarea-border-color);
+  border-radius: var(--ds-radius-md);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-normal);
+  resize: vertical;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+/* Grow with the content where the browser supports it */
+@supports (field-sizing: content) {
+  .ds-textarea {
+    field-sizing: content;
+  }
+}
+
+.ds-textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+
+.ds-textarea:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.ds-textarea:where([aria-invalid='true']) {
+  --ds-textarea-border-color: hsl(var(--destructive));
+}
+
+.ds-textarea:where(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

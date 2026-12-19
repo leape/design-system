@@ -1,0 +1,63 @@
+/* Switch: track with a sliding thumb */
+.ds-switch {
+  --ds-switch-width: 2.75rem;
+  --ds-switch-height: 1.5rem;
+  --ds-switch-padding: 0.125rem;
+  --ds-switch-thumb-size: calc(var(--ds-switch-height) - 2 * var(--ds-switch-padding));
+  --ds-switch-track: hsl(var(--input));
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--ds-switch-width);
+  height: var(--ds-switch-height);
+  margin: 0;
+  padding: var(--ds-switch-padding);
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-switch-track);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+/* Invisible hit area of at least --ds-control-sm (44px on touch devices) */
+.ds-switch::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--ds-switch-height) - var(--ds-control-sm)) / 2) 0;
+}
+
+.ds-switch:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.ds-switch:where([data-state='checked']) {
+  --ds-switch-track: hsl(var(--primary));
+}
+
+.ds-switch:where(:disabled, [data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ds-switch-thumb {
+  display: block;
+  width: var(--ds-switch-thumb-size);
+  height: var(--ds-switch-thumb-size);
+  border-radius: var(--ds-radius-full);
+  background: hsl(var(--background));
+  pointer-events: none;
+  /* Spatial movement: instant under reduced/off (--ds-motion-space: 0) */
+  transition: transform calc(var(--ds-duration-moderate) * var(--ds-motion-space))
+    var(--ds-ease-spring);
+}
+
+.ds-switch-thumb:where([data-state='checked']) {
+  transform: translateX(
+    calc(var(--ds-switch-width) - var(--ds-switch-thumb-size) - 2 * var(--ds-switch-padding))
+  );
+}

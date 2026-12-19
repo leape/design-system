@@ -21,17 +21,17 @@ Ziel: Release `v0.1.0`, das Tides einbinden kann. Mit `*` markierte Unteraufgabe
   - `csp.html` mit strikter CSP; Radix Dialog unter CSP prüfen und Entscheidung zur Scroll-Sperre im Design festhalten
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 9.1, 9.2_
 
-- [ ] 4. Grundkomponenten
+- [x] 4. Grundkomponenten
   - Button, IconButton, Input, Textarea, Label, Card, VisuallyHidden; Konventionen `ds-*`, `:where()`, `className`, Refs, `asChild`
   - _Requirements: 1.4, 5.1, 5.3, 5.4, 5.6, 6.2_
 
-- [ ] 5. Auswahl-Komponenten
+- [x] 5. Auswahl-Komponenten
   - Pill (`outline`/`filled`, `tone`, `aria-pressed`, zweites Merkmal bei Auswahl), Switch, RadioGroup
   - _Requirements: 1.3, 2.6, 5.1, 5.2, 5.5, 6.3_
-  - [ ]* 5.1 Property 2 (Akzent ändert nur Akzent)
+  - [x]* 5.1 Property 2 (Akzent ändert nur Akzent)
     - _Requirements: 1.3, 5.5_
 
-- [ ] 6. Navigations-Komponenten
+- [x] 6. Navigations-Komponenten
   - SegmentedControl (gleitender Indikator), TabBar (`items`, `activeId`, `aria-current`, Safe-Area, `appearance`), ohne Router-Abhängigkeit
   - _Requirements: 1.2, 3.6, 5.1, 5.7, 6.3_
 

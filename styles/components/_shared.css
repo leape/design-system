@@ -1,0 +1,40 @@
+/*
+ * Shared rules used by more than one component.
+ */
+
+/* Scroll lock for modal layers (src/lib/scroll-lock.ts toggles it on <html>) */
+.ds-scroll-locked {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Backdrop of Dialog and Sheet. Rendered by the DS instead of Radix Dialog.Overlay (design.md D5). */
+.ds-overlay {
+  --ds-overlay-background: hsl(var(--ds-backdrop) / 0.5);
+
+  position: fixed;
+  inset: 0;
+  background: var(--ds-overlay-background);
+  /* Radix sets pointer-events: none on <body> while a modal is open; the overlay must stay clickable */
+  pointer-events: auto;
+}
+
+.ds-overlay:where([data-state='open']) {
+  animation: ds-fade-in var(--ds-duration-moderate) var(--ds-ease-standard);
+}
+
+.ds-overlay:where([data-state='closed']) {
+  animation: ds-fade-out var(--ds-duration-fast) var(--ds-ease-standard) forwards;
+}
+
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ds-fade-out {
+  to {
+    opacity: 0;
+  }
+}

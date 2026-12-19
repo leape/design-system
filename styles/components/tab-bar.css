@@ -1,0 +1,115 @@
+/*
+ * TabBar: bottom navigation. Adds the bottom safe-area padding but no positioning;
+ * products place it (design.md D15).
+ */
+.ds-tab-bar {
+  --ds-tab-bar-item-height: var(--ds-control-lg);
+  --ds-tab-bar-icon-size: 1.5rem;
+  --ds-tab-bar-indicator-height: 2px;
+
+  box-sizing: border-box;
+  padding-inline: var(--ds-safe-left) var(--ds-safe-right);
+  padding-bottom: max(var(--ds-space-2), var(--ds-safe-bottom));
+  border-top: var(--ds-border-width) solid hsl(var(--border));
+  background: hsl(var(--background));
+  font-family: var(--ds-font-sans);
+}
+
+.ds-tab-bar-list {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-tab-bar-item {
+  display: flex;
+  min-width: 0;
+}
+
+.ds-tab-bar-action {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--ds-tab-bar-item-height);
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-1);
+  border: 0;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font: inherit;
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+/* Indicator bar at the top edge; visible for the current entry */
+.ds-tab-bar-action::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 25%;
+  height: var(--ds-tab-bar-indicator-height);
+  border-radius: 0 0 var(--ds-radius-full) var(--ds-radius-full);
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-tab-bar-action:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: calc(-1 * var(--ds-focus-ring-width));
+}
+
+@media (hover: hover) {
+  .ds-tab-bar-action:where(:hover) {
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Current entry: colour, indicator and heavier weight (Requirement 6.3) */
+.ds-tab-bar-action:where([aria-current='page']) {
+  color: hsl(var(--foreground));
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-tab-bar-action:where([aria-current='page'])::before {
+  opacity: 1;
+}
+
+.ds-tab-bar-action:where(:disabled, [aria-disabled='true']) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ds-tab-bar-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ds-tab-bar-icon :where(svg) {
+  width: var(--ds-tab-bar-icon-size);
+  height: var(--ds-tab-bar-icon-size);
+}
+
+/* appearance="text": label only, a bit larger */
+.ds-tab-bar-icon:where(.ds-tab-bar--text *) {
+  display: none;
+}
+
+.ds-tab-bar-action:where(.ds-tab-bar--text *) {
+  font-size: var(--ds-text-sm);
+}

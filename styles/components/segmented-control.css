@@ -1,0 +1,82 @@
+/*
+ * SegmentedControl: equal-width segments; the indicator slides via
+ * --ds-segment-index / --ds-segment-count (set by the component through `style`).
+ */
+.ds-segmented-control {
+  --ds-segmented-control-height: var(--ds-control-md);
+  --ds-segmented-control-padding: 0.1875rem;
+  --ds-segmented-control-radius: var(--ds-radius-lg);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  box-sizing: border-box;
+  min-height: var(--ds-segmented-control-height);
+  padding: var(--ds-segmented-control-padding);
+  border-radius: var(--ds-segmented-control-radius);
+  background: hsl(var(--muted));
+  font-family: var(--ds-font-sans);
+}
+
+.ds-segmented-control-indicator {
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--ds-segmented-control-padding);
+  inset-inline-start: var(--ds-segmented-control-padding);
+  box-sizing: border-box;
+  width: calc((100% - 2 * var(--ds-segmented-control-padding)) / var(--ds-segment-count, 1));
+  border: var(--ds-border-width) solid hsl(var(--border));
+  border-radius: calc(var(--ds-segmented-control-radius) - var(--ds-segmented-control-padding));
+  background: hsl(var(--background));
+  transform: translateX(calc(var(--ds-segment-index, 0) * 100%));
+  /* Spatial movement: instant under reduced/off (--ds-motion-space: 0) */
+  transition: transform calc(var(--ds-duration-moderate) * var(--ds-motion-space))
+    var(--ds-ease-spring);
+}
+
+.ds-segmented-control-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border: 0;
+  border-radius: calc(var(--ds-segmented-control-radius) - var(--ds-segmented-control-padding));
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-tight);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-segmented-control-item:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+@media (hover: hover) {
+  .ds-segmented-control-item:where(:hover:not(:disabled)) {
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Selected: colour plus heavier weight (Requirement 6.3) */
+.ds-segmented-control-item:where([data-state='on']) {
+  color: hsl(var(--foreground));
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-segmented-control-item:where(:disabled, [data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
