@@ -34,6 +34,10 @@ The accent changes only border, background and text colour; size, spacing and ty
 (Property 2, checked in `tests/e2e/accent.spec.ts`). Choosing a `toneForeground` with enough contrast is the
 product's job.
 
+The neutral defaults are declared on `:root`, `.light` and `.dark`. A `.light` or `.dark` subtree
+inside a tone scope therefore resets the accent to neutral; put the tone class on the themed element
+or inside it (e.g. `<div class="dark mood">`).
+
 ## Accessibility
 
 - `aria-pressed` reflects the state; Space and Enter toggle.

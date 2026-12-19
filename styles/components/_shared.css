@@ -5,6 +5,8 @@
 /* Scroll lock for modal layers (src/lib/scroll-lock.ts toggles it on <html>) */
 .ds-scroll-locked {
   overflow: hidden;
+  /* Keeps the space of a classic scrollbar so the page does not shift sideways */
+  scrollbar-gutter: stable;
   overscroll-behavior: none;
 }
 

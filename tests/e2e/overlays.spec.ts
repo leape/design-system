@@ -26,6 +26,29 @@ function focusIsInsideDialog(page: Page) {
   );
 }
 
+function rootToken(page: Page, name: string) {
+  return page.evaluate(
+    (token) => getComputedStyle(document.documentElement).getPropertyValue(token).trim(),
+    name,
+  );
+}
+
+// CSS side of Property 3: without data-motion the system setting counts, data-motion="full" overrides it
+test('motion tokens follow prefers-reduced-motion unless data-motion is set', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#dialog');
+  await expect(page.locator('html')).not.toHaveAttribute('data-motion');
+  await expect(page.getByTestId('motion-level')).toHaveText('reduced');
+  expect(await rootToken(page, '--ds-motion-space')).toBe('0');
+  expect(await rootToken(page, '--ds-reveal-distance')).toBe('0');
+
+  await page.getByTestId('motion-select').selectOption('full');
+  await expect(page.getByTestId('motion-level')).toHaveText('full');
+  expect(await rootToken(page, '--ds-motion-space')).toBe('1');
+  // The playground build minifies 0.75rem to .75rem
+  expect(await rootToken(page, '--ds-reveal-distance')).toMatch(/^0?\.75rem$/);
+});
+
 for (const level of LEVELS) {
   for (const overlay of OVERLAYS) {
     test(`${overlay.page}: keyboard, focus, scroll lock and unmount (motion ${level})`, async ({

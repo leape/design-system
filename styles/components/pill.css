@@ -36,7 +36,8 @@
   transition:
     background-color var(--ds-duration-fast) var(--ds-ease-standard),
     color var(--ds-duration-fast) var(--ds-ease-standard),
-    border-color var(--ds-duration-fast) var(--ds-ease-standard);
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    transform var(--ds-duration-fast) var(--ds-ease-standard);
 }
 
 .ds-pill:where(:focus-visible) {
@@ -45,9 +46,14 @@
 }
 
 @media (hover: hover) {
-  .ds-pill:where(:hover:not(:disabled)) {
+  .ds-pill:where(:hover:not(:disabled, [data-disabled])) {
     background: var(--ds-pill-hover-background);
   }
+}
+/* Press feedback (also on touch): tint plus a slight scale, no scaling under reduced/off */
+.ds-pill:where(:active:not(:disabled, [data-disabled])) {
+  background: var(--ds-pill-hover-background);
+  transform: scale(calc(1 - 0.03 * var(--ds-motion-space)));
 }
 
 .ds-pill:where(:disabled, [data-disabled]) {

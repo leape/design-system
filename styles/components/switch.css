@@ -5,6 +5,7 @@
   --ds-switch-padding: 0.125rem;
   --ds-switch-thumb-size: calc(var(--ds-switch-height) - 2 * var(--ds-switch-padding));
   --ds-switch-track: hsl(var(--input));
+  --ds-switch-track-hover: hsl(var(--input) / 0.8);
 
   position: relative;
   display: inline-flex;
@@ -37,6 +38,19 @@
 
 .ds-switch:where([data-state='checked']) {
   --ds-switch-track: hsl(var(--primary));
+  --ds-switch-track-hover: hsl(var(--primary) / 0.9);
+}
+@media (hover: hover) {
+  .ds-switch:where(:hover:not(:disabled, [data-disabled])) {
+    background: var(--ds-switch-track-hover);
+  }
+}
+/* Press feedback (also on touch): tint plus a slightly smaller thumb, no scaling under reduced/off */
+.ds-switch:where(:active:not(:disabled, [data-disabled])) {
+  background: var(--ds-switch-track-hover);
+}
+.ds-switch-thumb:where(.ds-switch:active:not(:disabled, [data-disabled]) *) {
+  scale: calc(1 - 0.1 * var(--ds-motion-space));
 }
 
 .ds-switch:where(:disabled, [data-disabled]) {
@@ -52,8 +66,9 @@
   background: hsl(var(--background));
   pointer-events: none;
   /* Spatial movement: instant under reduced/off (--ds-motion-space: 0) */
-  transition: transform calc(var(--ds-duration-moderate) * var(--ds-motion-space))
-    var(--ds-ease-spring);
+  transition:
+    transform calc(var(--ds-duration-moderate) * var(--ds-motion-space)) var(--ds-ease-spring),
+    scale var(--ds-duration-fast) var(--ds-ease-standard);
 }
 
 .ds-switch-thumb:where([data-state='checked']) {

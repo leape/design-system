@@ -170,6 +170,12 @@ The package export `./ui/*` covers new components automatically.
 
 Colours in components come only from semantic tokens; durations and easings only from motion tokens.
 
+The accent defaults (`--ds-tone`, `--ds-tone-foreground`) are declared on `:root`, `.light` and
+`.dark`, so a themed subtree derives them from its own colours. As a consequence, a `.light` or
+`.dark` element inside a product tone scope resets the accent to neutral. Set the tone on the
+themed element itself or on an element inside it (for example `.dark .mood { … }` or
+`<div class="dark mood">`).
+
 ### Extending
 
 - **New component:** add the files of the module contract. Nothing else changes.

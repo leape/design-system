@@ -37,6 +37,11 @@
   outline-offset: var(--ds-focus-ring-offset);
 }
 
+@media (hover: hover) {
+  .ds-textarea:where(:hover:not(:disabled, :focus-visible, [aria-invalid='true'])) {
+    --ds-textarea-border-color: hsl(var(--muted-foreground));
+  }
+}
 .ds-textarea:where([aria-invalid='true']) {
   --ds-textarea-border-color: hsl(var(--destructive));
 }

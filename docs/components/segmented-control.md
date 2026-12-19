@@ -18,7 +18,8 @@ Switch between a few views or ranges with equal-width segments and a sliding ind
 
 Other `<div>` props and `ref` are passed through. Parts: `ds-segmented-control-indicator`,
 `ds-segmented-control-item`. The component sets `--ds-segment-count` and `--ds-segment-index` through
-`style`; the indicator moves with `translateX(index × 100%)`, so nothing is measured.
+`style`; the indicator moves with `translateX(index × 100%)`, so nothing is measured. When the
+root is `dir="rtl"` (Radix `DirectionProvider`), the indicator sets `--ds-segment-direction: -1` and moves the other way.
 
 Usage tokens on `.ds-segmented-control`: `--ds-segmented-control-height`, `--ds-segmented-control-padding`,
 `--ds-segmented-control-radius`.

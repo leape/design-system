@@ -30,12 +30,17 @@
   border: var(--ds-border-width) solid hsl(var(--border));
   border-radius: calc(var(--ds-segmented-control-radius) - var(--ds-segmented-control-padding));
   background: hsl(var(--background));
-  transform: translateX(calc(var(--ds-segment-index, 0) * 100%));
+  /* --ds-segment-direction flips the movement under right-to-left text */
+  transform: translateX(calc(var(--ds-segment-index, 0) * 100% * var(--ds-segment-direction, 1)));
   /* Spatial movement: instant under reduced/off (--ds-motion-space: 0) */
   transition: transform calc(var(--ds-duration-moderate) * var(--ds-motion-space))
     var(--ds-ease-spring);
 }
 
+/* Radix ToggleGroup always writes dir="ltr|rtl" on the root (from its DirectionProvider) */
+.ds-segmented-control-indicator:where([dir='rtl'] > *) {
+  --ds-segment-direction: -1;
+}
 .ds-segmented-control-item {
   display: inline-flex;
   align-items: center;
@@ -65,9 +70,13 @@
 }
 
 @media (hover: hover) {
-  .ds-segmented-control-item:where(:hover:not(:disabled)) {
+  .ds-segmented-control-item:where(:hover:not(:disabled, [data-disabled])) {
     color: hsl(var(--foreground));
   }
+}
+/* Press feedback (also on touch) */
+.ds-segmented-control-item:where(:active:not(:disabled, [data-disabled])) {
+  color: hsl(var(--foreground));
 }
 
 /* Selected: colour plus heavier weight (Requirement 6.3) */

@@ -77,9 +77,13 @@
 }
 
 @media (hover: hover) {
-  .ds-tab-bar-action:where(:hover) {
+  .ds-tab-bar-action:where(:hover:not(:disabled, [aria-disabled='true'])) {
     color: hsl(var(--foreground));
   }
+}
+/* Press feedback (also on touch) */
+.ds-tab-bar-action:where(:active:not(:disabled, [aria-disabled='true'])) {
+  color: hsl(var(--foreground));
 }
 
 /* Current entry: colour, indicator and heavier weight (Requirement 6.3) */

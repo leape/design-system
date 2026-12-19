@@ -32,7 +32,9 @@
   color: hsl(var(--primary));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color var(--ds-duration-fast) var(--ds-ease-standard);
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    background-color var(--ds-duration-fast) var(--ds-ease-standard);
 }
 
 /* Invisible hit area of at least --ds-control-sm (44px on touch devices) */
@@ -49,6 +51,16 @@
 
 .ds-radio-group-item:where([data-state='checked']) {
   --ds-radio-border-color: hsl(var(--primary));
+}
+@media (hover: hover) {
+  .ds-radio-group-item:where(:hover:not(:disabled, [data-disabled])) {
+    border-color: hsl(var(--foreground));
+  }
+}
+/* Press feedback (also on touch) */
+.ds-radio-group-item:where(:active:not(:disabled, [data-disabled])) {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--accent));
 }
 
 .ds-radio-group-item:where(:disabled, [data-disabled]) {
