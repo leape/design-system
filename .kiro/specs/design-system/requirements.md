@@ -142,9 +142,22 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 3. THE CI SHALL Typprüfung, Lint, Tests (inkl. axe und Kontrastprüfung) und Build bei jedem Push ausführen
 4. THE DS SHALL jede Komponente mit einer kurzen Dokumentation (Zweck, Props, Akzent-Schnittstelle, Barrierefreiheit) versehen
 
+### Requirement 10: Icons
+
+**User Story:** Als Produkt-Entwickler*in möchte ich ein einheitliches Standard-Icon-Set, das ich bei Bedarf ganz oder teilweise durch eigene Icons ersetzen kann.
+
+#### Acceptance Criteria
+
+1. THE DS SHALL [Lucide](https://lucide.dev/) (`lucide-react`, exakt gepinnt) als Standard-Icon-Set verwenden und unter `@leape/design-system/icons` für Produkte weiterreichen
+2. THE DS SHALL einen Baustein `Icon` bereitstellen, der jedes Icon-Bauteil (`as`) oder ein benanntes DS-Icon (`name`) mit einheitlicher Größe (`sm`, `md`, `lg`, Standard: Größe des umgebenden Elements) und Strichstärke aus Tokens darstellt
+3. THE DS SHALL Icons ohne `label` für Screenreader ausblenden (`aria-hidden`) und Icons mit `label` als Grafik mit Bezeichnung auszeichnen
+4. THE DS SHALL die Icons, die seine Komponenten selbst verwenden, als benannte Icons führen (`check`, `close`, `chevronDown`, `chevronLeft`, `chevronRight`) und intern nur über diese Namen beziehen
+5. THE DS SHALL einen `IconProvider` bereitstellen, über den ein Produkt einzelne oder alle benannten Icons ersetzen kann; ohne Provider gelten die Lucide-Standards
+6. THE DS SHALL Größen und Strichstärke als Tokens führen, die Produkte überschreiben können
+7. THE DS SHALL die ISC-Lizenz von Lucide unter `licenses/` beilegen
+
 ## Nicht in v0.1
 
-- Icon-Set (Produkte nutzen eigene SVG-Icons oder ein später gewähltes Set)
 - Datums- und Kalender-Komponente (kommt, wenn ein Produkt sie braucht)
 - Datenvisualisierung und Diagramme
 - Layout-Komponenten für Seiten und Raster

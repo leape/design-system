@@ -47,3 +47,7 @@ Ziel: Release `v0.1.0`, das Tides einbinden kann. Mit `*` markierte Unteraufgabe
   - Release-Skript (Build, `dist/` im Release-Commit, Tag), `CHANGELOG.md`, Tag `v0.1.0`; in Tides pinnen (Tides Task 2.2)
   - Hinweis: Tag `v0.1.0` und Pinning in Tides (Tides Task 2.2) bewusst nicht in diesem Lauf; Release-Skript per `--dry-run` geprüft (siehe design.md)
   - _Requirements: 8.2, 8.3_
+
+- [x] 10. Icons
+  - `lucide-react` exakt pinnen, `licenses/LUCIDE-LICENSE`, Export `./icons`; `Icon`, `IconProvider`, `useIcon`, benannte DS-Icons; Größen- und Strich-Tokens; Pill und ToastClose auf benannte Icons umstellen; Doku, Playground-Seite, Tests
+  - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_

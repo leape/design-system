@@ -199,6 +199,21 @@ export function useMotionLevel(): MotionLevel;                              // r
 - **SegmentedControl:** Indikator gleitet mit `--ds-ease-spring` zum aktiven Element (nur bei `full`).
 - **Sheet:** gleitet von unten mit `--ds-duration-moderate`; bei `reduced` nur Einblenden; Griff oben, Safe-Area unten.
 
+### Icons (Requirement 10)
+
+```
+src/icons.ts             # export * from 'lucide-react' (Export "./icons")
+src/lib/icon-registry.ts # Namen der DS-Icons → Lucide-Standards
+src/ui/icon.tsx          # Icon, IconProvider, useIcon, IconName
+styles/components/icon.css
+```
+
+- `Icon` rendert `as` oder das über `name` aufgelöste Bauteil mit Klasse `ds-icon` und Größenvariante. Ohne `size` übernimmt das Icon die Größe, die das umgebende Element vorgibt (Button, TabBar, Pill); die Grundregel steht deshalb in `:where(.ds-icon)` (Spezifität 0), Größenvarianten `.ds-icon:where(.ds-icon--md)` überstimmen den Container bewusst.
+- Tokens: `--ds-icon-sm` (1rem), `--ds-icon-md` (1.25rem), `--ds-icon-lg` (1.5rem) in `base.css`; Strichstärke `--ds-icon-stroke` (1.75) als Usage-Token in `icon.css`, per CSS-`stroke-width` (überstimmt das Attribut von Lucide).
+- `IconProvider icons={{ close: MyClose }}` legt die Überschreibungen in einen React-Kontext; verschachtelte Provider ergänzen die äußeren. `useIcon(name)` liefert das wirksame Bauteil. Pill (Häkchen) und ToastClose (X) nutzen `Icon name=…`.
+- Ersatz-Icons müssen `className`, `aria-hidden`, `focusable` und weitere SVG-Props annehmen (wie Lucide).
+- Produkte nutzen eigene Icons über `@leape/design-system/icons` (gleiche gepinnte Version) oder ein anderes Set über `Icon as={…}`.
+
 ### CSS-Konventionen
 
 - Klassen: `ds-<komponente>`, Varianten `ds-<komponente>--<variante>`, Teile `ds-<komponente>-<teil>`. Zustände über Attribute (`[data-state]`, `[aria-pressed]`, `[aria-current]`).
@@ -275,7 +290,7 @@ Bei Planung und Umsetzung von v0.1 getroffene Entscheidungen. Wo sie vom Text ob
 - **Requirement 4.2 und 6.3:** „Wechsel bei Tabs/Segment“ lautet jetzt „Wechsel bei SegmentedControl“, „ausgewählte Pills und Tabs“ lautet „ausgewählte Pills, Segmente und TabBar-Einträge“ (Folge von D1).
 - **Property 1:** Text an D9 angepasst (`input` statt `border`).
 - **Token `--ds-backdrop`** (neu, `styles/tokens/semantic.css`, nur `:root`): Farbe des Overlays hinter Dialog und Sheet als HSL-Kanäle (`var(--ds-gray-950)`), in beiden Themes dunkel. `.ds-overlay` in `_shared.css` nutzt `hsl(var(--ds-backdrop) / .5)`. Grund: Komponenten verwenden nur semantische Tokens, und kein shadcn-Token passt für einen in beiden Themes dunklen Hintergrund.
-- **Playground-Hilfsdateien:** neben den geplanten Dateien `playground/layout.tsx` (`PageSection`, `Demo`, gemeinsam für `main.tsx` und `csp.tsx`) und `playground/icons.tsx` (Beispiel-Icons nur für den Playground; das DS liefert kein Icon-Set). `registry.ts` braucht je Seite eine Import-Zeile plus einen Eintrag. `csp.html` rendert auch die versteckte Seite `fixtures`, damit die CSP-Prüfung die `tone`-Styles abdeckt.
+- **Playground-Hilfsdateien:** neben den geplanten Dateien `playground/layout.tsx` (`PageSection`, `Demo`, gemeinsam für `main.tsx` und `csp.tsx`) und `playground/icons.tsx` (Playground-Kurznamen für Lucide-Icons aus `src/icons.ts`). `registry.ts` braucht je Seite eine Import-Zeile plus einen Eintrag. `csp.html` rendert auch die versteckte Seite `fixtures`, damit die CSP-Prüfung die `tone`-Styles abdeckt.
 - **Hover nur bei `@media (hover: hover)`:** Hover-Regeln von Button, Pill, SegmentedControl, TabBar, Switch, RadioGroup, Input und Textarea stehen in dieser Media Query, damit Touch-Geräte keinen hängenden Hover-Zustand zeigen. Deaktivierte Elemente sind überall ausgenommen.
 - **Gedrückt (Requirement 5.3):** `:active` steht außerhalb der Hover-Query, damit Touch-Geräte beim Drücken Rückmeldung bekommen. Button und Pill skalieren leicht, der Switch-Knopf verkleinert sich (Skalierung jeweils mal `--ds-motion-space`, bei `reduced`/`off` also keine); Pill und Switch tönen zusätzlich die Fläche, Radio bekommt Rahmen `--foreground` und Fläche `--accent`, Segment und TabBar-Eintrag die Farbe `--foreground`. Input und Textarea haben keinen eigenen Gedrückt-Zustand (das Drücken fokussiert sie; Fokus ist gestaltet); Hover verstärkt dort den Rahmen auf `--muted-foreground`, außer bei Fokus und `aria-invalid`.
 - **Card:** `CardTitle` ist standardmäßig `h3` und bietet ebenfalls `asChild` (für eine andere Überschriftenebene).
