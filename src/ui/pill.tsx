@@ -2,6 +2,7 @@ import * as TogglePrimitive from '@radix-ui/react-toggle';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
 import { toneStyle } from '../lib/tone.js';
+import { Icon } from './icon.js';
 
 export type PillAppearance = 'outline' | 'filled';
 export type PillSize = 'sm' | 'md';
@@ -36,19 +37,7 @@ export function Pill({
       {...props}
     >
       {/* Second selection cue for `filled` (Requirement 6.3); always rendered, shown via CSS */}
-      <svg
-        className="ds-pill-check"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
-      </svg>
+      <Icon name="check" className="ds-pill-check" />
       <span className="ds-pill-label">{children}</span>
     </TogglePrimitive.Root>
   );

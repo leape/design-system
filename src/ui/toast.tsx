@@ -2,6 +2,7 @@ import * as ToastPrimitive from '@radix-ui/react-toast';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
 import { Button, type ButtonProps } from './button.js';
+import { Icon } from './icon.js';
 import { IconButton, type IconButtonProps } from './icon-button.js';
 
 export type ToastVariant = 'default' | 'destructive';
@@ -80,7 +81,7 @@ export function ToastAction({
   );
 }
 
-/** Close button (ghost IconButton). Pass an icon as children to replace the default cross. */
+/** Close button (ghost IconButton). Uses the named `close` icon; pass children to replace it here. */
 export function ToastClose({
   label = 'Close',
   variant = 'ghost',
@@ -96,19 +97,7 @@ export function ToastClose({
         className={cx('ds-toast-close', className)}
         {...props}
       >
-        {children ?? (
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        )}
+        {children ?? <Icon name="close" />}
       </IconButton>
     </ToastPrimitive.Close>
   );
