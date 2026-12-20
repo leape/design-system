@@ -4,3 +4,5 @@ package-lock.json
 .kiro
 playwright-report
 test-results
+.agents
+.worktrees
