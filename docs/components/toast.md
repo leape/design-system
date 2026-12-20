@@ -18,17 +18,17 @@ Short, non-blocking notification at the bottom edge, optionally with one action 
 
 ## Props
 
-| Prop                                    | Type                                  | Default          | Notes                                                          |
-| --------------------------------------- | ------------------------------------- | ---------------- | -------------------------------------------------------------- |
-| `duration`                              | `number` (ms)                         | `5000`           | `ToastProvider` (all toasts) or `Toast` (one)                  |
-| `swipeDirection`                        | `'up' \| 'down' \| 'left' \| 'right'` | `'down'`         | `ToastProvider`                                                |
-| `label`                                 | `string`                              | `'Notification'` | `ToastProvider`: prefix read out with each toast               |
-| `hotkey`                                | `string[]`                            | `['F8']`         | `ToastViewport`: moves focus to the toasts                     |
-| `variant`                               | `'default' \| 'destructive'`          | `'default'`      | `Toast`                                                        |
-| `open` / `defaultOpen` / `onOpenChange` |                                       |                  | `Toast`: controlled / uncontrolled                             |
-| `altText`                               | `string`                              | required         | `ToastAction`: how to do the same without the toast            |
-| `label`                                 | `string`                              | `'Close'`        | `ToastClose`: accessible name; children replace the cross icon |
-| `className`                             | `string`                              |                  | Merged with the part class                                     |
+| Prop                                    | Type                                  | Default          | Notes                                                                                                  |
+| --------------------------------------- | ------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `duration`                              | `number` (ms)                         | `5000`           | `ToastProvider` (all toasts) or `Toast` (one)                                                          |
+| `swipeDirection`                        | `'up' \| 'down' \| 'left' \| 'right'` | `'down'`         | `ToastProvider`                                                                                        |
+| `label`                                 | `string`                              | `'Notification'` | `ToastProvider`: prefix read out with each toast                                                       |
+| `hotkey`                                | `string[]`                            | `['F8']`         | `ToastViewport`: moves focus to the toasts                                                             |
+| `variant`                               | `'default' \| 'destructive'`          | `'default'`      | `Toast`                                                                                                |
+| `open` / `defaultOpen` / `onOpenChange` |                                       |                  | `Toast`: controlled / uncontrolled                                                                     |
+| `altText`                               | `string`                              | required         | `ToastAction`: how to do the same without the toast                                                    |
+| `label`                                 | `string`                              | `'Close'`        | `ToastClose`: accessible name; children replace the named `close` icon here, `IconProvider` everywhere |
+| `className`                             | `string`                              |                  | Merged with the part class                                                                             |
 
 All other props of the Radix part (or Button/IconButton) and `ref` are passed through.
 

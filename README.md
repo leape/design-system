@@ -73,6 +73,25 @@ All components accept `className` (merged with the `ds-*` classes) and `ref` (Re
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
+### Icons
+
+The default icon set is [Lucide](https://lucide.dev/), pinned with the design system. Import icons from
+the package so products use the same version, and render them with `Icon`:
+
+```tsx
+import { CalendarDays } from '@leape/design-system/icons';
+import { Icon, IconProvider } from '@leape/design-system/ui/icon';
+
+<Icon as={CalendarDays} size="md" label="History" />;
+
+// Replace the icons the design system's components use (check, close, chevrons):
+<IconProvider icons={{ close: MyCloseIcon }}>
+  <App />
+</IconProvider>;
+```
+
+Details in [docs/components/icon.md](docs/components/icon.md).
+
 ### Themes
 
 Without any setting the theme follows `prefers-color-scheme`. Force a theme with
@@ -108,23 +127,24 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 
 ## Components
 
-| Component                                                | Purpose                                       |
-| -------------------------------------------------------- | --------------------------------------------- |
-| [Button](docs/components/button.md)                      | Action button with variants and sizes         |
-| [IconButton](docs/components/icon-button.md)             | Square button with an icon and required label |
-| [Input](docs/components/input.md)                        | Single-line text field                        |
-| [Textarea](docs/components/textarea.md)                  | Multi-line text field                         |
-| [Label](docs/components/label.md)                        | Form label                                    |
-| [Card](docs/components/card.md)                          | Surface with header, content and footer parts |
-| [VisuallyHidden](docs/components/visually-hidden.md)     | Content for assistive technology only         |
-| [Pill](docs/components/pill.md)                          | Toggle chip with accent colour                |
-| [Switch](docs/components/switch.md)                      | On/off switch                                 |
-| [RadioGroup](docs/components/radio-group.md)             | Single choice from a list                     |
-| [SegmentedControl](docs/components/segmented-control.md) | Single choice with a sliding indicator        |
-| [TabBar](docs/components/tab-bar.md)                     | Bottom navigation building block, router-free |
-| [Dialog](docs/components/dialog.md)                      | Modal dialog                                  |
-| [Sheet](docs/components/sheet.md)                        | Modal sheet sliding in from the bottom        |
-| [Toast](docs/components/toast.md)                        | Short, temporary feedback message             |
+| Component                                                | Purpose                                            |
+| -------------------------------------------------------- | -------------------------------------------------- |
+| [Button](docs/components/button.md)                      | Action button with variants and sizes              |
+| [Icon](docs/components/icon.md)                          | Icon with size tokens, Lucide default, overridable |
+| [IconButton](docs/components/icon-button.md)             | Square button with an icon and required label      |
+| [Input](docs/components/input.md)                        | Single-line text field                             |
+| [Textarea](docs/components/textarea.md)                  | Multi-line text field                              |
+| [Label](docs/components/label.md)                        | Form label                                         |
+| [Card](docs/components/card.md)                          | Surface with header, content and footer parts      |
+| [VisuallyHidden](docs/components/visually-hidden.md)     | Content for assistive technology only              |
+| [Pill](docs/components/pill.md)                          | Toggle chip with accent colour                     |
+| [Switch](docs/components/switch.md)                      | On/off switch                                      |
+| [RadioGroup](docs/components/radio-group.md)             | Single choice from a list                          |
+| [SegmentedControl](docs/components/segmented-control.md) | Single choice with a sliding indicator             |
+| [TabBar](docs/components/tab-bar.md)                     | Bottom navigation building block, router-free      |
+| [Dialog](docs/components/dialog.md)                      | Modal dialog                                       |
+| [Sheet](docs/components/sheet.md)                        | Modal sheet sliding in from the bottom             |
+| [Toast](docs/components/toast.md)                        | Short, temporary feedback message                  |
 
 Not included in v0.1: Tabs, Select, Collapsible (added when needed).
 
@@ -185,8 +205,11 @@ themed element itself or on an element inside it (for example `.dark .mood { …
 - **New token:** add a raw value to `base.css` only if no step fits, then the semantic token to
   `semantic.css` (light and dark). Contrast-relevant pairs belong in `tests/tokens/contrast.test.ts`.
   A token used by one component only is a usage token in that component's partial.
+- **New named icon:** add the name and its Lucide default in `src/lib/icon-registry.ts`, use it via
+  `<Icon name="…" />`, and list it in `docs/components/icon.md`. Never import Lucide directly in a
+  component.
 - **Shared code:** TypeScript helpers used by more than one component live in `src/lib/` (`cx`, tone
-  style, dev warnings, scroll lock, modal root and overlay); shared CSS (overlay, scroll lock,
+  style, dev warnings, scroll lock, modal root and overlay, icon registry); shared CSS (overlay, scroll lock,
   keyframes) lives in `styles/components/_shared.css`.
 
 ## Development
@@ -223,6 +246,8 @@ the components under a strict Content Security Policy.
 
 - Components are derived from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT) and built on
   [Radix Primitives](https://github.com/radix-ui/primitives) (MIT).
+- Default icons are [Lucide](https://lucide.dev/) (ISC), see
+  [`licenses/LUCIDE-LICENSE`](licenses/LUCIDE-LICENSE).
 - Motion token values are taken from the MDK by Tobias Oberpaul (MIT); the overall approach is adapted
   from his design system. Details in [`licenses/MDK-NOTICE.md`](licenses/MDK-NOTICE.md).
 

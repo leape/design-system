@@ -43,7 +43,8 @@ or inside it (e.g. `<div class="dark mood">`).
 - `aria-pressed` reflects the state; Space and Enter toggle.
 - Selection is never shown by colour alone: `outline` becomes filled when pressed; `filled` shows a check
   mark and a heavier weight when pressed (Requirement 6.3).
-- The check mark is decorative (`aria-hidden`).
+- The check mark is decorative (`aria-hidden`). It is the named icon `check`; replace it via
+  `IconProvider` (see [Icon](icon.md)).
 
 ## Example
 
