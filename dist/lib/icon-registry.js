@@ -1,0 +1,13 @@
+import { Check, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
+/**
+ * Icons the design system's own components use. Components refer to them only by name,
+ * so a product can replace them through `IconProvider`.
+ * Adding a name: add it here with its Lucide default and document it in docs/components/icon.md.
+ */
+export const defaultIcons = {
+    check: Check,
+    close: X,
+    chevronDown: ChevronDown,
+    chevronLeft: ChevronLeft,
+    chevronRight: ChevronRight,
+};
