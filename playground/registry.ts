@@ -4,6 +4,7 @@ import ButtonPage from './pages/button.js';
 import CardPage from './pages/card.js';
 import DialogPage from './pages/dialog.js';
 import FixturesPage from './pages/fixtures.js';
+import IconPage from './pages/icon.js';
 import IconButtonPage from './pages/icon-button.js';
 import InputPage from './pages/input.js';
 import LabelPage from './pages/label.js';
@@ -29,6 +30,7 @@ export type PlaygroundPage = {
 // One line per page.
 export const pages: PlaygroundPage[] = [
   { id: 'button', title: 'Button', Component: ButtonPage },
+  { id: 'icon', title: 'Icon', Component: IconPage },
   { id: 'icon-button', title: 'IconButton', Component: IconButtonPage },
   { id: 'input', title: 'Input', Component: InputPage },
   { id: 'textarea', title: 'Textarea', Component: TextareaPage },
