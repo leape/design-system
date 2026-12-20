@@ -1,0 +1,29 @@
+/*
+ * Icon: size and stroke from tokens.
+ * The base size rule has zero specificity so containers (Button, TabBar, Pill) can size icons;
+ * an explicit size variant wins over the container on purpose.
+ */
+.ds-icon {
+  --ds-icon-stroke: 1.75;
+
+  flex-shrink: 0;
+  stroke-width: var(--ds-icon-stroke);
+}
+
+:where(.ds-icon) {
+  width: 1em;
+  height: 1em;
+}
+
+.ds-icon:where(.ds-icon--sm) {
+  width: var(--ds-icon-sm);
+  height: var(--ds-icon-sm);
+}
+.ds-icon:where(.ds-icon--md) {
+  width: var(--ds-icon-md);
+  height: var(--ds-icon-md);
+}
+.ds-icon:where(.ds-icon--lg) {
+  width: var(--ds-icon-lg);
+  height: var(--ds-icon-lg);
+}
