@@ -35,7 +35,7 @@ built `dist/` folder, so no build step runs on install.
 ```json
 {
   "dependencies": {
-    "@leape/design-system": "github:leape/design-system#v0.1.0"
+    "@leape/design-system": "github:leape/design-system#v0.2.0"
   }
 }
 ```
