@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Tooltip (`@leape/design-system/ui/tooltip`) on Radix Tooltip (`@radix-ui/react-tooltip` 1.5.3,
+  pinned): popover surface, placement on all four sides with collision handling,
+  delays `none`, `fast`, `slow`, no arrow. Docs in `docs/components/tooltip.md`.
+- Layer token `--ds-layer-tooltip` (70), above modal and toast.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

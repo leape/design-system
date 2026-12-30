@@ -16,6 +16,7 @@ import SwitchPage from './pages/switch.js';
 import TabBarPage from './pages/tab-bar.js';
 import TextareaPage from './pages/textarea.js';
 import ToastPage from './pages/toast.js';
+import TooltipPage from './pages/tooltip.js';
 import VisuallyHiddenPage from './pages/visually-hidden.js';
 
 export type PlaygroundPage = {
@@ -45,6 +46,7 @@ export const pages: PlaygroundPage[] = [
   { id: 'dialog', title: 'Dialog', Component: DialogPage },
   { id: 'sheet', title: 'Sheet', Component: SheetPage },
   { id: 'toast', title: 'Toast', Component: ToastPage },
+  { id: 'tooltip', title: 'Tooltip', Component: TooltipPage },
   { id: 'accent', title: 'Accent (product example)', Component: AccentPage },
   { id: 'fixtures', title: 'Fixtures', Component: FixturesPage, hidden: true },
 ];

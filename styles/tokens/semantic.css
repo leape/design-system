@@ -100,7 +100,7 @@
   /* Focus */
   --ds-focus-outline: var(--ds-focus-ring-width) solid hsl(var(--ring));
 
-  /* Floating layers (dialog, sheet, toast): the only shadow */
+  /* Floating layers (dialog, sheet, toast, tooltip): the only shadow */
   --ds-shadow-float: 0 1px 2px hsl(var(--foreground) / 0.06);
 }
 
@@ -118,9 +118,11 @@
   --ds-border-width: 1px;
   /* Backdrop behind modal layers, dark in both themes (HSL channels; use with alpha) */
   --ds-backdrop: var(--ds-gray-950);
-  /* Stacking order of layers the DS renders at the top level (portals, toast viewport) */
+  /* Stacking order of layers the DS renders at the top level (portals, toast viewport).
+     Tooltips sit on top so they also show inside dialogs. */
   --ds-layer-modal: 50;
   --ds-layer-toast: 60;
+  --ds-layer-tooltip: 70;
 
   /* Safe area for components at the screen edge */
   --ds-safe-top: env(safe-area-inset-top, 0px);

@@ -1,0 +1,60 @@
+/*
+ * Tooltip: short description next to its trigger, without arrow.
+ * Radix positions the surface in a portal (inline styles via the CSSOM, CSP-safe).
+ */
+.ds-tooltip {
+  --ds-tooltip-max-width: min(20rem, calc(100vw - 2 * var(--ds-space-4)));
+  --ds-tooltip-padding-block: var(--ds-space-1);
+  --ds-tooltip-padding-inline: var(--ds-space-2);
+  --ds-tooltip-radius: var(--ds-radius-sm);
+  --ds-tooltip-background: hsl(var(--popover));
+  --ds-tooltip-foreground: hsl(var(--popover-foreground));
+  --ds-tooltip-border-color: hsl(var(--border));
+  /* Distance the surface travels in from the trigger; 0 at motion `reduced` and `off` */
+  --ds-tooltip-shift: calc(var(--ds-space-1) * var(--ds-motion-space));
+  z-index: var(--ds-layer-tooltip);
+  box-sizing: border-box;
+  max-width: var(--ds-tooltip-max-width);
+  padding: var(--ds-tooltip-padding-block) var(--ds-tooltip-padding-inline);
+  border: var(--ds-border-width) solid var(--ds-tooltip-border-color);
+  border-radius: var(--ds-tooltip-radius);
+  background: var(--ds-tooltip-background);
+  color: var(--ds-tooltip-foreground);
+  box-shadow: var(--ds-shadow-float);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-sm);
+  font-style: normal;
+  font-weight: var(--ds-weight-regular);
+  line-height: var(--ds-leading-normal);
+  overflow-wrap: break-word;
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
+/* Enter and exit: one animation per state (Radix Presence unmounts on animationend) */
+.ds-tooltip:where([data-state='delayed-open'], [data-state='instant-open']) {
+  animation: ds-tooltip-in var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-tooltip:where([data-state='closed']) {
+  animation: ds-fade-out var(--ds-duration-fast) var(--ds-ease-standard) forwards;
+}
+
+/* The surface moves in from the trigger side */
+.ds-tooltip:where([data-side='bottom']) {
+  --ds-tooltip-from: 0 calc(-1 * var(--ds-tooltip-shift));
+}
+.ds-tooltip:where([data-side='top']) {
+  --ds-tooltip-from: 0 var(--ds-tooltip-shift);
+}
+.ds-tooltip:where([data-side='right']) {
+  --ds-tooltip-from: calc(-1 * var(--ds-tooltip-shift)) 0;
+}
+.ds-tooltip:where([data-side='left']) {
+  --ds-tooltip-from: var(--ds-tooltip-shift) 0;
+}
+
+@keyframes ds-tooltip-in {
+  from {
+    opacity: 0;
+    translate: var(--ds-tooltip-from, 0 0);
+  }
+}
