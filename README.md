@@ -73,6 +73,10 @@ All components accept `className` (merged with the `ds-*` classes) and `ref` (Re
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
+Some components also work without React, as markup with the `ds-*` classes (Tooltip). Their
+framework-free helpers live under `@leape/design-system/dom/*`, for example
+`import { dismissableTooltips } from '@leape/design-system/dom/tooltip';`.
+
 ### Icons
 
 The default icon set is [Lucide](https://lucide.dev/), pinned with the design system. Import icons from

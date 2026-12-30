@@ -3,7 +3,12 @@
 ## Purpose
 
 Short description of a control, shown on hover and keyboard focus (Radix Tooltip). Modelled on the
-DB UX Design System tooltip (placement, delay), without the arrow.
+DB UX Design System tooltip (placement, delay), without the arrow. Two variants with the same look:
+
+- **React** (`@leape/design-system/ui/tooltip`): Radix positions it in a portal and flips it when
+  there is no room.
+- **CSS only** (markup with classes, for Astro or plain HTML): the tooltip sits next to its trigger
+  on a fixed side; a small script adds Escape. See [CSS only](#css-only).
 
 Use it for supplementary text only. A tooltip does not open on touch, so nothing essential may live
 only in a tooltip. For content the user opens on purpose (also on touch), use a toggletip or popover
@@ -39,6 +44,53 @@ Usage tokens on `.ds-tooltip`: `--ds-tooltip-max-width` (`min(20rem, 100vw - 2re
 `--ds-tooltip-padding-block`, `--ds-tooltip-padding-inline`, `--ds-tooltip-radius`,
 `--ds-tooltip-background`, `--ds-tooltip-foreground`, `--ds-tooltip-border-color`,
 `--ds-tooltip-shift`.
+
+## CSS only
+
+Wrap the trigger and the tooltip in `.ds-tooltip-anchor`. The tooltip opens while the pointer is
+over the anchor (after the delay) and at once when the trigger has keyboard focus.
+
+```html
+<span class="ds-tooltip-anchor" data-delay="fast">
+  <button
+    type="button"
+    class="ds-button ds-button--ghost ds-button--icon ds-icon-button"
+    aria-label="Copy link"
+    aria-describedby="copy-tip"
+  >
+    …
+  </button>
+  <span class="ds-tooltip" role="tooltip" id="copy-tip" data-side="top">Copies the address</span>
+</span>
+```
+
+```ts
+// Once per page, e.g. in an Astro <script>: Escape closes open tooltips
+import { dismissableTooltips } from '@leape/design-system/dom/tooltip';
+dismissableTooltips();
+```
+
+| Attribute    | On                   | Values                                  | Default  |
+| ------------ | -------------------- | --------------------------------------- | -------- |
+| `data-delay` | `.ds-tooltip-anchor` | `fast` (300 ms), `slow` (500 ms)        | none (0) |
+| `data-side`  | `.ds-tooltip`        | `bottom`, `top`, `left`, `right`        | `bottom` |
+| `data-align` | `.ds-tooltip`        | `start`, `end` (for `top` and `bottom`) | centred  |
+
+- The tooltip must be a direct child of the anchor, next to the trigger, not inside it: inside a
+  button its text would become part of the button's name.
+- Link it with `aria-describedby` on the trigger. If the trigger already contains the same text
+  (for example as visually hidden text), set `aria-hidden="true"` on the tooltip instead, so it is
+  not read twice.
+- The trigger must be focusable. Use a button or link; for a non-interactive element add
+  `tabindex="0"` and a focus style.
+- There is no collision handling. Near a screen edge choose `data-side` / `data-align` so the
+  tooltip stays in view.
+- `dismissableTooltips(root?)` listens on the document, covers anchors added later and returns a
+  function that removes the listener. Escape sets `data-dismissed` on the open anchors; it is
+  removed once the pointer has left the anchor and focus has moved out.
+
+Usage tokens on `.ds-tooltip-anchor`: `--ds-tooltip-offset` (distance to the trigger),
+`--ds-tooltip-delay` (set by `data-delay`).
 
 ## Accent interface
 

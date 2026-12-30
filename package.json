@@ -20,6 +20,10 @@
       "types": "./dist/ui/*.d.ts",
       "import": "./dist/ui/*.js"
     },
+    "./dom/*": {
+      "types": "./dist/dom/*.d.ts",
+      "import": "./dist/dom/*.js"
+    },
     "./motion": {
       "types": "./dist/motion.d.ts",
       "import": "./dist/motion.js"

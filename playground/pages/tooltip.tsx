@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { dismissableTooltips } from '../../src/dom/tooltip.js';
 import { Link } from '../../src/icons.js';
 import { Button } from '../../src/ui/button.js';
 import { Icon } from '../../src/ui/icon.js';
@@ -13,6 +15,7 @@ import { Demo } from '../layout.js';
 const SIDES: NonNullable<TooltipContentProps['side']>[] = ['bottom', 'top', 'left', 'right'];
 
 export default function TooltipPage() {
+  useEffect(() => dismissableTooltips(), []);
   return (
     <>
       <Demo title="Placement">
@@ -53,6 +56,40 @@ export default function TooltipPage() {
             than the screen.
           </TooltipContent>
         </Tooltip>
+      </Demo>
+      <Demo title="CSS only (no React)">
+        {SIDES.map((side) => (
+          <span key={side} className="ds-tooltip-anchor">
+            <button
+              type="button"
+              className="ds-button ds-button--outline ds-button--md"
+              aria-describedby={`css-tooltip-${side}`}
+            >
+              CSS {side}
+            </button>
+            <span className="ds-tooltip" role="tooltip" id={`css-tooltip-${side}`} data-side={side}>
+              CSS tooltip {side}
+            </span>
+          </span>
+        ))}
+        <span className="ds-tooltip-anchor" data-delay="fast">
+          <button
+            type="button"
+            className="ds-button ds-button--outline ds-button--md"
+            aria-describedby="css-tooltip-end"
+          >
+            CSS end, fast
+          </button>
+          <span
+            className="ds-tooltip"
+            role="tooltip"
+            id="css-tooltip-end"
+            data-side="top"
+            data-align="end"
+          >
+            Aligned to the end edge, opens after 300 ms
+          </span>
+        </span>
       </Demo>
     </>
   );

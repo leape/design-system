@@ -1,6 +1,8 @@
 /*
  * Tooltip: short description next to its trigger, without arrow.
- * Radix positions the surface in a portal (inline styles via the CSSOM, CSP-safe).
+ * React: Radix positions the surface in a portal (inline styles via the CSSOM, CSP-safe).
+ * CSS only: the surface sits next to its trigger inside .ds-tooltip-anchor and shows on
+ * hover and keyboard focus; src/dom/tooltip.ts adds Escape.
  */
 .ds-tooltip {
   --ds-tooltip-max-width: min(20rem, calc(100vw - 2 * var(--ds-space-4)));
@@ -39,7 +41,7 @@
 }
 
 /* The surface moves in from the trigger side */
-.ds-tooltip:where([data-side='bottom']) {
+.ds-tooltip:where([data-side='bottom'], :not([data-side])) {
   --ds-tooltip-from: 0 calc(-1 * var(--ds-tooltip-shift));
 }
 .ds-tooltip:where([data-side='top']) {
@@ -57,4 +59,122 @@
     opacity: 0;
     translate: var(--ds-tooltip-from, 0 0);
   }
+}
+
+/* CSS-only variant */
+.ds-tooltip-anchor {
+  --ds-tooltip-delay: 0ms;
+  --ds-tooltip-offset: var(--ds-space-2);
+  position: relative;
+  display: inline-flex;
+}
+.ds-tooltip-anchor:where([data-delay='fast']) {
+  --ds-tooltip-delay: 300ms;
+}
+.ds-tooltip-anchor:where([data-delay='slow']) {
+  --ds-tooltip-delay: 500ms;
+}
+
+.ds-tooltip:where(.ds-tooltip-anchor > *) {
+  position: absolute;
+  width: max-content;
+  visibility: hidden;
+  opacity: 0;
+  translate: var(--ds-tooltip-from, 0 0);
+  /* Hiding: fade first, then switch visibility off */
+  transition:
+    opacity var(--ds-duration-fast) var(--ds-ease-standard),
+    translate var(--ds-duration-fast) var(--ds-ease-standard),
+    visibility 0s linear var(--ds-duration-fast);
+}
+/*
+ * Covers the gap between trigger and tooltip while hovered, so the pointer can move onto the
+ * tooltip (WCAG 1.4.13). Only on the tooltip's side, so it never widens the page.
+ */
+.ds-tooltip-anchor:where(:hover)::after {
+  content: '';
+  position: absolute;
+}
+.ds-tooltip-anchor:where(
+    :hover:has(> .ds-tooltip[data-side='bottom'], > .ds-tooltip:not([data-side]))
+  )::after {
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--ds-tooltip-offset);
+}
+.ds-tooltip-anchor:where(:hover:has(> .ds-tooltip[data-side='top']))::after {
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--ds-tooltip-offset);
+}
+.ds-tooltip-anchor:where(:hover:has(> .ds-tooltip[data-side='left']))::after {
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  width: var(--ds-tooltip-offset);
+}
+.ds-tooltip-anchor:where(:hover:has(> .ds-tooltip[data-side='right']))::after {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--ds-tooltip-offset);
+}
+
+/* Placement: data-side on the tooltip (default bottom), data-align for top and bottom */
+.ds-tooltip:where(
+  .ds-tooltip-anchor > [data-side='bottom'],
+  .ds-tooltip-anchor > :not([data-side])
+) {
+  top: calc(100% + var(--ds-tooltip-offset));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ds-tooltip:where(.ds-tooltip-anchor > [data-side='top']) {
+  bottom: calc(100% + var(--ds-tooltip-offset));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ds-tooltip:where(.ds-tooltip-anchor > [data-side='left']) {
+  top: 50%;
+  right: calc(100% + var(--ds-tooltip-offset));
+  transform: translateY(-50%);
+}
+.ds-tooltip:where(.ds-tooltip-anchor > [data-side='right']) {
+  top: 50%;
+  left: calc(100% + var(--ds-tooltip-offset));
+  transform: translateY(-50%);
+}
+.ds-tooltip:where(
+  .ds-tooltip-anchor
+    > [data-align='start']:is([data-side='top'], [data-side='bottom'], :not([data-side]))
+) {
+  left: 0;
+  transform: none;
+}
+.ds-tooltip:where(
+  .ds-tooltip-anchor
+    > [data-align='end']:is([data-side='top'], [data-side='bottom'], :not([data-side]))
+) {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+/* Open on hover (after the delay) and at once on keyboard focus */
+.ds-tooltip:where(.ds-tooltip-anchor:hover > *, .ds-tooltip-anchor:has(:focus-visible) > *) {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: var(--ds-tooltip-delay);
+}
+.ds-tooltip:where(.ds-tooltip-anchor:has(:focus-visible) > *) {
+  transition-delay: 0ms;
+}
+/* Escape (src/dom/tooltip.ts) */
+.ds-tooltip:where(.ds-tooltip-anchor[data-dismissed] > *) {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0ms;
 }
