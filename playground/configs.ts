@@ -4,6 +4,7 @@ import { Icon } from '../src/ui/icon.js';
 import { IconButton } from '../src/ui/icon-button.js';
 import { Input } from '../src/ui/input.js';
 import { Link } from '../src/ui/link.js';
+import { Loader } from '../src/ui/loader.js';
 import { Pill } from '../src/ui/pill.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
 import { Select } from '../src/ui/select.js';
@@ -130,6 +131,25 @@ export const configs: Record<string, Config> = {
         tone: TONES[String(tone)],
       },
       children: [String(text)],
+    }),
+  },
+  loader: {
+    controls: {
+      variant: { type: 'choice', label: 'variant', options: ['spinner', 'dots'] },
+      size: { type: 'choice', label: 'size', options: ['1em', 'sm', 'md', 'lg'] },
+      text: { type: 'text', label: 'Text', initial: 'Loading entries' },
+      hidden: { type: 'switch', label: 'Text for screen readers only' },
+    },
+    build: ({ variant, size, text, hidden }) => ({
+      component: Loader,
+      name: 'Loader',
+      from: 'ui/loader',
+      props: {
+        variant: unless(variant, 'spinner'),
+        size: unless(size, '1em'),
+        label: hidden ? optional(text) : undefined,
+      },
+      children: text && !hidden ? [String(text)] : undefined,
     }),
   },
   pill: {

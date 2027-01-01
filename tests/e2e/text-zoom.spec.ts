@@ -29,7 +29,7 @@ test('no ds-* element clips or overflows its content at 200 % text size', async 
     const describe = (element: Element) =>
       `${element.tagName.toLowerCase()}.${[...element.classList].join('.')}`;
     return [...document.querySelectorAll<HTMLElement>('[class*="ds-"]')]
-      .filter((element) => !element.matches('.ds-visually-hidden, .ds-link-hint'))
+      .filter((element) => !element.matches('.ds-visually-hidden, .ds-link-hint, .ds-loader-label'))
       .flatMap((element) => {
         const style = getComputedStyle(element);
         const wider = element.scrollWidth > element.clientWidth + 1;

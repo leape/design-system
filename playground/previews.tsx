@@ -7,6 +7,7 @@ import { IconButton } from '../src/ui/icon-button.js';
 import { Input } from '../src/ui/input.js';
 import { Label } from '../src/ui/label.js';
 import { Link } from '../src/ui/link.js';
+import { Loader } from '../src/ui/loader.js';
 import { Pill } from '../src/ui/pill.js';
 import { RadioGroup, RadioGroupItem } from '../src/ui/radio-group.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
@@ -135,6 +136,12 @@ export const previews: Record<string, ReactNode> = {
       <div className="ds-toast-title">Entry saved</div>
       <div className="ds-toast-description">Mood: calm, 08:30</div>
     </div>
+  ),
+  loader: (
+    <>
+      <Loader size="lg" />
+      <Loader variant="dots" size="lg" />
+    </>
   ),
   popover: (
     <div className="pg-tile-column">

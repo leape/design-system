@@ -20,6 +20,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Select (`@leape/design-system/ui/select`): native `<select>` with `placeholder` and `invalid`. The list
   is styled where the browser supports `appearance: base-select` and the system's own elsewhere. Also
   as CSS-only markup (`.ds-select`). Docs in `docs/components/select.md`.
+- Loader (`@leape/design-system/ui/loader`): loading indicator as `spinner` or `dots`, in the text
+  colour, with visible text or a screen reader `label`. Follows the motion levels. Also as CSS-only markup
+  (`.ds-loader`). Docs in `docs/components/loader.md`.
 - Tokens `--ds-shadow-popover` and `--ds-layer-popover` (50, same level as modal layers).
 
 ### Changed

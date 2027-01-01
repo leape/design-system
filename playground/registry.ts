@@ -9,6 +9,7 @@ import IconButtonPage from './pages/icon-button.js';
 import InputPage from './pages/input.js';
 import LabelPage from './pages/label.js';
 import LinkPage from './pages/link.js';
+import LoaderPage from './pages/loader.js';
 import PillPage from './pages/pill.js';
 import PopoverPage from './pages/popover.js';
 import RadioGroupPage from './pages/radio-group.js';
@@ -23,7 +24,15 @@ import TooltipPage from './pages/tooltip.js';
 import VisuallyHiddenPage from './pages/visually-hidden.js';
 
 /** Sections of the start page and the navigation, in this order. */
-export const groups = ['Actions', 'Forms', 'Navigation', 'Overlays', 'Content', 'Theming'] as const;
+export const groups = [
+  'Actions',
+  'Forms',
+  'Navigation',
+  'Overlays',
+  'Feedback',
+  'Content',
+  'Theming',
+] as const;
 
 export type PlaygroundPage = {
   /** Hash route and `data-page` value */
@@ -65,7 +74,8 @@ export const pages: PlaygroundPage[] = [
   { id: 'tab-bar', title: 'TabBar', group: 'Navigation', Component: TabBarPage },
   { id: 'dialog', title: 'Dialog', group: 'Overlays', Component: DialogPage },
   { id: 'sheet', title: 'Sheet', group: 'Overlays', Component: SheetPage },
-  { id: 'toast', title: 'Toast', group: 'Overlays', Component: ToastPage },
+  { id: 'toast', title: 'Toast', group: 'Feedback', Component: ToastPage },
+  { id: 'loader', title: 'Loader', group: 'Feedback', Component: LoaderPage },
   { id: 'popover', title: 'Popover', group: 'Overlays', Component: PopoverPage },
   { id: 'tooltip', title: 'Tooltip', group: 'Overlays', Component: TooltipPage },
   { id: 'accent', title: 'Accent (product example)', group: 'Theming', Component: AccentPage },

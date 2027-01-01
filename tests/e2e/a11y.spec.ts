@@ -18,12 +18,18 @@ async function open(page: Page, hash: string, theme: (typeof THEMES)[number]) {
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 }
 
-/** Waits until animations and colour transitions are done, so colours are final. */
+/** Waits until finite animations and colour transitions are done, so colours are final. */
 async function settle(page: Page) {
   await page.evaluate(async () => {
     // Two frames, so transitions started by the last change are registered
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    await Promise.all(document.getAnimations().map((animation) => animation.finished));
+    await Promise.all(
+      document
+        .getAnimations()
+        // Loaders never finish
+        .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+        .map((animation) => animation.finished),
+    );
   });
 }
 
