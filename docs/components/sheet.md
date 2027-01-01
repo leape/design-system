@@ -43,7 +43,7 @@ None. The surface uses `--popover` / `--popover-foreground`.
 
 - `role="dialog"`, named by `SheetTitle` (required) and described by `SheetDescription`.
 - Focus moves inside on open, is trapped, and returns to the trigger on close. Escape and a tap on the backdrop close the sheet.
-- Content taller than `--ds-sheet-max-height` scrolls inside the sheet; the page behind is locked (`ds-scroll-locked` on `<html>`, CSP-safe).
+- Content taller than `--ds-sheet-max-height` scrolls inside the sheet; the page behind is locked (`ds-scroll-locked` on `<html>`, CSP-safe). See [decision 0001](../decisions/0001-own-overlay-and-scroll-lock.md).
 - The bottom padding includes the safe area (`--ds-safe-bottom`), the side padding the left/right safe areas.
 - Motion: at `full` the sheet slides up on the spring curve; at `reduced` it only fades; at `off` it appears instantly.
 

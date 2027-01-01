@@ -37,6 +37,8 @@ The values live in `styles/tokens/semantic.css`, the steps of a component in its
 
 ## Rules
 
+Why they are this way: [decision 0004](decisions/0004-height-scale-and-hit-area.md).
+
 1. **Same name, same height.** `sm` is 36 px in every component that has it, so a Button, a Chip and a Badge of the
    same size line up in a row.
 2. **Only the height is shared.** Font size and padding belong to the component: Input and Select use 16 px text, as

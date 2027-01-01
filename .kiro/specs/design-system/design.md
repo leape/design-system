@@ -264,6 +264,8 @@ Komponenten werfen keine Fehler zur Laufzeit. Fehlende Pflicht-Props (z. B. `lab
 
 Bei Planung und Umsetzung von v0.1 getroffene Entscheidungen. Wo sie vom Text oben abweichen, gelten sie.
 
+D5, D18, D19 und D20 stehen ausführlich und auf Englisch in `docs/decisions/` (0001 bis 0004). Neue Entscheidungen, die für Produkte oder spätere Änderungen wichtig sind, kommen nur noch dorthin.
+
 | # | Entscheidung | Grund |
 |---|---|---|
 | D1 | **Umfang (Entscheidung der Nutzerin):** Tabs, Select und Collapsible entfallen in v0.1 („kommen bei Bedarf“). v0.1 = Button, IconButton, Input, Textarea, Label, Pill, Switch, RadioGroup, SegmentedControl, TabBar, Dialog, Sheet, Toast, Card, VisuallyHidden (15). | Das DS bleibt schlank. Spätere Ergänzung = neue Dateien + eine `@import`-Zeile, sonst nichts. |

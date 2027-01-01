@@ -6,6 +6,7 @@ Small round button, e.g. for tags, filters or quick actions, that can carry a pr
 
 Only read? [Badge](badge.md). Press? Chip. Both come in the same three looks. Which one a product uses for what is
 its own decision; the two are easier to tell apart if they do not share a look there.
+See [decision 0003](../decisions/0003-badge-and-chip.md).
 
 - **Selectable:** set `pressed`, `defaultPressed` or `onPressedChange` (Radix Toggle).
 - **For an action:** without these props it is a plain button with `onClick`.

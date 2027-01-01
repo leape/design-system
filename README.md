@@ -221,6 +221,11 @@ themed element itself or on an element inside it (for example `.dark .mood { …
 a step are described in [docs/sizes.md](docs/sizes.md). The package contains `docs/`, so the pages for the installed
 version are in `node_modules/@leape/design-system/docs/`.
 
+### Decisions
+
+Why things are the way they are is recorded in [docs/decisions](docs/decisions/README.md), with the rules for adding
+a decision.
+
 ### Extending
 
 - **New component:** add the files of the module contract. Nothing else changes.

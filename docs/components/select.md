@@ -16,6 +16,7 @@ The field looks the same everywhere. The open list depends on the browser:
 | All others, and all touch devices                            | The system's own, native list |
 
 Radix Select is not used: it injects `<style>` elements, which a strict Content Security Policy blocks.
+See [decision 0002](../decisions/0002-native-select.md).
 
 ## Props
 

@@ -6,6 +6,7 @@ Short static label: a status, a category or a numbered step.
 
 Only read? Badge. Press? [Chip](chip.md). Both come in the same three looks. Which one a product uses for what is
 its own decision; the two are easier to tell apart if they do not share a look there.
+See [decision 0003](../decisions/0003-badge-and-chip.md).
 
 ## Props
 
