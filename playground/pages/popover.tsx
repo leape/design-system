@@ -1,4 +1,5 @@
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
+import { hoverPopovers } from '../../src/dom/popover.js';
 import { Info, SlidersHorizontal } from '../../src/icons.js';
 import { Button } from '../../src/ui/button.js';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../../src/ui/dialog.js';
@@ -18,6 +19,13 @@ const SIDES: NonNullable<PopoverContentProps['side']>[] = ['bottom', 'top', 'lef
 
 export default function PopoverPage() {
   const headingId = useId();
+  useEffect(() => {
+    // React leaves out `autofocus` on a div; in plain HTML it is part of the markup
+    for (const surface of document.querySelectorAll('.ds-popover[popover]')) {
+      surface.setAttribute('autofocus', '');
+    }
+    return hoverPopovers();
+  }, []);
   return (
     <>
       <Demo title="Toggletip (text only)">
@@ -29,6 +37,16 @@ export default function PopoverPage() {
           </PopoverTrigger>
           <PopoverContent aria-label="About this figure">
             Estimated from twelve interviews, as of December.
+          </PopoverContent>
+        </Popover>
+      </Demo>
+      <Demo title="Also on hover">
+        <Popover openOnHover>
+          <PopoverTrigger asChild>
+            <Button variant="outline">How we count</Button>
+          </PopoverTrigger>
+          <PopoverContent aria-label="How we count">
+            Every entry counts once, also if it was edited later.
           </PopoverContent>
         </Popover>
       </Demo>
@@ -61,10 +79,55 @@ export default function PopoverPage() {
               <Button variant="outline">Popover {side}</Button>
             </PopoverTrigger>
             <PopoverContent side={side} aria-label={`Placed ${side}`}>
-              Placed {side}
+              {`Placed ${side}`}
             </PopoverContent>
           </Popover>
         ))}
+      </Demo>
+      <Demo title="Native (no React)">
+        {SIDES.map((side) => (
+          <span key={side}>
+            <button
+              type="button"
+              className="ds-button ds-button--outline ds-button--md"
+              popoverTarget={`native-popover-${side}`}
+            >
+              Native {side}
+            </button>
+            <div
+              popover="auto"
+              id={`native-popover-${side}`}
+              className="ds-popover"
+              role="dialog"
+              aria-label={`Native ${side}`}
+              tabIndex={-1}
+              data-side={side}
+            >
+              {`Placed ${side} by the browser`}
+            </div>
+          </span>
+        ))}
+        <span>
+          <button
+            type="button"
+            className="ds-button ds-button--outline ds-button--md"
+            popoverTarget="native-popover-hover"
+            data-popover-hover=""
+          >
+            Native, also on hover
+          </button>
+          <div
+            popover="auto"
+            id="native-popover-hover"
+            className="ds-popover"
+            role="dialog"
+            aria-label="Native, also on hover"
+            tabIndex={-1}
+            data-align="start"
+          >
+            Opens on hover with the helper, and on click <strong>without any script</strong>.
+          </div>
+        </span>
       </Demo>
       <Demo title="Inside a dialog">
         <Dialog>

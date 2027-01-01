@@ -1,6 +1,8 @@
 /*
  * Popover: non-modal surface next to its trigger, without arrow.
- * Radix positions it in a portal (inline styles via the CSSOM, CSP-safe).
+ * With React, Radix positions it in a portal (inline styles via the CSSOM, CSP-safe).
+ * Without React it is an element with the `popover` attribute, placed next to its `popovertarget`
+ * button by the browser (CSS anchor positioning).
  */
 .ds-popover {
   --ds-popover-max-width: min(20rem, var(--radix-popover-content-available-width, 100vw));
@@ -36,8 +38,71 @@
   outline-offset: var(--ds-focus-ring-offset);
 }
 
+/*
+ * Native popover. Browsers without anchor positioning show it centred in the viewport.
+ * No `display` here: the browser hides the closed popover with `display: none`.
+ */
+.ds-popover:where([popover]) {
+  --ds-popover-offset: var(--ds-space-2);
+  --ds-popover-max-width: min(20rem, calc(100vw - 2 * var(--ds-popover-offset)));
+  max-height: calc(100dvh - 2 * var(--ds-popover-offset));
+}
+
+@supports (position-area: block-end) {
+  .ds-popover:where([popover]) {
+    inset: auto;
+    /* Keeps its width and moves to a side with room instead of becoming a narrow column */
+    width: max-content;
+    /* Distance to the button and, for centred surfaces, to the viewport edge */
+    margin: var(--ds-popover-offset);
+    position-area: block-end;
+    /* The other side first, then centred below or above, where there is always the full width */
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline,
+      --ds-popover-below,
+      --ds-popover-above;
+  }
+  /* Flush with the button on the aligned side */
+  .ds-popover:where([popover][data-align='start']) {
+    margin-inline-start: 0;
+    position-area: block-end span-inline-end;
+  }
+  .ds-popover:where([popover][data-align='end']) {
+    margin-inline-end: 0;
+    position-area: block-end span-inline-start;
+  }
+  .ds-popover:where([popover][data-side='top']) {
+    position-area: block-start;
+  }
+  .ds-popover:where([popover][data-side='top'][data-align='start']) {
+    position-area: block-start span-inline-end;
+  }
+  .ds-popover:where([popover][data-side='top'][data-align='end']) {
+    position-area: block-start span-inline-start;
+  }
+  .ds-popover:where([popover][data-side='left']) {
+    margin: var(--ds-popover-offset);
+    position-area: left;
+  }
+  .ds-popover:where([popover][data-side='right']) {
+    margin: var(--ds-popover-offset);
+    position-area: right;
+  }
+}
+
+@position-try --ds-popover-below {
+  margin: var(--ds-popover-offset);
+  position-area: block-end;
+}
+@position-try --ds-popover-above {
+  margin: var(--ds-popover-offset);
+  position-area: block-start;
+}
+
 /* Enter and exit: one animation per state (Radix Presence unmounts on animationend) */
-.ds-popover:where([data-state='open']) {
+.ds-popover:where([data-state='open'], :popover-open) {
   animation: ds-popover-in var(--ds-duration-fast) var(--ds-ease-standard);
 }
 .ds-popover:where([data-state='closed']) {
@@ -45,7 +110,7 @@
 }
 
 /* The surface moves in from the trigger side */
-.ds-popover:where([data-side='bottom']) {
+.ds-popover:where([data-side='bottom'], [popover]:not([data-side])) {
   --ds-popover-from: 0 calc(-1 * var(--ds-popover-shift));
 }
 .ds-popover:where([data-side='top']) {

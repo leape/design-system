@@ -75,7 +75,7 @@ All components accept `className` (merged with the `ds-*` classes) and `ref` (Re
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
-Some components also work without React, as markup with the `ds-*` classes (Badge, Link, Loader, Select, SkipLink, Tooltip). Some have
+Some components also work without React, as markup with the `ds-*` classes (Badge, Link, Loader, Popover, Select, SkipLink, Tooltip). Some have
 framework-free helpers under `@leape/design-system/dom/*`, for example
 `import { dismissableTooltips } from '@leape/design-system/dom/tooltip';`.
 
@@ -159,7 +159,7 @@ native `<select>` for the same reason.
 | [Sheet](docs/components/sheet.md)                        | Modal sheet sliding in from the bottom             |
 | [Toast](docs/components/toast.md)                        | Short, temporary feedback message                  |
 | [Loader](docs/components/loader.md)                      | Loading indicator, spinner or dots                 |
-| [Popover](docs/components/popover.md)                    | Non-modal surface on click, also as toggletip      |
+| [Popover](docs/components/popover.md)                    | Non-modal surface on click, optionally on hover    |
 | [Tooltip](docs/components/tooltip.md)                    | Short description on hover and focus, no arrow     |
 
 Not included yet: Tabs, Collapsible (added when needed).

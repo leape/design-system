@@ -12,6 +12,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Chip: `asChild` renders a link as the chip.
 - SkipLink (`@leape/design-system/ui/skip-link`): link to the main content, visible only with focus. Also as CSS-only
   markup (`.ds-skip-link`). Docs in `docs/components/skip-link.md`.
+- Popover without React: `.ds-popover` with the browser's `popover` attribute, placed next to its `popovertarget` button
+  with CSS anchor positioning. Works without a script; older browsers show it centred.
+- Popover: `openOnHover` also opens it while the mouse is over the trigger, a click keeps it open. For markup without
+  React: `data-popover-hover` and `hoverPopovers` from `@leape/design-system/dom/popover`.
 
 ## [0.4.0] - 2027-01-01
 
