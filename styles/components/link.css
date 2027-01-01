@@ -1,0 +1,69 @@
+/*
+ * Link: underlined text link, also for markup without React (<a class="ds-link">).
+ * Takes colour and font from the surrounding text; the accent (--ds-tone) only colours the
+ * underline on hover and press.
+ */
+.ds-link {
+  --ds-link-underline-offset: 0.2em;
+  --ds-link-underline-width: 1px;
+  --ds-link-hover-underline-width: 2px;
+  --ds-link-hover-underline-color: hsl(var(--ds-tone));
+  --ds-link-icon-size: 1em;
+  --ds-link-icon-gap: 0.2em;
+
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--ds-link-underline-width);
+  text-underline-offset: var(--ds-link-underline-offset);
+  -webkit-tap-highlight-color: transparent;
+  transition: text-decoration-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-link:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+  border-radius: var(--ds-radius-sm);
+}
+
+@media (hover: hover) {
+  .ds-link:where(:hover) {
+    text-decoration-color: var(--ds-link-hover-underline-color);
+    text-decoration-thickness: var(--ds-link-hover-underline-width);
+  }
+}
+/* Press feedback (also on touch) */
+.ds-link:where(:active) {
+  text-decoration-color: var(--ds-link-hover-underline-color);
+  text-decoration-thickness: var(--ds-link-hover-underline-width);
+}
+
+/* Optional arrow after the text. Starts with a word joiner (U+2060), so it never wraps alone. */
+.ds-link-icon {
+  white-space: nowrap;
+}
+
+.ds-link-icon > :where(svg) {
+  width: var(--ds-link-icon-size);
+  height: var(--ds-link-icon-size);
+  margin-inline-start: var(--ds-link-icon-gap);
+  vertical-align: -0.125em;
+}
+
+/* Arrows point in reading direction */
+.ds-link-icon:where(:dir(rtl)) > :where(svg) {
+  transform: scaleX(-1);
+}
+
+/* "opens in a new tab" for screen readers only (same technique as Radix VisuallyHidden).
+   A class instead of inline styles, so server-rendered markup works under a strict CSP. */
+.ds-link-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

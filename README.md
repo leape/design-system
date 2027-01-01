@@ -73,7 +73,7 @@ All components accept `className` (merged with the `ds-*` classes) and `ref` (Re
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
-Some components also work without React, as markup with the `ds-*` classes (Tooltip). Their
+Some components also work without React, as markup with the `ds-*` classes (Link, Tooltip). Their
 framework-free helpers live under `@leape/design-system/dom/*`, for example
 `import { dismissableTooltips } from '@leape/design-system/dom/tooltip';`.
 
@@ -134,6 +134,7 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 | Component                                                | Purpose                                            |
 | -------------------------------------------------------- | -------------------------------------------------- |
 | [Button](docs/components/button.md)                      | Action button with variants and sizes              |
+| [Link](docs/components/link.md)                          | Text link, external targets open in a new tab      |
 | [Icon](docs/components/icon.md)                          | Icon with size tokens, Lucide default, overridable |
 | [IconButton](docs/components/icon-button.md)             | Square button with an icon and required label      |
 | [Input](docs/components/input.md)                        | Single-line text field                             |

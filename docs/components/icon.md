@@ -30,6 +30,8 @@ The design system's components use these names internally:
 | `chevronDown`  | `ChevronDown`  | reserved for disclosure/menus |
 | `chevronLeft`  | `ChevronLeft`  | reserved for navigation       |
 | `chevronRight` | `ChevronRight` | reserved for navigation       |
+| `arrowRight`   | `ArrowRight`   | Link (`icon`, internal)       |
+| `arrowUpRight` | `ArrowUpRight` | Link (`icon`, external)       |
 
 ### IconProvider
 

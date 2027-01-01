@@ -1,4 +1,12 @@
-import { Check, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
 
 /** Any icon component that accepts SVG props (Lucide icons, own SVG components, other sets). */
@@ -15,6 +23,8 @@ export const defaultIcons = {
   chevronDown: ChevronDown,
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,
+  arrowRight: ArrowRight,
+  arrowUpRight: ArrowUpRight,
 } satisfies Record<string, IconComponent>;
 
 export type IconName = keyof typeof defaultIcons;

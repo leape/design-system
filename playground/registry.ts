@@ -8,6 +8,7 @@ import IconPage from './pages/icon.js';
 import IconButtonPage from './pages/icon-button.js';
 import InputPage from './pages/input.js';
 import LabelPage from './pages/label.js';
+import LinkPage from './pages/link.js';
 import PillPage from './pages/pill.js';
 import RadioGroupPage from './pages/radio-group.js';
 import SegmentedControlPage from './pages/segmented-control.js';
@@ -31,6 +32,7 @@ export type PlaygroundPage = {
 // One line per page.
 export const pages: PlaygroundPage[] = [
   { id: 'button', title: 'Button', Component: ButtonPage },
+  { id: 'link', title: 'Link', Component: LinkPage },
   { id: 'icon', title: 'Icon', Component: IconPage },
   { id: 'icon-button', title: 'IconButton', Component: IconButtonPage },
   { id: 'input', title: 'Input', Component: InputPage },
