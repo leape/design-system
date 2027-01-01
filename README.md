@@ -8,6 +8,9 @@ accessible React components on [Radix](https://www.radix-ui.com/) primitives, st
 - Mobile first, light and dark themes, three motion levels
 - Consumed by apps as a package pinned to a fixed version
 
+**Playground:** [leape.github.io/design-system](https://leape.github.io/design-system/) shows all components
+of the latest release with live examples and code to copy.
+
 ## Building blocks, not products
 
 The design system provides tokens and components. Products decide which components appear where,
@@ -261,7 +264,9 @@ Policy.
 3. Create the release: `npm run release -- <version>`. The script runs `npm run check`, commits the
    built `dist/` on a detached commit, creates the annotated tag `v<version>` and switches back to the
    branch. `dist/` is never committed on the branch itself.
-4. Push the tag with the commands the script prints. Products then pin `#v<version>`.
+4. Push the tag with the commands the script prints. Products then pin `#v<version>`. Once CI has passed for
+   the tag, `.github/workflows/pages.yml` publishes its playground. To publish an existing tag again, run the
+   workflow by hand.
 
 ## Credits and licences
 
