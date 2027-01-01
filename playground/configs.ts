@@ -1,5 +1,6 @@
 import { CalendarDays, ChartColumn, House, Plus } from '../src/icons.js';
 import { Button } from '../src/ui/button.js';
+import { Checkbox } from '../src/ui/checkbox.js';
 import { Icon } from '../src/ui/icon.js';
 import { IconButton } from '../src/ui/icon-button.js';
 import { Input } from '../src/ui/input.js';
@@ -262,6 +263,29 @@ export const configs: Record<string, Config> = {
       name: 'Switch',
       from: 'ui/switch',
       props: { 'aria-label': label, defaultChecked, disabled },
+    }),
+  },
+  checkbox: {
+    controls: {
+      defaultChecked: {
+        type: 'choice',
+        label: 'defaultChecked',
+        options: ['false', 'true', 'indeterminate'],
+      },
+      invalid: { type: 'switch', label: 'invalid' },
+      disabled: { type: 'switch', label: 'disabled' },
+      text: { type: 'text', label: 'Text', initial: 'Email' },
+    },
+    build: ({ defaultChecked, invalid, disabled, text }) => ({
+      component: Checkbox,
+      name: 'Checkbox',
+      from: 'ui/checkbox',
+      props: {
+        defaultChecked: defaultChecked === 'true' || unless(defaultChecked, 'false'),
+        invalid,
+        disabled,
+      },
+      children: [String(text)],
     }),
   },
   'segmented-control': {

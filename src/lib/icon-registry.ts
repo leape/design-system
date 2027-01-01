@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Minus,
   X,
 } from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
@@ -19,6 +20,7 @@ export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
  */
 export const defaultIcons = {
   check: Check,
+  minus: Minus,
   close: X,
   chevronDown: ChevronDown,
   chevronLeft: ChevronLeft,

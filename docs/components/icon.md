@@ -23,15 +23,16 @@ Pass exactly one of `as` or `name`. All other SVG props are passed through.
 
 The design system's components use these names internally:
 
-| Name           | Lucide default | Used by                      |
-| -------------- | -------------- | ---------------------------- |
-| `check`        | `Check`        | Pill (`filled`, pressed)     |
-| `close`        | `X`            | ToastClose                   |
-| `chevronDown`  | `ChevronDown`  | Select; menus and disclosure |
-| `chevronLeft`  | `ChevronLeft`  | reserved for navigation      |
-| `chevronRight` | `ChevronRight` | reserved for navigation      |
-| `arrowRight`   | `ArrowRight`   | Link (`icon`, internal)      |
-| `arrowUpRight` | `ArrowUpRight` | Link (`icon`, external)      |
+| Name           | Lucide default | Used by                            |
+| -------------- | -------------- | ---------------------------------- |
+| `check`        | `Check`        | Pill (`filled`, pressed), Checkbox |
+| `minus`        | `Minus`        | Checkbox (indeterminate)           |
+| `close`        | `X`            | ToastClose                         |
+| `chevronDown`  | `ChevronDown`  | Select; menus and disclosure       |
+| `chevronLeft`  | `ChevronLeft`  | reserved for navigation            |
+| `chevronRight` | `ChevronRight` | reserved for navigation            |
+| `arrowRight`   | `ArrowRight`   | Link (`icon`, internal)            |
+| `arrowUpRight` | `ArrowUpRight` | Link (`icon`, external)            |
 
 ### IconProvider
 

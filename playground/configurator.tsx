@@ -82,8 +82,8 @@ function Field({ control, value, onChange }: FieldProps) {
       </div>
     );
   }
-  // Few options stay visible, more go into a select
-  if (control.options.length <= 3) {
+  // A few short options stay visible, others go into a select
+  if (control.options.length <= 3 && control.options.every((option) => option.length < 10)) {
     return (
       <div className="pg-config-field">
         <span className="ds-label" aria-hidden="true">

@@ -1,0 +1,116 @@
+/* Checkbox: square with a check, or a dash while only some options below are checked */
+.ds-checkbox-group {
+  --ds-checkbox-group-gap: var(--ds-space-3);
+
+  display: grid;
+  gap: var(--ds-checkbox-group-gap);
+}
+
+.ds-checkbox-option {
+  display: flex;
+  /* The box stays at the first line of a long label */
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+}
+
+.ds-checkbox {
+  --ds-checkbox-size: 1.25rem;
+  --ds-checkbox-radius: var(--ds-radius-sm);
+  --ds-checkbox-border-color: hsl(var(--input));
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ds-checkbox-size);
+  height: var(--ds-checkbox-size);
+  margin: 0;
+  padding: 0;
+  border: var(--ds-border-width) solid var(--ds-checkbox-border-color);
+  border-radius: var(--ds-checkbox-radius);
+  background: hsl(var(--background));
+  color: hsl(var(--primary-foreground));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+/* Invisible hit area of at least --ds-control-sm (44px on touch devices) */
+.ds-checkbox::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--ds-checkbox-size) - var(--ds-control-sm)) / 2);
+}
+
+.ds-checkbox:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+@media (hover: hover) {
+  .ds-checkbox:where(:hover:not(:disabled)) {
+    --ds-checkbox-border-color: hsl(var(--foreground));
+  }
+}
+/* Press feedback (also on touch) */
+.ds-checkbox:where(:active:not(:disabled)) {
+  --ds-checkbox-border-color: hsl(var(--foreground));
+  background: hsl(var(--accent));
+}
+
+.ds-checkbox:where([data-state='checked'], [data-state='indeterminate']) {
+  --ds-checkbox-border-color: hsl(var(--primary));
+  background: hsl(var(--primary));
+}
+@media (hover: hover) {
+  .ds-checkbox:where(:hover:not(:disabled, [data-state='unchecked'])) {
+    background: hsl(var(--primary) / 0.9);
+  }
+}
+.ds-checkbox:where(:active:not(:disabled, [data-state='unchecked'])) {
+  background: hsl(var(--primary) / 0.9);
+}
+
+.ds-checkbox:where([aria-invalid='true']) {
+  --ds-checkbox-border-color: hsl(var(--destructive));
+}
+
+.ds-checkbox:where(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ds-checkbox-indicator {
+  display: flex;
+  font-size: calc(var(--ds-checkbox-size) * 0.7);
+  pointer-events: none;
+}
+/* Bolder than other icons at this size; set on the shapes, so it wins over the icon's own stroke */
+.ds-checkbox-indicator :where(svg *) {
+  stroke-width: 3;
+}
+
+.ds-checkbox-check:where([data-state='indeterminate'] > *),
+.ds-checkbox-minus:where([data-state='checked'] > *) {
+  display: none;
+}
+
+.ds-checkbox-label {
+  /* Centres the first line on the box (1.25rem, its default size) */
+  margin-block-start: calc((1.25rem - 1lh) / 2);
+  color: hsl(var(--foreground));
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-tight);
+  cursor: pointer;
+}
+
+.ds-checkbox-label:where(.ds-checkbox:disabled + *) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

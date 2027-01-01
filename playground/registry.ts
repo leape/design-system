@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import AccentPage from './pages/accent.js';
 import ButtonPage from './pages/button.js';
 import CardPage from './pages/card.js';
+import CheckboxPage from './pages/checkbox.js';
 import DialogPage from './pages/dialog.js';
 import FixturesPage from './pages/fixtures.js';
 import IconPage from './pages/icon.js';
@@ -64,6 +65,7 @@ export const pages: PlaygroundPage[] = [
   },
   { id: 'pill', title: 'Pill', group: 'Forms', Component: PillPage },
   { id: 'switch', title: 'Switch', group: 'Forms', Component: SwitchPage },
+  { id: 'checkbox', title: 'Checkbox', group: 'Forms', Component: CheckboxPage },
   { id: 'radio-group', title: 'RadioGroup', group: 'Forms', Component: RadioGroupPage },
   {
     id: 'segmented-control',

@@ -23,6 +23,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Loader (`@leape/design-system/ui/loader`): loading indicator as `spinner` or `dots`, in the text
   colour, with visible text or a screen reader `label`. Follows the motion levels. Also as CSS-only markup
   (`.ds-loader`). Docs in `docs/components/loader.md`.
+- Checkbox (`@leape/design-system/ui/checkbox`) on Radix Checkbox (`@radix-ui/react-checkbox` 1.4.8,
+  pinned): with label, `indeterminate` and `invalid`, and `CheckboxGroup` for several. Docs in
+  `docs/components/checkbox.md`.
+- Named icon `minus`.
 - Tokens `--ds-shadow-popover` and `--ds-layer-popover` (50, same level as modal layers).
 
 ### Changed

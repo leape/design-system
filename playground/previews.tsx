@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { CalendarDays, Heart, House, Info, Moon, Plus, Settings, Sun } from '../src/icons.js';
 import { Button } from '../src/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../src/ui/card.js';
+import { Checkbox, CheckboxGroup } from '../src/ui/checkbox.js';
 import { Icon } from '../src/ui/icon.js';
 import { IconButton } from '../src/ui/icon-button.js';
 import { Input } from '../src/ui/input.js';
@@ -82,6 +83,12 @@ export const previews: Record<string, ReactNode> = {
       <Switch aria-label="On" defaultChecked />
       <Switch aria-label="Off" />
     </>
+  ),
+  checkbox: (
+    <CheckboxGroup aria-label="Remind me by">
+      <Checkbox defaultChecked>Email</Checkbox>
+      <Checkbox>Message</Checkbox>
+    </CheckboxGroup>
   ),
   'radio-group': (
     <RadioGroup aria-label="Order" defaultValue="newest">

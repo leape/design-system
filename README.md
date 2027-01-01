@@ -145,6 +145,7 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 | [VisuallyHidden](docs/components/visually-hidden.md)     | Content for assistive technology only              |
 | [Pill](docs/components/pill.md)                          | Toggle chip with accent colour                     |
 | [Switch](docs/components/switch.md)                      | On/off switch                                      |
+| [Checkbox](docs/components/checkbox.md)                  | Any number of options, also as a group             |
 | [RadioGroup](docs/components/radio-group.md)             | Single choice from a list                          |
 | [SegmentedControl](docs/components/segmented-control.md) | Single choice with a sliding indicator             |
 | [TabBar](docs/components/tab-bar.md)                     | Bottom navigation building block, router-free      |
