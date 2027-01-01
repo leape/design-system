@@ -1,6 +1,6 @@
 /*
- * IconButton is a Button with size `icon`; its look comes from button.css
- * (.ds-button--icon). This partial holds only IconButton-specific rules.
+ * IconButton is a Button with size `icon` plus the class of its height; its look comes from
+ * button.css (.ds-button--icon). This partial holds only IconButton-specific rules.
  */
 .ds-icon-button {
   flex-shrink: 0;

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * Property 2: for any --ds-tone, a Pill changes only border, background and text colour;
+ * Property 2: for any --ds-tone, a Chip changes only border, background and text colour;
  * metrics, spacing and typography stay the same (Requirements 1.3, 2.6, 5.5).
  */
 const METRICS = [
@@ -27,7 +27,14 @@ const METRICS = [
   'letter-spacing',
 ] as const;
 
-const FIXTURES = ['outline-off', 'outline-on', 'filled-off', 'filled-on'] as const;
+const FIXTURES = [
+  'outline-off',
+  'outline-on',
+  'soft-off',
+  'soft-on',
+  'solid-off',
+  'solid-on',
+] as const;
 
 type Snapshot = {
   metrics: Record<string, string>;
@@ -40,7 +47,7 @@ type Sample = {
   index: string;
   tone: string;
   toneForeground: string;
-  pill: Snapshot;
+  chip: Snapshot;
   expectedTone: string;
   expectedForeground: string;
 };
@@ -73,10 +80,10 @@ for (const fixture of FIXTURES) {
           };
         };
         const wrappers = Array.from(document.querySelectorAll<HTMLElement>('[data-tone-index]'));
-        const pillIn = (wrapper: Element) => {
-          const pill = wrapper.querySelector(`[data-fixture="${fixture}"]`);
-          if (!pill) throw new Error(`missing fixture ${fixture}`);
-          return pill;
+        const chipIn = (wrapper: Element) => {
+          const chip = wrapper.querySelector(`[data-fixture="${fixture}"]`);
+          if (!chip) throw new Error(`missing fixture ${fixture}`);
+          return chip;
         };
         const reference = wrappers.find((wrapper) => wrapper.dataset.toneIndex === 'none');
         if (!reference) throw new Error('missing reference');
@@ -86,12 +93,12 @@ for (const fixture of FIXTURES) {
             index: wrapper.dataset.toneIndex ?? '',
             tone: wrapper.dataset.tone ?? '',
             toneForeground: wrapper.dataset.toneForeground ?? '',
-            pill: snapshot(pillIn(wrapper)),
+            chip: snapshot(chipIn(wrapper)),
             expectedTone: rgb(wrapper.dataset.tone ?? ''),
             expectedForeground: rgb(wrapper.dataset.toneForeground ?? ''),
           }));
         probe.remove();
-        return { reference: snapshot(pillIn(reference)), samples };
+        return { reference: snapshot(chipIn(reference)), samples };
       },
       { fixture, metrics: [...METRICS] },
     );
@@ -99,18 +106,20 @@ for (const fixture of FIXTURES) {
     const reference: Snapshot = result.reference;
     const samples: Sample[] = result.samples;
     expect(samples).toHaveLength(12);
-    const filledSurface = fixture !== 'outline-off';
+    const filledSurface = fixture !== 'outline-off' && fixture !== 'soft-off';
 
     for (const sample of samples) {
       const label = `${fixture} tone #${sample.index} (${sample.tone})`;
-      expect(sample.pill.metrics, label).toEqual(reference.metrics);
-      expect(sample.pill.border, label).toBe(sample.expectedTone);
-      if (filledSurface) {
-        expect(sample.pill.background, label).toBe(sample.expectedTone);
-        expect(sample.pill.color, label).toBe(sample.expectedForeground);
+      expect(sample.chip.metrics, label).toEqual(reference.metrics);
+      if (fixture !== 'soft-off') expect(sample.chip.border, label).toBe(sample.expectedTone);
+      if (fixture === 'soft-off') {
+        expect(sample.chip.color, label).toBe(sample.expectedTone);
+      } else if (filledSurface) {
+        expect(sample.chip.background, label).toBe(sample.expectedTone);
+        expect(sample.chip.color, label).toBe(sample.expectedForeground);
       } else {
-        expect(sample.pill.background, label).toBe(reference.background);
-        expect(sample.pill.color, label).toBe(reference.color);
+        expect(sample.chip.background, label).toBe(reference.background);
+        expect(sample.chip.color, label).toBe(reference.color);
       }
     }
   });

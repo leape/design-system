@@ -1,0 +1,128 @@
+/*
+ * Chip: small round button, selectable or for an action, with an accent colour.
+ * The accent (--ds-tone, --ds-tone-foreground) changes only border, background and text
+ * colour; box metrics never depend on it (Property 2).
+ */
+.ds-chip {
+  --ds-chip-height: var(--ds-control-sm);
+  --ds-chip-padding-inline: var(--ds-space-3);
+  --ds-chip-font-size: var(--ds-text-sm);
+  --ds-chip-border-width: var(--ds-border-width);
+  --ds-chip-border-color: hsl(var(--ds-tone));
+  --ds-chip-background: hsl(var(--background));
+  --ds-chip-foreground: hsl(var(--foreground));
+  --ds-chip-hover-background: hsl(var(--ds-tone) / 0.08);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  min-height: var(--ds-chip-height);
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-chip-padding-inline);
+  border: var(--ds-chip-border-width) solid var(--ds-chip-border-color);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-chip-background);
+  color: var(--ds-chip-foreground);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-chip-font-size);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-tight);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    transform var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+/* Invisible hit area of at least --ds-hit-area (docs/sizes.md) */
+.ds-chip::before {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - var(--ds-hit-area)) / 2));
+}
+
+.ds-chip:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+@media (hover: hover) {
+  .ds-chip:where(:hover:not(:disabled, [data-disabled])) {
+    background: var(--ds-chip-hover-background);
+  }
+}
+/* Press feedback (also on touch): tint plus a slight scale, no scaling under reduced/off */
+.ds-chip:where(:active:not(:disabled, [data-disabled])) {
+  background: var(--ds-chip-hover-background);
+  transform: scale(calc(1 - 0.03 * var(--ds-motion-space)));
+}
+
+.ds-chip:where(:disabled, [data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Same three looks as Badge */
+.ds-chip:where(.ds-chip--soft) {
+  --ds-chip-border-color: transparent;
+  --ds-chip-background: hsl(var(--ds-tone) / 0.12);
+  --ds-chip-foreground: hsl(var(--ds-tone));
+  --ds-chip-hover-background: hsl(var(--ds-tone) / 0.18);
+}
+
+/* Selected: filled with the accent, whatever the look before (second cue besides colour) */
+.ds-chip:where(.ds-chip--solid),
+.ds-chip:where([aria-pressed='true']) {
+  --ds-chip-border-color: hsl(var(--ds-tone));
+  --ds-chip-background: hsl(var(--ds-tone));
+  --ds-chip-foreground: hsl(var(--ds-tone-foreground));
+  --ds-chip-hover-background: hsl(var(--ds-tone) / 0.9);
+}
+
+/* solid is filled already: check mark and heavier weight */
+.ds-chip:where(.ds-chip--solid[aria-pressed='true']) {
+  font-weight: var(--ds-weight-semibold);
+}
+
+.ds-chip-check {
+  display: none;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+.ds-chip-check:where([aria-pressed='true'] > *) {
+  display: block;
+}
+
+.ds-chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-width: 0;
+}
+
+/* Forced colours drop the fill, so the selection needs the system's own */
+@media (forced-colors: active) {
+  .ds-chip:where([aria-pressed='true']) {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Sizes (default sm) */
+.ds-chip:where(.ds-chip--xs) {
+  --ds-chip-height: var(--ds-control-xs);
+}
+.ds-chip:where(.ds-chip--md) {
+  --ds-chip-height: var(--ds-control-md);
+  --ds-chip-padding-inline: var(--ds-space-4);
+}

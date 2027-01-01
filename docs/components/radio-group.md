@@ -30,7 +30,7 @@ None. Selection uses `--primary`, the circle border `--input`.
 
 - `role="radiogroup"` with `role="radio"` items and `aria-checked`.
 - Tab moves into the group; arrow keys move focus and selection.
-- The 20 px circle has an invisible hit area of `--ds-control-sm`; the label is clickable as well.
+- The 20 px circle has an invisible hit area of `--ds-hit-area` (44 px on touch devices); the label is clickable as well.
 - Selected state is shown by the dot, not only by colour.
 
 ## Example

@@ -81,10 +81,11 @@ export function ToastAction({
   );
 }
 
-/** Close button (ghost IconButton). Uses the named `close` icon; pass children to replace it here. */
+/** Close button (ghost IconButton, size `sm`). Uses the named `close` icon; pass children to replace it here. */
 export function ToastClose({
   label = 'Close',
   variant = 'ghost',
+  size = 'sm',
   className,
   children,
   ...props
@@ -94,6 +95,7 @@ export function ToastClose({
       <IconButton
         label={label}
         variant={variant}
+        size={size}
         className={cx('ds-toast-close', className)}
         {...props}
       >

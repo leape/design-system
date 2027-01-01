@@ -5,6 +5,35 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Badge (`@leape/design-system/ui/badge`): static label, `outline`, `soft` or `solid`, in two sizes, with an
+  optional `number` in a circle and the accent interface. Also as CSS-only markup (`.ds-badge`). Docs in
+  `docs/components/badge.md`.
+- Chip: `appearance="soft"`, `check` for a check mark while selected, and a visible selection in forced colours.
+- Shared height scale with the new step `xs` (`--ds-control-xs`, 28 px): the same `size` name means the same height in
+  every component. Described in `docs/sizes.md`, with how to extend it.
+- The package contains `docs/`, so the documentation matches the installed version.
+- `size` on IconButton (`sm`, `md`, `lg`).
+- `--ds-hit-area`: smallest area that reacts to a press, 36 px and 44 px on touch devices.
+
+### Changed
+
+- **Breaking:** Pill is now Chip (`@leape/design-system/ui/chip`, `Chip`, `ChipProps`, `.ds-chip*`, `--ds-chip-*`).
+  The old names are gone. `appearance="filled"` is now `appearance="solid"`.
+- **Breaking:** Chip is selectable only with `pressed`, `defaultPressed` or `onPressedChange`. Without them it is a
+  plain button for an action, without `aria-pressed`. For the previous behaviour set `defaultPressed={false}`.
+- **Breaking:** Chip has no `asChild`.
+- **Breaking:** Chip is `sm` (36 px) by default instead of `md` (44 px), and also comes in `xs`.
+- **Breaking:** `--ds-control-sm` stays 36 px on touch devices. Small buttons and chips no longer grow there; an
+  invisible hit area of 44 px takes their place. Keep some distance between them, see `docs/sizes.md`.
+
+### Fixed
+
+- The hit area of Checkbox and RadioGroup was 2 px smaller than documented.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added

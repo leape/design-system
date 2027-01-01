@@ -46,7 +46,10 @@ export function renderDoc(
   renderer.link = function ({ href, tokens }: Tokens.Link) {
     const target = href.startsWith('#')
       ? `#${id}/${href.slice(1)}`
-      : href.replace(/^([\w-]+)\.md$/, '#$1');
+      : href
+          .replace(/^([\w-]+)\.md$/, '#$1')
+          // Pages outside docs/components are not part of the playground
+          .replace(/^\.\.\//, 'https://github.com/leape/design-system/blob/main/docs/');
     return `<a class="ds-link" href="${target}">${this.parser.parseInline(tokens)}</a>`;
   };
   // Wide content scrolls in its own focusable box

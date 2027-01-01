@@ -16,7 +16,7 @@ Es gibt kein Tailwind, keine CSS-in-JS-Bibliothek und keine Laufzeit-Styles. Pro
 flowchart LR
   subgraph DS["@leape/design-system"]
     T[Tokens: neutral, semantisch]
-    C[Komponenten: Button, Pill, SegmentedControl, TabBar, Sheet …]
+    C[Komponenten: Button, Chip, SegmentedControl, TabBar, Sheet …]
     M[Motion-Tokens + motionLevel]
   end
   subgraph P["Produkt (z. B. Tides)"]
@@ -50,7 +50,7 @@ design-system/
     motion.ts                  # motionLevel(), useMotionLevel()
     ui/                        # ein Modul je Komponente
       button.tsx  icon-button.tsx  input.tsx  textarea.tsx  label.tsx  card.tsx  visually-hidden.tsx
-      pill.tsx  switch.tsx  radio-group.tsx  segmented-control.tsx  tab-bar.tsx
+      chip.tsx  switch.tsx  radio-group.tsx  segmented-control.tsx  tab-bar.tsx
       dialog.tsx  sheet.tsx  toast.tsx
   styles/
     tokens.css                 # @import tokens/base.css, semantic.css, motion.css
@@ -131,7 +131,7 @@ design-system/
   --ds-space-1: .25rem; /* … --ds-space-12: 3rem */
   --radius: .5rem; --ds-radius-sm: calc(var(--radius) - 4px); --ds-radius-md: calc(var(--radius) - 2px);
   --ds-radius-lg: calc(var(--radius) + 4px); --ds-radius-full: 9999px;
-  --ds-control-sm: 2.25rem; --ds-control-md: 2.75rem; --ds-control-lg: 3.25rem;
+  --ds-control-xs: 1.75rem; --ds-control-sm: 2.25rem; --ds-control-md: 2.75rem; --ds-control-lg: 3.25rem;
 
   /* Motion (aus MDK übernommen, siehe licenses/MDK-NOTICE.md) */
   --ds-duration-fast: 160ms; --ds-duration-moderate: 280ms; --ds-duration-slow: 420ms;
@@ -183,7 +183,7 @@ export function useMotionLevel(): MotionLevel;                              // r
 | IconButton | Button | `label` (Pflicht, wird `aria-label`) | – |
 | Input, Textarea | nativ | Standard-Props, `invalid` | – |
 | Label | Radix Label | – | – |
-| Pill | Radix Toggle | `pressed`, `onPressedChange`, `appearance: 'outline' \| 'filled'`, `tone` | ja |
+| Chip | Radix Toggle, ohne Auswahl `<button>` | `pressed`, `onPressedChange`, `appearance: 'outline' \| 'soft' \| 'solid'`, `check`, `tone` | ja |
 | Switch | Radix Switch | – | – |
 | RadioGroup | Radix RadioGroup | – | – |
 | SegmentedControl | Radix ToggleGroup (single) | `value`, `onValueChange`, `items` | – |
@@ -194,7 +194,7 @@ export function useMotionLevel(): MotionLevel;                              // r
 | Card | `div` | – | – |
 | VisuallyHidden | Radix VisuallyHidden | – | – |
 
-- **Pill:** Höhe `--ds-control-md`, Radius `--ds-radius-full`, Breite nach Inhalt. `outline`: Rahmen `--ds-border-width` (1 px, wie alle Linien) in `--ds-tone`, Hintergrund `--background`; bei `pressed` gefüllt mit `--ds-tone`, Text `--ds-tone-foreground`. `filled`: immer gefüllt, `pressed` zusätzlich mit Häkchen bzw. stärkerem Gewicht (Requirement 6.3). Die Prop `tone` setzt nur `style={{ '--ds-tone': …, '--ds-tone-foreground': … }}`.
+- **Chip:** Höhe `--ds-control-sm` (Standard), Radius `--ds-radius-full`, Breite nach Inhalt. `outline`: Rahmen `--ds-border-width` (1 px, wie alle Linien) in `--ds-tone`, Hintergrund `--background`. `soft`: Fläche `--ds-tone` mit 12 %, Text `--ds-tone`. Beide bei `pressed` gefüllt mit `--ds-tone`, Text `--ds-tone-foreground`, Häkchen auf Wunsch (`check`). `solid`: immer gefüllt, `pressed` zusätzlich mit Häkchen und stärkerem Gewicht (Requirement 6.3). Die Prop `tone` setzt nur `style={{ '--ds-tone': …, '--ds-tone-foreground': … }}`. Siehe D19.
 - **TabBar:** fest am unteren Rand als Option des Produkts (Positionierung über Produkt-Layout), Safe-Area unten, aktiver Eintrag mit `aria-current="page"` und zweitem Merkmal. Darstellung (Icons, nur Text, Indikator) über Variante `appearance: 'text' | 'icon-text'`.
 - **SegmentedControl:** Indikator gleitet mit `--ds-ease-spring` zum aktiven Element (nur bei `full`).
 - **Sheet:** gleitet von unten mit `--ds-duration-moderate`; bei `reduced` nur Einblenden; Griff oben, Safe-Area unten.
@@ -208,9 +208,9 @@ src/ui/icon.tsx          # Icon, IconProvider, useIcon, IconName
 styles/components/icon.css
 ```
 
-- `Icon` rendert `as` oder das über `name` aufgelöste Bauteil mit Klasse `ds-icon` und Größenvariante. Ohne `size` übernimmt das Icon die Größe, die das umgebende Element vorgibt (Button, TabBar, Pill); die Grundregel steht deshalb in `:where(.ds-icon)` (Spezifität 0), Größenvarianten `.ds-icon:where(.ds-icon--md)` überstimmen den Container bewusst.
+- `Icon` rendert `as` oder das über `name` aufgelöste Bauteil mit Klasse `ds-icon` und Größenvariante. Ohne `size` übernimmt das Icon die Größe, die das umgebende Element vorgibt (Button, TabBar, Chip); die Grundregel steht deshalb in `:where(.ds-icon)` (Spezifität 0), Größenvarianten `.ds-icon:where(.ds-icon--md)` überstimmen den Container bewusst.
 - Tokens: `--ds-icon-sm` (1rem), `--ds-icon-md` (1.25rem), `--ds-icon-lg` (1.5rem) in `base.css`; Strichstärke `--ds-icon-stroke` (1.75) als Usage-Token in `icon.css`, per CSS-`stroke-width` (überstimmt das Attribut von Lucide).
-- `IconProvider icons={{ close: MyClose }}` legt die Überschreibungen in einen React-Kontext; verschachtelte Provider ergänzen die äußeren. `useIcon(name)` liefert das wirksame Bauteil. Pill (Häkchen) und ToastClose (X) nutzen `Icon name=…`.
+- `IconProvider icons={{ close: MyClose }}` legt die Überschreibungen in einen React-Kontext; verschachtelte Provider ergänzen die äußeren. `useIcon(name)` liefert das wirksame Bauteil. Chip (Häkchen) und ToastClose (X) nutzen `Icon name=…`.
 - Ersatz-Icons müssen `className`, `aria-hidden`, `focusable` und weitere SVG-Props annehmen (wie Lucide).
 - Produkte nutzen eigene Icons über `@leape/design-system/icons` (gleiche gepinnte Version) oder ein anderes Set über `Icon as={…}`.
 
@@ -240,7 +240,7 @@ Keine. Das DS speichert nichts.
 
 ### Property 2: Akzent ändert nur Akzent
 
-*For any* Wert von `--ds-tone` ändern sich an einer Pill ausschließlich Rahmen-, Hintergrund- und Textfarbe; Maße, Abstände und Typografie bleiben gleich.
+*For any* Wert von `--ds-tone` ändern sich an einem Chip ausschließlich Rahmen-, Hintergrund- und Textfarbe; Maße, Abstände und Typografie bleiben gleich.
 **Validates: Requirements 1.3, 2.6, 5.5**
 
 ### Property 3: Bewegungsstufe wird korrekt aufgelöst
@@ -284,6 +284,8 @@ Bei Planung und Umsetzung von v0.1 getroffene Entscheidungen. Wo sie vom Text ob
 | D16 | **Release in diesem Lauf:** `scripts/release.mjs` und CHANGELOG werden vorbereitet und mit `--dry-run` geprüft; Tag `v0.1.0` wird **nicht** gesetzt, Tides wird **nicht** angepasst (Tides Task 2.2). Den Tag setzt die Nutzerin später mit `npm run release -- 0.1.0`. | Entscheidung der Nutzerin. |
 | D17 | Quell-Importe nutzen `.js`-Endungen (`module`/`moduleResolution: "nodenext"`), damit `dist/` gültiges Node-ESM ist; Vite/Vitest lösen `.js` → `.ts(x)` auf. | Konsumenten ohne bundler-spezifische Auflösung. |
 | D18 | **Select nativ statt Radix:** Select ist ein natives `<select>` im Look von Input. Die Liste ist in Browsern mit `appearance: base-select` und Maus oder Trackpad im DS-Stil, sonst die Systemliste. | Radix Select rendert `react-remove-scroll` und ein eigenes `<style>`, beides nicht abschaltbar und mit strikter CSP blockiert (Requirement 7.2, 7.3). Funktioniert dadurch auch ohne React. |
+| D19 | **Chip statt Pill, gemeinsame Stile mit Badge:** Badge ist nur zum Lesen, Chip zum Drücken (auslösen oder auswählen). Beide haben `outline`, `soft` und `solid`. Auswählbar ist ein Chip nur mit `pressed`, `defaultPressed` oder `onPressedChange`, sonst ist er ein einfacher Button ohne `aria-pressed`. Frühere Entscheidungen nennen noch den alten Namen Pill und `filled` (heute `solid`). | Das System legt die Funktion fest, das Aussehen ist frei; Regeln für den Einsatz setzt das Produkt. |
+| D20 | **Gemeinsame Größenskala, Trefferfläche getrennt von der sichtbaren Höhe:** `xs` 28, `sm` 36, `md` 44, `lg` 52 px gelten für alle Komponenten mit `size`; geteilt wird nur die Höhe, nicht Schrift oder Innenabstand. Jede Komponente bietet nur benötigte Stufen und hat eine eigene Voreinstellung. Auf Touch-Geräten wächst nur die unsichtbare Trefferfläche (`--ds-hit-area`). Einzelheiten und Erweiterung: `docs/sizes.md`. | Button, Chip und Badge passen in einer Zeile zusammen, auch auf dem Handy. Der Preis: Das Produkt achtet bei kleinen Elementen auf Abstand. |
 
 ### Weitere Abweichungen in der Umsetzung
 
@@ -298,7 +300,7 @@ Bei Planung und Umsetzung von v0.1 getroffene Entscheidungen. Wo sie vom Text ob
 - **RadioGroupItem:** `children` werden zum sichtbaren Label (Wrapper `ds-radio-group-option`, `<label htmlFor>` mit erzeugter `id`); `className` und `ref` gehen an den Radio-Button selbst.
 - **SegmentedControl:** Bei `dir="rtl"` an der Wurzel (Radix ToggleGroup schreibt `dir` immer, gesteuert über Radix `DirectionProvider`) setzt der Indikator `--ds-segment-direction: -1`, damit er sich in Leserichtung bewegt. Tastatur wie Radix ToggleGroup: Pfeiltasten bewegen den Fokus, Enter/Leertaste wählen (keine Auswahl beim Fokussieren). `--ds-segment-count` und `--ds-segment-index` stehen per `style` auf der Wurzel; der Indikator erbt sie.
 - **TabBar:** Teile `TabBarList` (`ul`) und `TabBarItem` (`li` mit `button.ds-tab-bar-action`, bei `asChild` das Link-Element); `className` und `ref` von `TabBarItem` gehen an Button bzw. Link. Der aktive Indikator blendet über `opacity` ein (keine Skalierung, daher auch bei `reduced` passend). Bei `appearance="text"` werden Icons im `items`-Modus nicht gerendert und in den Teilen per CSS ausgeblendet.
-- **Switch und RadioGroup:** sichtbare Größe 24 px bzw. 20 px; ein unsichtbares `::before` vergrößert die Trefferfläche auf `--ds-control-sm` (44 px auf Touch-Geräten).
+- **Switch und RadioGroup:** sichtbare Größe 24 px bzw. 20 px; ein unsichtbares `::before` vergrößert die Trefferfläche auf `--ds-hit-area` (44 px auf Touch-Geräten).
 - **`::placeholder`-Regeln** haben die Spezifität Klasse + Pseudo-Element (0,1,1), weil Pseudo-Elemente nicht in `:where()` stehen dürfen; Produkte überschreiben sie mit `.x::placeholder`.
 - **D12 bestätigt:** Unter `data-motion="off"` (Dauern `0ms`) hängt Radix Presence Dialog, Sheet und Overlay korrekt aus (`tests/e2e/overlays.spec.ts`); der `1ms`-Ausweg ist nicht nötig.
 - **Eine Animation je Zustand:** Radix Presence hängt beim ersten `animationend` aus. Dialog, Sheet und Toast haben daher je Zustand genau eine Keyframe-Animation, die Deckkraft und Bewegung kombiniert. Beim Sheet steckt `--ds-motion-space` in den Keyframes (`opacity: var(--ds-motion-space)`, `translateY(calc(100% * var(--ds-motion-space)))`) statt in der Dauer: bei `full` gleitet es ohne Ausblenden, bei `reduced` blendet es nur ein (statt „Dauer × `--ds-motion-space` plus Deckkraft“ aus dem Plan, was bei `reduced` das Ausblenden abgeschnitten hätte).

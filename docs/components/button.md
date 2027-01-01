@@ -6,13 +6,13 @@ Triggers an action. For navigation, render a link with `asChild`.
 
 ## Props
 
-| Prop        | Type                                                                          | Default     | Notes                                                       |
-| ----------- | ----------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------- |
-| `variant`   | `'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'destructive' \| 'link'` | `'default'` | Class `ds-button--<variant>`                                |
-| `size`      | `'sm' \| 'md' \| 'lg' \| 'icon'`                                              | `'md'`      | Heights from `--ds-control-sm/md/lg`; `icon` is square      |
-| `asChild`   | `boolean`                                                                     | `false`     | Renders the single child (e.g. `<a>`) with the button style |
-| `type`      | button `type`                                                                 | `'button'`  | Set `type="submit"` explicitly in forms                     |
-| `className` | `string`                                                                      |             | Merged with `ds-button`                                     |
+| Prop        | Type                                                                          | Default     | Notes                                                            |
+| ----------- | ----------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------- |
+| `variant`   | `'default' \| 'secondary' \| 'outline' \| 'ghost' \| 'destructive' \| 'link'` | `'default'` | Class `ds-button--<variant>`                                     |
+| `size`      | `'sm' \| 'md' \| 'lg' \| 'icon'`                                              | `'md'`      | 36, 44 or 52 px high, see [Sizes](../sizes.md); `icon` is square |
+| `asChild`   | `boolean`                                                                     | `false`     | Renders the single child (e.g. `<a>`) with the button style      |
+| `type`      | button `type`                                                                 | `'button'`  | Set `type="submit"` explicitly in forms                          |
+| `className` | `string`                                                                      |             | Merged with `ds-button`                                          |
 
 All other `<button>` props and `ref` are passed through.
 
@@ -29,6 +29,7 @@ None. Buttons use the semantic colours (`--primary`, `--secondary`, `--destructi
 - Native `<button>`; keyboard activation with Enter and Space.
 - Visible focus ring on `:focus-visible`.
 - `disabled` removes the button from the tab order; for a focusable but inactive button use `aria-disabled="true"` (styled the same).
+- `sm` has an invisible hit area of 44 px on touch devices.
 - Press feedback scales by 2 % only at motion level `full`.
 
 ## Example

@@ -2,7 +2,7 @@ import type { SVGProps } from 'react';
 import { CalendarDays, Heart, Moon, Sparkles, Sun } from '../../src/icons.js';
 import { Icon, IconProvider, type IconSize } from '../../src/ui/icon.js';
 import { IconButton } from '../../src/ui/icon-button.js';
-import { Pill } from '../../src/ui/pill.js';
+import { Chip } from '../../src/ui/chip.js';
 import { Demo } from '../layout.js';
 
 const sizes: IconSize[] = ['sm', 'md', 'lg'];
@@ -36,13 +36,13 @@ export default function IconPage() {
         </IconButton>
       </Demo>
       <Demo title="Named icons: default and overridden via IconProvider">
-        <Pill appearance="filled" defaultPressed>
+        <Chip appearance="solid" defaultPressed>
           Default check
-        </Pill>
+        </Chip>
         <IconProvider icons={{ check: DotCheck }}>
-          <Pill appearance="filled" defaultPressed>
+          <Chip appearance="solid" defaultPressed>
             Product check
-          </Pill>
+          </Chip>
         </IconProvider>
       </Demo>
     </>

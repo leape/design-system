@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import AccentPage from './pages/accent.js';
+import BadgePage from './pages/badge.js';
 import ButtonPage from './pages/button.js';
 import CardPage from './pages/card.js';
 import CheckboxPage from './pages/checkbox.js';
@@ -12,7 +13,7 @@ import InputPage from './pages/input.js';
 import LabelPage from './pages/label.js';
 import LinkPage from './pages/link.js';
 import LoaderPage from './pages/loader.js';
-import PillPage from './pages/pill.js';
+import ChipPage from './pages/chip.js';
 import PopoverPage from './pages/popover.js';
 import RadioGroupPage from './pages/radio-group.js';
 import SegmentedControlPage from './pages/segmented-control.js';
@@ -58,6 +59,7 @@ export const pages: PlaygroundPage[] = [
   { id: 'textarea', title: 'Textarea', group: 'Forms', Component: TextareaPage },
   { id: 'select', title: 'Select', group: 'Forms', Component: SelectPage },
   { id: 'label', title: 'Label', group: 'Forms', Component: LabelPage },
+  { id: 'badge', title: 'Badge', group: 'Content', Component: BadgePage },
   { id: 'card', title: 'Card', group: 'Content', Component: CardPage },
   {
     id: 'visually-hidden',
@@ -65,7 +67,7 @@ export const pages: PlaygroundPage[] = [
     group: 'Content',
     Component: VisuallyHiddenPage,
   },
-  { id: 'pill', title: 'Pill', group: 'Forms', Component: PillPage },
+  { id: 'chip', title: 'Chip', group: 'Forms', Component: ChipPage },
   { id: 'switch', title: 'Switch', group: 'Forms', Component: SwitchPage },
   { id: 'checkbox', title: 'Checkbox', group: 'Forms', Component: CheckboxPage },
   { id: 'radio-group', title: 'RadioGroup', group: 'Forms', Component: RadioGroupPage },

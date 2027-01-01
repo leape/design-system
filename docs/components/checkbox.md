@@ -48,7 +48,7 @@ None. Checked uses `--primary`, the border `--input`.
 
 - `role="checkbox"` with `aria-checked` (`true`, `false` or `mixed`); Space toggles.
 - Every checkbox is its own tab stop.
-- The 20 px box has an invisible hit area of `--ds-control-sm`; the label is clickable as well.
+- The 20 px box has an invisible hit area of `--ds-hit-area` (44 px on touch devices); the label is clickable as well.
 - The state is shown by the icon, not only by colour. Replace the icons via `IconProvider` (`check`,
   `minus`, see [Icon](icon.md)).
 - For an error message, put it in a [Field](field.md), which connects both. With `invalid` alone, connect the

@@ -1,4 +1,5 @@
 import { CalendarDays, ChartColumn, House, Plus } from '../src/icons.js';
+import { Badge } from '../src/ui/badge.js';
 import { Button } from '../src/ui/button.js';
 import { Checkbox } from '../src/ui/checkbox.js';
 import { Field } from '../src/ui/field.js';
@@ -7,7 +8,7 @@ import { IconButton } from '../src/ui/icon-button.js';
 import { Input } from '../src/ui/input.js';
 import { Link } from '../src/ui/link.js';
 import { Loader } from '../src/ui/loader.js';
-import { Pill } from '../src/ui/pill.js';
+import { Chip } from '../src/ui/chip.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
 import { Select } from '../src/ui/select.js';
 import { Switch } from '../src/ui/switch.js';
@@ -154,25 +155,54 @@ export const configs: Record<string, Config> = {
       children: text && !hidden ? [String(text)] : undefined,
     }),
   },
-  pill: {
+  badge: {
     controls: {
-      appearance: { type: 'choice', label: 'appearance', options: ['outline', 'filled'] },
-      size: { type: 'choice', label: 'size', options: ['sm', 'md'], initial: 'md' },
+      appearance: {
+        type: 'choice',
+        label: 'appearance',
+        options: ['outline', 'soft', 'solid'],
+        initial: 'soft',
+      },
+      size: { type: 'choice', label: 'size', options: ['xs', 'sm'], initial: 'xs' },
+      tone,
+      number: { type: 'text', label: 'number', initial: '' },
+      text: { type: 'text', label: 'Text', initial: 'Discovery' },
+    },
+    build: ({ appearance, size, tone, number, text }) => ({
+      component: Badge,
+      name: 'Badge',
+      from: 'ui/badge',
+      props: {
+        appearance: unless(appearance, 'soft'),
+        size: unless(size, 'xs'),
+        tone: TONES[String(tone)],
+        toneForeground: TONES[String(tone)] && '0 0% 100%',
+        number: optional(number),
+      },
+      children: text ? [String(text)] : undefined,
+    }),
+  },
+  chip: {
+    controls: {
+      appearance: { type: 'choice', label: 'appearance', options: ['outline', 'soft', 'solid'] },
+      size: { type: 'choice', label: 'size', options: ['xs', 'sm', 'md'], initial: 'sm' },
       tone,
       defaultPressed: { type: 'switch', label: 'defaultPressed' },
+      check: { type: 'switch', label: 'check' },
       disabled: { type: 'switch', label: 'disabled' },
       text: { type: 'text', label: 'Text', initial: 'Calm' },
     },
-    build: ({ appearance, size, tone, defaultPressed, disabled, text }) => ({
-      component: Pill,
-      name: 'Pill',
-      from: 'ui/pill',
+    build: ({ appearance, size, tone, defaultPressed, check, disabled, text }) => ({
+      component: Chip,
+      name: 'Chip',
+      from: 'ui/chip',
       props: {
         appearance: unless(appearance, 'outline'),
-        size: unless(size, 'md'),
+        size: unless(size, 'sm'),
         tone: TONES[String(tone)],
         toneForeground: TONES[String(tone)] && '0 0% 100%',
         defaultPressed,
+        check,
         disabled,
       },
       children: [String(text)],
@@ -185,14 +215,15 @@ export const configs: Record<string, Config> = {
         label: 'variant',
         options: ['default', 'secondary', 'outline', 'ghost', 'destructive'],
       },
+      size: { type: 'choice', label: 'size', options: ['sm', 'md', 'lg'], initial: 'md' },
       disabled: { type: 'switch', label: 'disabled' },
       label: { type: 'text', label: 'label', initial: 'Add' },
     },
-    build: ({ variant, disabled, label }) => ({
+    build: ({ variant, size, disabled, label }) => ({
       component: IconButton,
       name: 'IconButton',
       from: 'ui/icon-button',
-      props: { variant: unless(variant, 'default'), label, disabled },
+      props: { variant: unless(variant, 'default'), size: unless(size, 'md'), label, disabled },
       children: [icon(Plus, 'Plus')],
     }),
   },

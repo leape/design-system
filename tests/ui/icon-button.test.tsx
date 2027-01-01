@@ -15,7 +15,16 @@ describe('IconButton', () => {
     render(<IconButton label="Close">{icon}</IconButton>);
     const button = screen.getByRole('button', { name: 'Close' });
     expect(button).toHaveAttribute('aria-label', 'Close');
-    expect(button).toHaveClass('ds-button', 'ds-button--icon', 'ds-icon-button');
+    expect(button).toHaveClass('ds-button', 'ds-button--icon', 'ds-button--md', 'ds-icon-button');
+  });
+
+  it('takes a height from the shared scale', () => {
+    render(
+      <IconButton label="Close" size="sm">
+        {icon}
+      </IconButton>,
+    );
+    expect(screen.getByRole('button')).toHaveClass('ds-button--icon', 'ds-button--sm');
   });
 
   it('merges className, passes variant and forwards the ref', () => {

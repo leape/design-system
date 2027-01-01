@@ -31,7 +31,7 @@ test('strict CSP page renders all components without violations', async ({ page 
   // Exercise inline-style paths (tone, segment geometry) and the theme/motion switches.
   await page.getByTestId('theme-select').selectOption('dark');
   await page.getByTestId('motion-select').selectOption('reduced');
-  await page.locator('[data-page="pill"] .ds-pill').first().click();
+  await page.locator('[data-page="chip"] .ds-chip').first().click();
   await page.locator('[data-page="switch"] [role="switch"]').first().click();
   await page.locator('[data-page="segmented-control"] [role="radio"]').first().click();
   await page.locator('[data-page="radio-group"] [role="radio"]').nth(1).click();

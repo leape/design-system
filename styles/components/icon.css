@@ -1,6 +1,6 @@
 /*
  * Icon: size and stroke from tokens.
- * The base size rule has zero specificity so containers (Button, TabBar, Pill) can size icons;
+ * The base size rule has zero specificity so containers (Button, TabBar, Chip) can size icons;
  * an explicit size variant wins over the container on purpose.
  */
 .ds-icon {

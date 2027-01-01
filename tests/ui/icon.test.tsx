@@ -3,7 +3,7 @@ import type { ReactNode, SVGProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Check, Heart } from '../../src/icons.js';
 import { Icon, IconProvider, useIcon } from '../../src/ui/icon.js';
-import { Pill } from '../../src/ui/pill.js';
+import { Chip } from '../../src/ui/chip.js';
 import { Toast, ToastClose, ToastProvider, ToastViewport } from '../../src/ui/toast.js';
 
 function Custom(props: SVGProps<SVGSVGElement>) {
@@ -73,12 +73,12 @@ describe('IconProvider', () => {
     expect(screen.getByTestId('other')).toBeInTheDocument();
   });
 
-  it('replaces the check in Pill and the cross in ToastClose', () => {
+  it('replaces the check in Chip and the cross in ToastClose', () => {
     render(
       <IconProvider icons={{ check: Custom, close: Custom }}>
-        <Pill appearance="filled" defaultPressed>
+        <Chip appearance="solid" defaultPressed>
           Sleep
-        </Pill>
+        </Chip>
         <ToastProvider>
           <Toast open>
             <ToastClose />

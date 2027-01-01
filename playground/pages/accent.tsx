@@ -1,4 +1,4 @@
-import { Pill } from '../../src/ui/pill.js';
+import { Chip } from '../../src/ui/chip.js';
 import { Demo } from '../layout.js';
 
 /**
@@ -15,29 +15,31 @@ export default function AccentPage() {
       </p>
       <Demo title="Scoped tone via a product class">
         <div className="pg-row pg-tone-sleep">
-          <Pill>Sleep</Pill>
-          <Pill defaultPressed>Sleep (pressed)</Pill>
-          <Pill appearance="filled">Sleep (filled)</Pill>
+          <Chip defaultPressed={false}>Sleep</Chip>
+          <Chip defaultPressed>Sleep (pressed)</Chip>
+          <Chip appearance="solid" defaultPressed={false}>
+            Sleep (solid)
+          </Chip>
         </div>
         <div className="pg-row pg-tone-mood">
-          <Pill>Mood</Pill>
-          <Pill defaultPressed>Mood (pressed)</Pill>
-          <Pill appearance="filled" defaultPressed>
-            Mood (filled, pressed)
-          </Pill>
+          <Chip defaultPressed={false}>Mood</Chip>
+          <Chip defaultPressed>Mood (pressed)</Chip>
+          <Chip appearance="solid" defaultPressed>
+            Mood (solid, pressed)
+          </Chip>
         </div>
         <div className="pg-row pg-tone-move">
-          <Pill>Move</Pill>
-          <Pill defaultPressed>Move (pressed)</Pill>
+          <Chip defaultPressed={false}>Move</Chip>
+          <Chip defaultPressed>Move (pressed)</Chip>
         </div>
       </Demo>
       <Demo title="tone prop per component">
-        <Pill tone="196 80% 28%" toneForeground="0 0% 100%">
+        <Chip tone="196 80% 28%" toneForeground="0 0% 100%" defaultPressed={false}>
           Food
-        </Pill>
-        <Pill tone="196 80% 28%" toneForeground="0 0% 100%" defaultPressed>
+        </Chip>
+        <Chip tone="196 80% 28%" toneForeground="0 0% 100%" defaultPressed>
           Food (pressed)
-        </Pill>
+        </Chip>
       </Demo>
     </div>
   );

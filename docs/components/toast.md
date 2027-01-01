@@ -6,15 +6,15 @@ Short, non-blocking notification at the bottom edge, optionally with one action 
 
 ## Parts
 
-| Part               | Element                   | Class                                       |
-| ------------------ | ------------------------- | ------------------------------------------- |
-| `ToastProvider`    | none                      |                                             |
-| `ToastViewport`    | `ol` in a region          | `ds-toast-viewport`                         |
-| `Toast`            | `li`                      | `ds-toast ds-toast--<variant>`              |
-| `ToastTitle`       | `div`                     | `ds-toast-title`                            |
-| `ToastDescription` | `div`                     | `ds-toast-description`                      |
-| `ToastAction`      | DS `Button` (outline, sm) | `ds-button … ds-toast-action`               |
-| `ToastClose`       | DS `IconButton` (ghost)   | `ds-button … ds-icon-button ds-toast-close` |
+| Part               | Element                     | Class                                       |
+| ------------------ | --------------------------- | ------------------------------------------- |
+| `ToastProvider`    | none                        |                                             |
+| `ToastViewport`    | `ol` in a region            | `ds-toast-viewport`                         |
+| `Toast`            | `li`                        | `ds-toast ds-toast--<variant>`              |
+| `ToastTitle`       | `div`                       | `ds-toast-title`                            |
+| `ToastDescription` | `div`                       | `ds-toast-description`                      |
+| `ToastAction`      | DS `Button` (outline, sm)   | `ds-button … ds-toast-action`               |
+| `ToastClose`       | DS `IconButton` (ghost, sm) | `ds-button … ds-icon-button ds-toast-close` |
 
 ## Props
 

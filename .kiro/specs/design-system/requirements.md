@@ -37,7 +37,7 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 
 1. THE DS SHALL keine Produkt-, Marken-, Modul- oder Statusfarben über die semantischen Tokens hinaus enthalten
 2. THE DS SHALL keine Seitenlayouts, Screen-Strukturen oder Navigationsentscheidungen vorgeben; Komponenten wie Tab-Leiste oder Segment-Leiste sind Angebote, deren Einsatz das Produkt bestimmt
-3. THE DS SHALL für Komponenten, die eine Produktfarbe tragen können (z. B. Pill, Badge, Progress), eine dokumentierte Akzent-Schnittstelle bereitstellen
+3. THE DS SHALL für Komponenten, die eine Produktfarbe tragen können (z. B. Chip, Badge, Progress), eine dokumentierte Akzent-Schnittstelle bereitstellen
 4. THE DS SHALL alle Komponenten-Styles mit niedriger Spezifität (`:where()` bzw. eine Klasse) schreiben, sodass Produkt-Regeln, die nach dem DS geladen werden, ohne `!important` gewinnen
 5. THE DS SHALL produktspezifische Logik, Inhalte, Daten und spezielle Animationen (z. B. eine Produkt-Visualisierung) nicht enthalten
 
@@ -64,7 +64,7 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 2. THE DS SHALL eine Typo-Skala (z. B. `--ds-text-xs` bis `--ds-text-3xl`), Schriftgewichte und Zeilenhöhen als Tokens bereitstellen; Überschriften mit leicht negativer Laufweite
 3. THE DS SHALL eine Abstands-Skala auf 4-px-Basis und Radien (`--radius` plus abgeleitete Stufen und `--ds-radius-full` für Pillen) bereitstellen
 4. THE DS SHALL einen einheitlichen, gut sichtbaren Fokus-Ring über `:focus-visible` für alle interaktiven Komponenten definieren
-5. THE DS SHALL Höhen für Bedienelemente als Tokens führen; die Standardhöhe interaktiver Elemente beträgt mindestens 44 CSS-Pixel auf Touch-Geräten
+5. THE DS SHALL Höhen für Bedienelemente als gemeinsame, erweiterbare Skala von Tokens führen; gleicher Größenname heißt in jeder Komponente gleiche Höhe. Die Trefferfläche von Bedienelementen beträgt auf Touch-Geräten mindestens 44 CSS-Pixel, auch wenn das Element sichtbar kleiner ist. Produkte dürfen sie verkleinern, aber nicht unter WCAG 2.2, Kriterium 2.5.8. Links im Fließtext sind ausgenommen
 6. THE DS SHALL Safe-Area-Abstände (`env(safe-area-inset-*)`) für Komponenten am Bildschirmrand (Tab-Leiste, Sheet) berücksichtigen
 
 ### Requirement 4: Bewegung
@@ -87,11 +87,11 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 
 #### Acceptance Criteria
 
-1. THE DS SHALL in v0.1 folgende Komponenten bereitstellen: Button, IconButton, Input, Textarea, Label, Pill (umschaltbar, mit Akzent), Switch, RadioGroup, SegmentedControl, TabBar (untere Navigation), Dialog, Sheet (von unten), Toast, Card, VisuallyHidden
+1. THE DS SHALL in v0.1 folgende Komponenten bereitstellen: Button, IconButton, Input, Textarea, Label, Chip (umschaltbar, mit Akzent; bis 0.3.0 „Pill“), Switch, RadioGroup, SegmentedControl, TabBar (untere Navigation), Dialog, Sheet (von unten), Toast, Card, VisuallyHidden
 2. THE DS SHALL interaktive Komponenten auf Radix-Primitives aufbauen, wo Radix eine passende Primitive hat (Dialog, Switch, RadioGroup, Toggle, ToggleGroup, Toast, VisuallyHidden, Label, Slot)
 3. THE DS SHALL für jede Komponente die Zustände Standard, Hover, Fokus, Gedrückt, Ausgewählt (falls zutreffend) und Deaktiviert gestalten
 4. THE DS SHALL Varianten sparsam halten (z. B. Button: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`; Größen `sm`, `md`, `lg`, `icon`)
-5. THE DS SHALL bei Pill die Stile `outline` (Rahmen in Akzentfarbe) und `filled` (Fläche in Akzentfarbe) anbieten, sowie den Zustand `pressed` über `aria-pressed`
+5. THE DS SHALL bei Chip und Badge dieselben Stile `outline` (Rahmen in Akzentfarbe), `soft` (Fläche zart getönt) und `solid` (Fläche in Akzentfarbe) anbieten. Badge ist nur zum Lesen; Chip löst etwas aus oder ist auswählbar, dann mit dem Zustand `pressed` über `aria-pressed`
 6. THE DS SHALL jeder Komponente `className` und das Weiterreichen von Props und Refs erlauben und für zusammengesetzte Komponenten `asChild` (Radix Slot) anbieten, wo es sinnvoll ist
 7. THE DS SHALL TabBar und SegmentedControl als Navigations-Bausteine ohne Router-Abhängigkeit anbieten (aktiver Eintrag als Prop, Links per `asChild`)
 
@@ -103,7 +103,7 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 
 1. THE DS SHALL WCAG 2.2 AA als Zielniveau für alle Komponenten anstreben
 2. THE DS SHALL alle Komponenten per Tastatur bedienbar machen und Rollen, Zustände und Bezeichnungen korrekt auszeichnen
-3. THE DS SHALL Informationen nie nur über Farbe vermitteln; ausgewählte Pills, Segmente und TabBar-Einträge haben neben der Farbe ein zweites Merkmal (Füllung, Gewicht oder Markierung)
+3. THE DS SHALL Informationen nie nur über Farbe vermitteln; ausgewählte Chips, Segmente und TabBar-Einträge haben neben der Farbe ein zweites Merkmal (Füllung, Gewicht oder Markierung)
 4. THE DS SHALL Textvergrößerung bis 200 % ohne abgeschnittene Inhalte unterstützen (Größen in `rem`, keine festen Höhen für Text)
 5. THE DS SHALL jede Komponente mit einem automatisierten axe-Test im Playground prüfen
 

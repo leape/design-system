@@ -109,10 +109,13 @@
   --ds-focus-ring-width: 2px;
   --ds-focus-ring-offset: 2px;
 
-  /* Control heights */
+  /* Heights shared by all components with a `size` (docs/sizes.md) */
+  --ds-control-xs: 1.75rem;
   --ds-control-sm: 2.25rem;
   --ds-control-md: 2.75rem;
   --ds-control-lg: 3.25rem;
+  /* Smallest area that reacts to a press; reaches beyond smaller controls invisibly */
+  --ds-hit-area: 2.25rem;
 
   /* Lines */
   --ds-border-width: 1px;
@@ -136,9 +139,9 @@
   --ds-safe-left: env(safe-area-inset-left, 0px);
 }
 
-/* Touch devices: every control at least 44 CSS px high (Requirement 3.5) */
+/* Touch devices: at least 44 CSS px to press, the visible size stays (Requirement 3.5) */
 @media (pointer: coarse) {
   :root {
-    --ds-control-sm: 2.75rem;
+    --ds-hit-area: 2.75rem;
   }
 }

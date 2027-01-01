@@ -1,7 +1,7 @@
-import { Pill, type PillAppearance } from '../../src/ui/pill.js';
+import { Chip, type ChipAppearance } from '../../src/ui/chip.js';
 
 /**
- * Test fixtures for Property 2 (tests/e2e/accent.spec.ts): Pills of both appearances,
+ * Test fixtures for Property 2 (tests/e2e/accent.spec.ts): Chips of all appearances,
  * pressed and unpressed, untinted and with 12 generated tones. Hidden from navigation.
  */
 const tones = Array.from({ length: 12 }, (_, index) => {
@@ -12,26 +12,28 @@ const tones = Array.from({ length: 12 }, (_, index) => {
   };
 });
 
-const variants: Array<{ appearance: PillAppearance; pressed: boolean }> = [
+const variants: Array<{ appearance: ChipAppearance; pressed: boolean }> = [
   { appearance: 'outline', pressed: false },
   { appearance: 'outline', pressed: true },
-  { appearance: 'filled', pressed: false },
-  { appearance: 'filled', pressed: true },
+  { appearance: 'soft', pressed: false },
+  { appearance: 'soft', pressed: true },
+  { appearance: 'solid', pressed: false },
+  { appearance: 'solid', pressed: true },
 ];
 
 function Row(props: { tone?: string; toneForeground?: string }) {
   return (
     <div className="pg-row">
       {variants.map(({ appearance, pressed }) => (
-        <Pill
+        <Chip
           key={`${appearance}-${pressed}`}
           appearance={appearance}
           defaultPressed={pressed}
           data-fixture={`${appearance}-${pressed ? 'on' : 'off'}`}
           {...props}
         >
-          Pill
-        </Pill>
+          Chip
+        </Chip>
       ))}
     </div>
   );

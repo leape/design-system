@@ -21,7 +21,7 @@ in which colour and in which layout.
   the `tone` / `toneForeground` props, which set only these two variables. The accent never changes
   size, spacing or typography.
 - **Products own layout and navigation.** Which navigation a product uses (TabBar, SegmentedControl,
-  Pills) and where it sits is decided in the product and can change there without touching the design
+  Chips) and where it sits is decided in the product and can change there without touching the design
   system. No component positions itself on the page (for example, `TabBar` adds bottom safe-area
   padding but is not `position: fixed`); only the toast viewport places itself.
 - **Products can override tokens** globally (`:root { --radius: 0.75rem; }`) or for a subtree
@@ -65,17 +65,17 @@ Each component has its own entry point:
 
 ```tsx
 import { Button } from '@leape/design-system/ui/button';
-import { Pill } from '@leape/design-system/ui/pill';
+import { Chip } from '@leape/design-system/ui/chip';
 
 <Button variant="outline">Save</Button>
-<Pill tone="196 80% 28%" toneForeground="0 0% 100%">Food</Pill>
+<Chip tone="196 80% 28%" toneForeground="0 0% 100%" defaultPressed>Food</Chip>
 ```
 
 All components accept `className` (merged with the `ds-*` classes) and `ref` (React 19 ref as prop).
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
-Some components also work without React, as markup with the `ds-*` classes (Link, Loader, Select, Tooltip). Some have
+Some components also work without React, as markup with the `ds-*` classes (Badge, Link, Loader, Select, Tooltip). Some have
 framework-free helpers under `@leape/design-system/dom/*`, for example
 `import { dismissableTooltips } from '@leape/design-system/dom/tooltip';`.
 
@@ -145,9 +145,10 @@ native `<select>` for the same reason.
 | [Textarea](docs/components/textarea.md)                  | Multi-line text field                              |
 | [Select](docs/components/select.md)                      | Choice of one option from a list, native control   |
 | [Label](docs/components/label.md)                        | Form label                                         |
+| [Badge](docs/components/badge.md)                        | Static label, only read, optionally numbered       |
 | [Card](docs/components/card.md)                          | Surface with header, content and footer parts      |
 | [VisuallyHidden](docs/components/visually-hidden.md)     | Content for assistive technology only              |
-| [Pill](docs/components/pill.md)                          | Toggle chip with accent colour                     |
+| [Chip](docs/components/chip.md)                          | Small round button, to select or for an action     |
 | [Switch](docs/components/switch.md)                      | On/off switch                                      |
 | [Checkbox](docs/components/checkbox.md)                  | Any number of options, also as a group             |
 | [RadioGroup](docs/components/radio-group.md)             | Single choice from a list                          |
@@ -192,7 +193,7 @@ The package exports `./ui/*` and `./dom/*` cover new components automatically.
 - States are attributes, not classes: `[data-state]`, `[aria-pressed]`, `[aria-checked]`,
   `[aria-current]`, `[aria-invalid]`, `[data-disabled]` / `:disabled`.
 - Specificity is exactly one class: the base rule is `.ds-x`; variants, states and parts are appended
-  inside `:where()`, e.g. `.ds-button:where(.ds-button--ghost)` or `.ds-pill:where([aria-pressed='true'])`.
+  inside `:where()`, e.g. `.ds-button:where(.ds-button--ghost)` or `.ds-chip:where([aria-pressed='true'])`.
 - Focus uses `var(--ds-focus-outline)` on `:focus-visible`; transitions use motion tokens only.
 
 ### Token layers
@@ -200,9 +201,9 @@ The package exports `./ui/*` and `./dom/*` cover new components automatically.
 1. `styles/tokens/base.css`: raw colour scales (gray, red) and the type, space and radius scales.
    Components never use the raw colour steps directly.
 2. `styles/tokens/semantic.css`: meaning (shadcn names such as `--background`, `--primary`, as HSL
-   channels), light and dark, accent interface, focus, control heights, shadows, safe area, layers.
+   channels), light and dark, accent interface, focus, control heights, hit area, shadows, safe area, layers.
 3. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
-4. Component usage tokens (`--ds-button-height`, `--ds-pill-border-color`, …) at the top of each
+4. Component usage tokens (`--ds-button-height`, `--ds-chip-border-color`, …) at the top of each
    component partial, derived from semantic and motion tokens. Products can override them per
    component.
 
@@ -213,6 +214,12 @@ The accent defaults (`--ds-tone`, `--ds-tone-foreground`) are declared on `:root
 `.dark` element inside a product tone scope resets the accent to neutral. Set the tone on the
 themed element itself or on an element inside it (for example `.dark .mood { … }` or
 `<div class="dark mood">`).
+
+### Sizes
+
+`size` has the same names and heights in every component. The scale, the hit areas on touch devices and how to add
+a step are described in [docs/sizes.md](docs/sizes.md). The package contains `docs/`, so the pages for the installed
+version are in `node_modules/@leape/design-system/docs/`.
 
 ### Extending
 

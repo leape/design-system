@@ -92,7 +92,6 @@
   grid-row: 1 / span 2;
 }
 .ds-toast-close {
-  --ds-button-height: var(--ds-control-sm);
   --ds-button-foreground: var(--ds-toast-foreground);
   --ds-button-hover-foreground: var(--ds-toast-foreground);
   --ds-button-hover-background: var(--ds-toast-hover-background);

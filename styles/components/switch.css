@@ -25,11 +25,11 @@
   transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
 }
 
-/* Invisible hit area of at least --ds-control-sm (44px on touch devices) */
+/* Invisible hit area of at least --ds-hit-area (docs/sizes.md) */
 .ds-switch::before {
   content: '';
   position: absolute;
-  inset: calc((var(--ds-switch-height) - var(--ds-control-sm)) / 2) 0;
+  inset: min(0px, calc((100% - var(--ds-hit-area)) / 2));
 }
 
 .ds-switch:where(:focus-visible) {

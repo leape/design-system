@@ -11,6 +11,7 @@
   --ds-button-hover-background: hsl(var(--primary) / 0.9);
   --ds-button-hover-foreground: var(--ds-button-foreground);
 
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -37,6 +38,13 @@
     color var(--ds-duration-fast) var(--ds-ease-standard),
     border-color var(--ds-duration-fast) var(--ds-ease-standard),
     transform var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+/* Invisible hit area of at least --ds-hit-area (docs/sizes.md) */
+.ds-button::before {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((100% - var(--ds-hit-area)) / 2));
 }
 
 .ds-button:where(:focus-visible) {

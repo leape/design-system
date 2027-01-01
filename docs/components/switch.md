@@ -27,7 +27,7 @@ None. On uses `--primary`, off uses `--input`.
 
 - `role="switch"` with `aria-checked`; Space toggles.
 - Label it with [Label](label.md) (`htmlFor`/`id`) or `aria-label`.
-- The visible track is 24 px high; an invisible hit area extends it to `--ds-control-sm` (44 CSS px on touch devices).
+- The visible track is 24 px high; an invisible hit area extends it to `--ds-hit-area` (44 px on touch devices).
 - The thumb slides with the spring curve at motion level `full` and jumps at `reduced`/`off`.
 
 ## Example

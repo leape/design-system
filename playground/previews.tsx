@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { CalendarDays, Heart, House, Info, Moon, Plus, Settings, Sun } from '../src/icons.js';
+import { Badge } from '../src/ui/badge.js';
 import { Button } from '../src/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../src/ui/card.js';
 import { Checkbox, CheckboxGroup } from '../src/ui/checkbox.js';
@@ -10,7 +11,7 @@ import { Input } from '../src/ui/input.js';
 import { Label } from '../src/ui/label.js';
 import { Link } from '../src/ui/link.js';
 import { Loader } from '../src/ui/loader.js';
-import { Pill } from '../src/ui/pill.js';
+import { Chip } from '../src/ui/chip.js';
 import { RadioGroup, RadioGroupItem } from '../src/ui/radio-group.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
 import { Select } from '../src/ui/select.js';
@@ -69,6 +70,14 @@ export const previews: Record<string, ReactNode> = {
       <Input />
     </Label>
   ),
+  badge: (
+    <>
+      <Badge>Draft</Badge>
+      <Badge appearance="solid" number={1}>
+        Discovery
+      </Badge>
+    </>
+  ),
   card: (
     <Card className="pg-stack">
       <CardHeader>
@@ -78,10 +87,10 @@ export const previews: Record<string, ReactNode> = {
     </Card>
   ),
   'visually-hidden': <span className="pg-tile-hidden">Only read aloud</span>,
-  pill: (
+  chip: (
     <>
-      <Pill defaultPressed>Calm</Pill>
-      <Pill>Tired</Pill>
+      <Chip defaultPressed>Calm</Chip>
+      <Chip defaultPressed={false}>Tired</Chip>
     </>
   ),
   switch: (
@@ -172,12 +181,12 @@ export const previews: Record<string, ReactNode> = {
   ),
   accent: (
     <>
-      <Pill tone="222 62% 36%" toneForeground="0 0% 100%" defaultPressed>
+      <Chip tone="222 62% 36%" toneForeground="0 0% 100%" defaultPressed>
         Sleep
-      </Pill>
-      <Pill tone="178 70% 24%" toneForeground="0 0% 100%" defaultPressed>
+      </Chip>
+      <Chip tone="178 70% 24%" toneForeground="0 0% 100%" defaultPressed>
         Move
-      </Pill>
+      </Chip>
     </>
   ),
 };
