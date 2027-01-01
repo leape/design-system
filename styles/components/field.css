@@ -1,0 +1,45 @@
+/* Field: label, control, help text and error message below each other */
+.ds-field {
+  --ds-field-gap: var(--ds-space-2);
+  --ds-field-hint-color: hsl(var(--muted-foreground));
+  --ds-field-error-color: hsl(var(--destructive));
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* No `gap`: the status area stays in place while it is empty */
+  min-width: 0;
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-normal);
+}
+
+.ds-field-label {
+  margin-block-end: var(--ds-field-gap);
+}
+
+.ds-field-hint {
+  margin-block-start: var(--ds-field-gap);
+  color: var(--ds-field-hint-color);
+}
+
+.ds-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  margin-block-start: var(--ds-field-gap);
+  color: var(--ds-field-error-color);
+}
+
+.ds-field-hint,
+.ds-field-error-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Centred on the first line */
+.ds-field-error-icon {
+  width: var(--ds-icon-sm);
+  height: var(--ds-icon-sm);
+  margin-block-start: calc((1lh - var(--ds-icon-sm)) / 2);
+}

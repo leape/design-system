@@ -22,7 +22,8 @@ None.
 ## Accessibility
 
 - Give every input a visible [Label](label.md) (`htmlFor`/`id`) or an `aria-label`.
-- With `invalid`, connect the error text with `aria-describedby`; colour is not the only cue.
+- For an error message, put it in a [Field](field.md), which connects both. With `invalid` alone, connect the
+  text with `aria-describedby`; colour is not the only cue.
 - Font size is `1rem`, so iOS does not zoom into the field.
 
 ## Example
@@ -31,6 +32,6 @@ None.
 import { Input } from '@leape/design-system/ui/input';
 import { Label } from '@leape/design-system/ui/label';
 
-<Label htmlFor="email">Email</Label>
-<Input id="email" type="email" invalid={!valid} aria-describedby="email-hint" />
+<Label htmlFor="name">Name</Label>
+<Input id="name" />
 ```

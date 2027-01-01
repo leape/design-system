@@ -1,14 +1,41 @@
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
 import { useId, type ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
+import { useFieldGroup } from '../lib/field.js';
 
-export type RadioGroupProps = ComponentPropsWithRef<typeof RadioGroupPrimitive.Root>;
+export type RadioGroupProps = ComponentPropsWithRef<typeof RadioGroupPrimitive.Root> & {
+  /** Marks the choice as invalid: sets `aria-invalid` and the destructive border. */
+  invalid?: boolean;
+};
 
 export type RadioGroupItemProps = ComponentPropsWithRef<typeof RadioGroupPrimitive.Item>;
 
 /** Group of mutually exclusive options (Radix RadioGroup; arrow keys move the selection). */
-export function RadioGroup({ className, ...props }: RadioGroupProps) {
-  return <RadioGroupPrimitive.Root className={cx('ds-radio-group', className)} {...props} />;
+export function RadioGroup({
+  id,
+  invalid,
+  className,
+  'aria-describedby': describedBy,
+  'aria-invalid': ariaInvalid,
+  'aria-label': label,
+  'aria-labelledby': labelledBy,
+  ...props
+}: RadioGroupProps) {
+  const { invalid: isInvalid, ...field } = useFieldGroup({
+    id,
+    invalid,
+    'aria-describedby': describedBy,
+    'aria-label': label,
+    'aria-labelledby': labelledBy,
+  });
+  return (
+    <RadioGroupPrimitive.Root
+      {...field}
+      aria-invalid={isInvalid ? true : ariaInvalid}
+      className={cx('ds-radio-group', className)}
+      {...props}
+    />
+  );
 }
 
 /**

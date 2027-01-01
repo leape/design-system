@@ -1,6 +1,7 @@
 import { CalendarDays, ChartColumn, House, Plus } from '../src/icons.js';
 import { Button } from '../src/ui/button.js';
 import { Checkbox } from '../src/ui/checkbox.js';
+import { Field } from '../src/ui/field.js';
 import { Icon } from '../src/ui/icon.js';
 import { IconButton } from '../src/ui/icon-button.js';
 import { Input } from '../src/ui/input.js';
@@ -193,6 +194,21 @@ export const configs: Record<string, Config> = {
       from: 'ui/icon-button',
       props: { variant: unless(variant, 'default'), label, disabled },
       children: [icon(Plus, 'Plus')],
+    }),
+  },
+  field: {
+    wide: true,
+    controls: {
+      label: { type: 'text', label: 'label', initial: 'Email' },
+      hint: { type: 'text', label: 'hint', initial: 'For replies only.' },
+      error: { type: 'text', label: 'error', initial: '' },
+    },
+    build: ({ label, hint, error }) => ({
+      component: Field,
+      name: 'Field',
+      from: 'ui/field',
+      props: { label: optional(label), hint: optional(hint), error: optional(error) },
+      children: [{ component: Input, name: 'Input', from: 'ui/input', props: { type: 'email' } }],
     }),
   },
   input: {

@@ -63,6 +63,10 @@
   background: hsl(var(--accent));
 }
 
+.ds-radio-group-item:where([aria-invalid='true'] *) {
+  border-color: hsl(var(--destructive));
+}
+
 .ds-radio-group-item:where(:disabled, [data-disabled]) {
   opacity: 0.5;
   cursor: not-allowed;

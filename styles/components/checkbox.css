@@ -75,7 +75,7 @@
   background: hsl(var(--primary) / 0.9);
 }
 
-.ds-checkbox:where([aria-invalid='true']) {
+.ds-checkbox:where([aria-invalid='true'], [data-invalid] *) {
   --ds-checkbox-border-color: hsl(var(--destructive));
 }
 

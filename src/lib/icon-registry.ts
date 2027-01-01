@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  CircleAlert,
   Minus,
   X,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ export const defaultIcons = {
   check: Check,
   minus: Minus,
   close: X,
+  error: CircleAlert,
   chevronDown: ChevronDown,
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,

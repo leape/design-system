@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
+import { useFieldControl } from '../lib/field.js';
 import { Icon } from './icon.js';
 
 export type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'multiple' | 'size'> & {
@@ -21,9 +22,12 @@ export function Select({
   className,
   style,
   children,
+  id,
+  'aria-describedby': describedBy,
   'aria-invalid': ariaInvalid,
   ...props
 }: SelectProps) {
+  const field = useFieldControl({ id, invalid, 'aria-describedby': describedBy });
   const rootRef = useRef<HTMLSpanElement>(null);
 
   // Escape closes only the open list, not a Radix layer around it (Dialog, Sheet, Popover). Radix
@@ -47,7 +51,9 @@ export function Select({
     <span ref={rootRef} className={cx('ds-select', className)} style={style}>
       <select
         className="ds-select-control"
-        aria-invalid={invalid ? true : ariaInvalid}
+        id={field.id}
+        aria-describedby={field['aria-describedby']}
+        aria-invalid={field.invalid ? true : ariaInvalid}
         {...props}
         {...(startsEmpty && { defaultValue: '' })}
       >

@@ -26,8 +26,9 @@ Choose any number of options, or agree to something (Radix Checkbox).
 (an `id` is generated when none is given). Without children only the checkbox is rendered; give it an
 `aria-label` or your own label.
 
-`CheckboxGroup` (`ds-checkbox-group`): a `div` with `role="group"` and even spacing. Needs `aria-label` or
-`aria-labelledby`; reported in development if missing. Every checkbox keeps its own state.
+`CheckboxGroup` (`ds-checkbox-group`): a `div` with `role="group"` and even spacing. Needs a
+[Field](field.md) with a label, `aria-label` or `aria-labelledby`; reported in development if missing. `invalid`
+gives all checkboxes the destructive border. Every checkbox keeps its own state.
 
 Parts: `ds-checkbox-option`, `ds-checkbox`, `ds-checkbox-indicator`, `ds-checkbox-check`,
 `ds-checkbox-minus`, `ds-checkbox-label`. Usage tokens: `--ds-checkbox-group-gap` on `.ds-checkbox-group`,
@@ -50,7 +51,8 @@ None. Checked uses `--primary`, the border `--input`.
 - The 20 px box has an invisible hit area of `--ds-control-sm`; the label is clickable as well.
 - The state is shown by the icon, not only by colour. Replace the icons via `IconProvider` (`check`,
   `minus`, see [Icon](icon.md)).
-- With `invalid`, connect the error text with `aria-describedby`; colour is not the only cue.
+- For an error message, put it in a [Field](field.md), which connects both. With `invalid` alone, connect the
+  text with `aria-describedby`; colour is not the only cue.
 
 ## Example
 

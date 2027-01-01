@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Field } from '../../src/ui/field.js';
 import { Input } from '../../src/ui/input.js';
 import { Label } from '../../src/ui/label.js';
 import { Demo } from '../layout.js';
@@ -15,17 +16,9 @@ export default function InputPage() {
       </Demo>
       <Demo title="With an error message">
         <div className="pg-stack">
-          <Label htmlFor={`${id}-email`}>Email</Label>
-          <Input
-            id={`${id}-email`}
-            type="email"
-            defaultValue="not-an-email"
-            invalid
-            aria-describedby={`${id}-hint`}
-          />
-          <span id={`${id}-hint`} className="pg-note">
-            Enter a valid email address.
-          </span>
+          <Field label="Email" error="Enter a valid email address.">
+            <Input type="email" defaultValue="not-an-email" />
+          </Field>
         </div>
       </Demo>
     </>

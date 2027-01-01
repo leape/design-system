@@ -28,6 +28,7 @@ The design system's components use these names internally:
 | `check`        | `Check`        | Pill (`filled`, pressed), Checkbox |
 | `minus`        | `Minus`        | Checkbox (indeterminate)           |
 | `close`        | `X`            | ToastClose                         |
+| `error`        | `CircleAlert`  | Field (error message)              |
 | `chevronDown`  | `ChevronDown`  | Select; menus and disclosure       |
 | `chevronLeft`  | `ChevronLeft`  | reserved for navigation            |
 | `chevronRight` | `ChevronRight` | reserved for navigation            |

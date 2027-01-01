@@ -23,7 +23,8 @@ None.
 ## Accessibility
 
 - Label it with [Label](label.md) or `aria-label`.
-- With `invalid`, connect the error text with `aria-describedby`.
+- For an error message, put it in a [Field](field.md), which connects both. With `invalid` alone, connect the
+  text with `aria-describedby`; colour is not the only cue.
 
 ## Example
 

@@ -1,11 +1,11 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { Checkbox, CheckboxGroup } from '../../src/ui/checkbox.js';
+import { Field } from '../../src/ui/field.js';
 import { Demo } from '../layout.js';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday'];
 
 export default function CheckboxPage() {
-  const id = useId();
   const [days, setDays] = useState(['Monday']);
   return (
     <>
@@ -39,13 +39,12 @@ export default function CheckboxPage() {
       </Demo>
       <Demo title="Long label with an error message">
         <div className="pg-stack">
-          <Checkbox invalid aria-describedby={`${id}-hint`}>
-            I have read the terms and agree that my entries are stored on this device until I delete
-            them.
-          </Checkbox>
-          <span id={`${id}-hint`} className="pg-note">
-            Agree to continue.
-          </span>
+          <Field error="Agree to continue.">
+            <Checkbox>
+              I have read the terms and agree that my entries are stored on this device until I
+              delete them.
+            </Checkbox>
+          </Field>
         </div>
       </Demo>
     </>

@@ -137,6 +137,7 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 | [Link](docs/components/link.md)                          | Text link, external targets open in a new tab      |
 | [Icon](docs/components/icon.md)                          | Icon with size tokens, Lucide default, overridable |
 | [IconButton](docs/components/icon-button.md)             | Square button with an icon and required label      |
+| [Field](docs/components/field.md)                        | Label, help text and error for a form control      |
 | [Input](docs/components/input.md)                        | Single-line text field                             |
 | [Textarea](docs/components/textarea.md)                  | Multi-line text field                              |
 | [Select](docs/components/select.md)                      | Choice of one option from a list, native control   |

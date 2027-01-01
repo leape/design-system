@@ -7,8 +7,8 @@ Choose exactly one of a few options (Radix RadioGroup).
 ## Parts and props
 
 `RadioGroup` (`ds-radio-group`): `value` / `defaultValue`, `onValueChange(value)`, `disabled`, `name`,
-`required`, `orientation`, `className`, `ref`. Give it an accessible name with `aria-label` or
-`aria-labelledby`.
+`required`, `invalid`, `orientation`, `className`, `ref`. Give it an accessible name with a [Field](field.md),
+`aria-label` or `aria-labelledby`.
 
 `RadioGroupItem` (`ds-radio-group-item`): `value` (required), `disabled`, `id`, `className`, `ref`
 (both go to the radio button itself).

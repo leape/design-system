@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { Button } from '../../src/ui/button.js';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '../../src/ui/dialog.js';
+import { Field } from '../../src/ui/field.js';
 import { Label } from '../../src/ui/label.js';
 import { Select } from '../../src/ui/select.js';
 import { Demo } from '../layout.js';
@@ -38,19 +39,12 @@ export default function SelectPage() {
       </Demo>
       <Demo title="With an error message">
         <div className="pg-stack">
-          <Label htmlFor={`${id}-size`}>Size</Label>
-          <Select
-            id={`${id}-size`}
-            placeholder="Choose a size"
-            invalid
-            aria-describedby={`${id}-hint`}
-          >
-            <option value="s">Small</option>
-            <option value="l">Large</option>
-          </Select>
-          <span id={`${id}-hint`} className="pg-note">
-            Choose a size to continue.
-          </span>
+          <Field label="Size" error="Choose a size to continue.">
+            <Select placeholder="Choose a size">
+              <option value="s">Small</option>
+              <option value="l">Large</option>
+            </Select>
+          </Field>
         </div>
       </Demo>
       <Demo title="Inside a dialog">

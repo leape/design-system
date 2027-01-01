@@ -3,6 +3,7 @@ import { CalendarDays, Heart, House, Info, Moon, Plus, Settings, Sun } from '../
 import { Button } from '../src/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../src/ui/card.js';
 import { Checkbox, CheckboxGroup } from '../src/ui/checkbox.js';
+import { Field } from '../src/ui/field.js';
 import { Icon } from '../src/ui/icon.js';
 import { IconButton } from '../src/ui/icon-button.js';
 import { Input } from '../src/ui/input.js';
@@ -49,6 +50,11 @@ export const previews: Record<string, ReactNode> = {
         <Icon as={Settings} />
       </IconButton>
     </>
+  ),
+  field: (
+    <Field label="Email" error="Enter a valid email address.">
+      <Input defaultValue="ada@" />
+    </Field>
   ),
   input: <Input aria-label="Name" defaultValue="Ada Lovelace" />,
   textarea: <Textarea aria-label="Note" rows={2} defaultValue="A calm day by the sea." />,

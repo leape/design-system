@@ -4,6 +4,7 @@ import ButtonPage from './pages/button.js';
 import CardPage from './pages/card.js';
 import CheckboxPage from './pages/checkbox.js';
 import DialogPage from './pages/dialog.js';
+import FieldPage from './pages/field.js';
 import FixturesPage from './pages/fixtures.js';
 import IconPage from './pages/icon.js';
 import IconButtonPage from './pages/icon-button.js';
@@ -52,6 +53,7 @@ export const pages: PlaygroundPage[] = [
   { id: 'link', title: 'Link', group: 'Actions', Component: LinkPage },
   { id: 'icon', title: 'Icon', group: 'Content', Component: IconPage },
   { id: 'icon-button', title: 'IconButton', group: 'Actions', Component: IconButtonPage },
+  { id: 'field', title: 'Field', group: 'Forms', Component: FieldPage },
   { id: 'input', title: 'Input', group: 'Forms', Component: InputPage },
   { id: 'textarea', title: 'Textarea', group: 'Forms', Component: TextareaPage },
   { id: 'select', title: 'Select', group: 'Forms', Component: SelectPage },

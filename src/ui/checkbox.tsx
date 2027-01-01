@@ -1,6 +1,7 @@
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { useId, type ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
+import { FieldContext, useFieldControl, useFieldGroup } from '../lib/field.js';
 import { devError } from '../lib/dev.js';
 import { Icon } from './icon.js';
 
@@ -15,7 +16,10 @@ export type CheckboxProps = Omit<
   invalid?: boolean;
 };
 
-export type CheckboxGroupProps = ComponentPropsWithRef<'div'>;
+export type CheckboxGroupProps = ComponentPropsWithRef<'div'> & {
+  /** Gives all checkboxes the destructive border. */
+  invalid?: boolean;
+};
 
 /**
  * Checkbox (Radix Checkbox). `children` become its visible label (linked via `id`/`htmlFor`).
@@ -27,16 +31,19 @@ export function Checkbox({
   className,
   children,
   id,
+  'aria-describedby': describedBy,
   'aria-invalid': ariaInvalid,
   ...props
 }: CheckboxProps) {
   const generatedId = useId();
-  const boxId = id ?? generatedId;
+  const field = useFieldControl({ id, invalid, 'aria-describedby': describedBy });
+  const boxId = field.id ?? generatedId;
   const box = (
     <CheckboxPrimitive.Root
       id={boxId}
       className={cx('ds-checkbox', className)}
-      aria-invalid={invalid ? true : ariaInvalid}
+      aria-describedby={field['aria-describedby']}
+      aria-invalid={field.invalid ? true : ariaInvalid}
       {...props}
     >
       <CheckboxPrimitive.Indicator className="ds-checkbox-indicator">
@@ -57,10 +64,43 @@ export function Checkbox({
   );
 }
 
-/** Several checkboxes that belong together. Needs `aria-label` or `aria-labelledby`. */
-export function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {
-  if (!props['aria-label']?.trim() && !props['aria-labelledby']) {
-    devError('CheckboxGroup needs `aria-label` or `aria-labelledby` as its accessible name.');
+/**
+ * Several checkboxes that belong together. Needs a Field with a label around it, `aria-label` or
+ * `aria-labelledby`.
+ */
+export function CheckboxGroup({
+  id,
+  invalid,
+  className,
+  children,
+  'aria-describedby': describedBy,
+  'aria-label': label,
+  'aria-labelledby': labelledBy,
+  ...props
+}: CheckboxGroupProps) {
+  const { invalid: isInvalid, ...field } = useFieldGroup({
+    id,
+    invalid,
+    'aria-describedby': describedBy,
+    'aria-label': label,
+    'aria-labelledby': labelledBy,
+  });
+  if (!label?.trim() && !field['aria-labelledby']) {
+    devError(
+      'CheckboxGroup needs a Field with a label, `aria-label` or `aria-labelledby` as its name.',
+    );
   }
-  return <div role="group" className={cx('ds-checkbox-group', className)} {...props} />;
+  return (
+    <div
+      role="group"
+      {...field}
+      // `aria-invalid` is not allowed on a group
+      data-invalid={isInvalid ? '' : undefined}
+      className={cx('ds-checkbox-group', className)}
+      {...props}
+    >
+      {/* The field belongs to the group, not to each checkbox */}
+      <FieldContext value={null}>{children}</FieldContext>
+    </div>
+  );
 }
