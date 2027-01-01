@@ -150,6 +150,7 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 | [Dialog](docs/components/dialog.md)                      | Modal dialog                                       |
 | [Sheet](docs/components/sheet.md)                        | Modal sheet sliding in from the bottom             |
 | [Toast](docs/components/toast.md)                        | Short, temporary feedback message                  |
+| [Popover](docs/components/popover.md)                    | Non-modal surface on click, also as toggletip      |
 | [Tooltip](docs/components/tooltip.md)                    | Short description on hover and focus, no arrow     |
 
 Not included in v0.1: Tabs, Select, Collapsible (added when needed).

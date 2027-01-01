@@ -11,7 +11,7 @@ DB UX Design System tooltip (placement, delay), without the arrow. Two variants 
   on a fixed side; a small script adds Escape. See [CSS only](#css-only).
 
 Use it for supplementary text only. A tooltip does not open on touch, so nothing essential may live
-only in a tooltip. For content the user opens on purpose (also on touch), use a toggletip or popover
+only in a tooltip. For content the user opens on purpose (also on touch), use a [Popover](popover.md)
 instead.
 
 ## Parts

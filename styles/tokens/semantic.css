@@ -100,7 +100,7 @@
   /* Focus */
   --ds-focus-outline: var(--ds-focus-ring-width) solid hsl(var(--ring));
 
-  /* Floating layers (dialog, sheet, toast, tooltip): the only shadow */
+  /* Floating layers (dialog, sheet, toast, tooltip) */
   --ds-shadow-float: 0 1px 2px hsl(var(--foreground) / 0.06);
 }
 
@@ -118,8 +118,13 @@
   --ds-border-width: 1px;
   /* Backdrop behind modal layers, dark in both themes (HSL channels; use with alpha) */
   --ds-backdrop: var(--ds-gray-950);
+  /* Popovers float over content without a backdrop and need a stronger shadow. Dark in both
+     themes: a light shadow glows in the dark theme. */
+  --ds-shadow-popover: 0 8px 24px hsl(var(--ds-gray-950) / 0.12);
   /* Stacking order of layers the DS renders at the top level (portals, toast viewport).
-     Tooltips sit on top so they also show inside dialogs. */
+     Tooltips sit on top so they also show inside dialogs. Popovers share the modal level:
+     the layer opened last is on top, so they work inside dialogs too. */
+  --ds-layer-popover: 50;
   --ds-layer-modal: 50;
   --ds-layer-toast: 60;
   --ds-layer-tooltip: 70;

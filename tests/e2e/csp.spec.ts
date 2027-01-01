@@ -38,7 +38,7 @@ test('strict CSP page renders all components without violations', async ({ page 
 
   // Overlays: open and close Dialog and Sheet (scroll lock), show a Toast.
   const html = page.locator('html');
-  await page.getByRole('button', { name: 'Open dialog' }).click();
+  await page.getByRole('button', { name: 'Open dialog', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Delete entry?' })).toBeVisible();
   await expect(html).toHaveClass(/\bds-scroll-locked\b/);
   await page.keyboard.press('Escape');
@@ -48,9 +48,14 @@ test('strict CSP page renders all components without violations', async ({ page 
   await page.getByRole('button', { name: 'Open sheet', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Sort entries' })).toBeVisible();
   await expect(html).toHaveClass(/\bds-scroll-locked\b/);
-  await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(html).not.toHaveClass(/\bds-scroll-locked\b/);
+
+  await page.getByRole('button', { name: 'View options', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'View options' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Show toast', exact: true }).click();
   await expect(page.locator('.ds-toast')).toBeVisible();

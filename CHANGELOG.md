@@ -15,6 +15,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Named icons `arrowRight` and `arrowUpRight`.
 - CSS-only Link (`.ds-link`, `.ds-link-icon`, `.ds-link-hint`) for markup without React, with
   `isExternal()` and `externalAttrs()` in `@leape/design-system/dom/link`.
+- Popover (`@leape/design-system/ui/popover`) on Radix Popover (`@radix-ui/react-popover` 1.5.1,
+  pinned): non-modal surface on click or tap, also as toggletip. Docs in `docs/components/popover.md`.
+- Tokens `--ds-shadow-popover` and `--ds-layer-popover` (50, same level as modal layers).
+
+### Changed
+
+- `@radix-ui/react-dialog` and `@radix-ui/react-toast` to 1.3.8, so all overlays share one copy of
+  Radix' layer handling.
 
 ## [0.2.0] - 2026-12-30
 

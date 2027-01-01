@@ -10,6 +10,7 @@ import InputPage from './pages/input.js';
 import LabelPage from './pages/label.js';
 import LinkPage from './pages/link.js';
 import PillPage from './pages/pill.js';
+import PopoverPage from './pages/popover.js';
 import RadioGroupPage from './pages/radio-group.js';
 import SegmentedControlPage from './pages/segmented-control.js';
 import SheetPage from './pages/sheet.js';
@@ -48,6 +49,7 @@ export const pages: PlaygroundPage[] = [
   { id: 'dialog', title: 'Dialog', Component: DialogPage },
   { id: 'sheet', title: 'Sheet', Component: SheetPage },
   { id: 'toast', title: 'Toast', Component: ToastPage },
+  { id: 'popover', title: 'Popover', Component: PopoverPage },
   { id: 'tooltip', title: 'Tooltip', Component: TooltipPage },
   { id: 'accent', title: 'Accent (product example)', Component: AccentPage },
   { id: 'fixtures', title: 'Fixtures', Component: FixturesPage, hidden: true },

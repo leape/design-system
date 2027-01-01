@@ -67,6 +67,13 @@ for (const theme of THEMES) {
     expect(await analyze(page, '[role="dialog"]')).toEqual([]);
   });
 
+  test(`open Popover has no axe violations (${theme})`, async ({ page }) => {
+    await open(page, 'popover', theme);
+    await page.getByRole('button', { name: 'View options', exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    expect(await analyze(page, '[role="dialog"]')).toEqual([]);
+  });
+
   test(`open Toasts have no axe violations (${theme})`, async ({ page }) => {
     await open(page, 'toast', theme);
     await page.getByRole('button', { name: 'Show toast', exact: true }).click();
