@@ -5,14 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2027-01-01
 
 ### Added
 
 - Link (`@leape/design-system/ui/link`): underlined text link; external targets open in a new tab with
   a screen reader hint (`ownOrigin`, `newTabLabel`), underline in the accent colour on hover, optional
   arrow (`icon`). Docs in `docs/components/link.md`.
-- Named icons `arrowRight` and `arrowUpRight`.
 - CSS-only Link (`.ds-link`, `.ds-link-icon`, `.ds-link-hint`) for markup without React, with
   `isExternal()` and `externalAttrs()` in `@leape/design-system/dom/link`.
 - Popover (`@leape/design-system/ui/popover`) on Radix Popover (`@radix-ui/react-popover` 1.5.1,
@@ -30,12 +29,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   connected for screen readers. Input, Textarea, Select, Checkbox, CheckboxGroup, RadioGroup and Switch
   pick it up. Docs in `docs/components/field.md`.
 - `invalid` on RadioGroup.
-- Named icons `minus` and `error`.
+- Named icons `arrowRight`, `arrowUpRight`, `minus` and `error`.
 - Tokens `--ds-shadow-popover` and `--ds-layer-popover` (50, same level as modal layers).
 
 ### Changed
 
-- Playground: overview page with previews, a configurator with live code for ten components,
+- Playground: overview page with previews, a configurator with live code for most components,
   highlighted source to copy for every other example, and the component docs on each page (`marked` and
   `shiki` as development dependencies).
 - `@radix-ui/react-dialog` and `@radix-ui/react-toast` to 1.3.8, so all overlays share one copy of
