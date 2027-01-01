@@ -10,6 +10,7 @@ import { Link } from '../src/ui/link.js';
 import { Pill } from '../src/ui/pill.js';
 import { RadioGroup, RadioGroupItem } from '../src/ui/radio-group.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
+import { Select } from '../src/ui/select.js';
 import { Switch } from '../src/ui/switch.js';
 import { TabBar } from '../src/ui/tab-bar.js';
 import { Textarea } from '../src/ui/textarea.js';
@@ -49,6 +50,11 @@ export const previews: Record<string, ReactNode> = {
   ),
   input: <Input aria-label="Name" defaultValue="Ada Lovelace" />,
   textarea: <Textarea aria-label="Note" rows={2} defaultValue="A calm day by the sea." />,
+  select: (
+    <Select aria-label="Mood" defaultValue="calm">
+      <option value="calm">Calm</option>
+    </Select>
+  ),
   label: (
     <Label className="pg-stack">
       City

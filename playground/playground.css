@@ -42,19 +42,9 @@ body {
   font-size: var(--ds-text-sm);
 }
 
-.pg-field select {
-  min-height: var(--ds-control-sm);
-  padding: 0 var(--ds-space-2);
-  border: var(--ds-border-width) solid hsl(var(--input));
-  border-radius: var(--ds-radius-md);
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font: inherit;
-}
-
-.pg-field select:focus-visible {
-  outline: var(--ds-focus-outline);
-  outline-offset: var(--ds-focus-ring-offset);
+.pg-field .ds-select {
+  --ds-select-height: var(--ds-control-sm);
+  width: 8rem;
 }
 
 .pg-note {
@@ -192,10 +182,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.pg-config-field select {
-  width: 100%;
 }
 
 .pg-config-code {

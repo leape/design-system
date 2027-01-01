@@ -1,5 +1,7 @@
 import { useId, useState, type ChangeEvent } from 'react';
 import { useMotionLevel } from '../src/motion.js';
+import { Label } from '../src/ui/label.js';
+import { Select } from '../src/ui/select.js';
 
 const root = document.documentElement;
 
@@ -30,21 +32,21 @@ export function Toolbar() {
   return (
     <div className="pg-toolbar">
       <div className="pg-field">
-        <label htmlFor={themeId}>Theme</label>
-        <select id={themeId} value={theme} onChange={onTheme} data-testid="theme-select">
+        <Label htmlFor={themeId}>Theme</Label>
+        <Select id={themeId} value={theme} onChange={onTheme} data-testid="theme-select">
           <option value="">System</option>
           <option value="light">Light</option>
           <option value="dark">Dark</option>
-        </select>
+        </Select>
       </div>
       <div className="pg-field">
-        <label htmlFor={motionId}>Motion</label>
-        <select id={motionId} value={motion} onChange={onMotion} data-testid="motion-select">
+        <Label htmlFor={motionId}>Motion</Label>
+        <Select id={motionId} value={motion} onChange={onMotion} data-testid="motion-select">
           <option value="">System</option>
           <option value="full">full</option>
           <option value="reduced">reduced</option>
           <option value="off">off</option>
-        </select>
+        </Select>
       </div>
       <p className="pg-note" aria-live="polite">
         Effective motion level: <strong data-testid="motion-level">{level}</strong>

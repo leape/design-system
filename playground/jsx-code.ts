@@ -7,9 +7,10 @@ import { codeColors } from './code-colors.js';
  */
 export type JsxNode = {
   component: ElementType;
-  /** Exported name and module below `@leape/design-system/` */
+  /** Exported name or HTML element */
   name: string;
-  from: string;
+  /** Module below `@leape/design-system/`; HTML elements have none */
+  from?: string;
   /** `undefined` and `false` are left out */
   props?: Record<string, string | boolean | Reference | Item[] | undefined>;
   children?: (JsxNode | string)[];
@@ -55,7 +56,7 @@ function renderItem(item: Item) {
 function collectImports(node: JsxNode, imports = new Map<string, Set<string>>()) {
   const add = ({ name, from }: { name: string; from: string }) =>
     imports.set(from, (imports.get(from) ?? new Set()).add(name));
-  add(node);
+  if (node.from) add({ name: node.name, from: node.from });
   for (const [, value] of activeProps(node)) {
     if (Array.isArray(value)) {
       for (const entry of value.flatMap((item) => Object.values(item))) {

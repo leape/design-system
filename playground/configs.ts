@@ -6,6 +6,7 @@ import { Input } from '../src/ui/input.js';
 import { Link } from '../src/ui/link.js';
 import { Pill } from '../src/ui/pill.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
+import { Select } from '../src/ui/select.js';
 import { Switch } from '../src/ui/switch.js';
 import { TabBar } from '../src/ui/tab-bar.js';
 import { Textarea } from '../src/ui/textarea.js';
@@ -81,6 +82,13 @@ const TABS = [
 ];
 
 const EXTERNAL = 'https://www.radix-ui.com/';
+
+const option = (value: string, label: string): JsxNode => ({
+  component: 'option',
+  name: 'option',
+  props: { value },
+  children: [label],
+});
 
 /** Configurators by page id. */
 export const configs: Record<string, Config> = {
@@ -205,6 +213,22 @@ export const configs: Record<string, Config> = {
       name: 'Textarea',
       from: 'ui/textarea',
       props: { 'aria-label': label, placeholder: optional(placeholder), invalid, disabled },
+    }),
+  },
+  select: {
+    wide: true,
+    controls: {
+      placeholder: { type: 'text', label: 'placeholder', initial: 'Choose a mood' },
+      invalid: { type: 'switch', label: 'invalid' },
+      disabled: { type: 'switch', label: 'disabled' },
+      label: { type: 'text', label: 'aria-label', initial: 'Mood' },
+    },
+    build: ({ placeholder, invalid, disabled, label }) => ({
+      component: Select,
+      name: 'Select',
+      from: 'ui/select',
+      props: { 'aria-label': label, placeholder: optional(placeholder), invalid, disabled },
+      children: [option('calm', 'Calm'), option('tired', 'Tired'), option('restless', 'Restless')],
     }),
   },
   switch: {

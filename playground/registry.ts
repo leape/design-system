@@ -13,6 +13,7 @@ import PillPage from './pages/pill.js';
 import PopoverPage from './pages/popover.js';
 import RadioGroupPage from './pages/radio-group.js';
 import SegmentedControlPage from './pages/segmented-control.js';
+import SelectPage from './pages/select.js';
 import SheetPage from './pages/sheet.js';
 import SwitchPage from './pages/switch.js';
 import TabBarPage from './pages/tab-bar.js';
@@ -43,6 +44,7 @@ export const pages: PlaygroundPage[] = [
   { id: 'icon-button', title: 'IconButton', group: 'Actions', Component: IconButtonPage },
   { id: 'input', title: 'Input', group: 'Forms', Component: InputPage },
   { id: 'textarea', title: 'Textarea', group: 'Forms', Component: TextareaPage },
+  { id: 'select', title: 'Select', group: 'Forms', Component: SelectPage },
   { id: 'label', title: 'Label', group: 'Forms', Component: LabelPage },
   { id: 'card', title: 'Card', group: 'Content', Component: CardPage },
   {

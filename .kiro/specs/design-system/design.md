@@ -283,6 +283,7 @@ Bei Planung und Umsetzung von v0.1 getroffene Entscheidungen. Wo sie vom Text ob
 | D15 | **TabBar positioniert sich nicht** (kein `position: fixed`); sie ergänzt nur den Safe-Area-Abstand unten. Produkte platzieren sie. | Requirement 1.2. |
 | D16 | **Release in diesem Lauf:** `scripts/release.mjs` und CHANGELOG werden vorbereitet und mit `--dry-run` geprüft; Tag `v0.1.0` wird **nicht** gesetzt, Tides wird **nicht** angepasst (Tides Task 2.2). Den Tag setzt die Nutzerin später mit `npm run release -- 0.1.0`. | Entscheidung der Nutzerin. |
 | D17 | Quell-Importe nutzen `.js`-Endungen (`module`/`moduleResolution: "nodenext"`), damit `dist/` gültiges Node-ESM ist; Vite/Vitest lösen `.js` → `.ts(x)` auf. | Konsumenten ohne bundler-spezifische Auflösung. |
+| D18 | **Select nativ statt Radix:** Select ist ein natives `<select>` im Look von Input. Die Liste ist in Browsern mit `appearance: base-select` und Maus oder Trackpad im DS-Stil, sonst die Systemliste. | Radix Select rendert `react-remove-scroll` und ein eigenes `<style>`, beides nicht abschaltbar und mit strikter CSP blockiert (Requirement 7.2, 7.3). Funktioniert dadurch auch ohne React. |
 
 ### Weitere Abweichungen in der Umsetzung
 

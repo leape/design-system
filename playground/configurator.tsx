@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Input } from '../src/ui/input.js';
 import { Label } from '../src/ui/label.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
+import { Select } from '../src/ui/select.js';
 import { Switch } from '../src/ui/switch.js';
 import { codeColors } from './code-colors.js';
 import { initialValues, type Config, type Control } from './configs.js';
@@ -98,13 +99,13 @@ function Field({ control, value, onChange }: FieldProps) {
     );
   }
   return (
-    <div className="pg-config-field pg-field">
+    <div className="pg-config-field">
       <Label htmlFor={id}>{label}</Label>
-      <select id={id} value={String(value)} onChange={(event) => onChange(event.target.value)}>
+      <Select id={id} value={String(value)} onChange={(event) => onChange(event.target.value)}>
         {control.options.map((option) => (
           <option key={option}>{option}</option>
         ))}
-      </select>
+      </Select>
     </div>
   );
 }

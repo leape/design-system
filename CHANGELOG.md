@@ -17,6 +17,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `isExternal()` and `externalAttrs()` in `@leape/design-system/dom/link`.
 - Popover (`@leape/design-system/ui/popover`) on Radix Popover (`@radix-ui/react-popover` 1.5.1,
   pinned): non-modal surface on click or tap, also as toggletip. Docs in `docs/components/popover.md`.
+- Select (`@leape/design-system/ui/select`): native `<select>` with `placeholder` and `invalid`. The list
+  is styled where the browser supports `appearance: base-select` and the system's own elsewhere. Also
+  as CSS-only markup (`.ds-select`). Docs in `docs/components/select.md`.
 - Tokens `--ds-shadow-popover` and `--ds-layer-popover` (50, same level as modal layers).
 
 ### Changed

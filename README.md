@@ -73,8 +73,8 @@ All components accept `className` (merged with the `ds-*` classes) and `ref` (Re
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
-Some components also work without React, as markup with the `ds-*` classes (Link, Tooltip). Their
-framework-free helpers live under `@leape/design-system/dom/*`, for example
+Some components also work without React, as markup with the `ds-*` classes (Link, Select, Tooltip). Some have
+framework-free helpers under `@leape/design-system/dom/*`, for example
 `import { dismissableTooltips } from '@leape/design-system/dom/tooltip';`.
 
 ### Icons
@@ -139,6 +139,7 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 | [IconButton](docs/components/icon-button.md)             | Square button with an icon and required label      |
 | [Input](docs/components/input.md)                        | Single-line text field                             |
 | [Textarea](docs/components/textarea.md)                  | Multi-line text field                              |
+| [Select](docs/components/select.md)                      | Choice of one option from a list, native control   |
 | [Label](docs/components/label.md)                        | Form label                                         |
 | [Card](docs/components/card.md)                          | Surface with header, content and footer parts      |
 | [VisuallyHidden](docs/components/visually-hidden.md)     | Content for assistive technology only              |
@@ -153,7 +154,7 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 | [Popover](docs/components/popover.md)                    | Non-modal surface on click, also as toggletip      |
 | [Tooltip](docs/components/tooltip.md)                    | Short description on hover and focus, no arrow     |
 
-Not included in v0.1: Tabs, Select, Collapsible (added when needed).
+Not included in v0.1: Tabs, Collapsible (added when needed).
 
 ## Conventions and extension
 

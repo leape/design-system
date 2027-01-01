@@ -1,0 +1,145 @@
+/*
+ * Select: native <select> that looks like Input, with an icon on top.
+ * The list is the system's own; browsers with `appearance: base-select` style it below.
+ */
+.ds-select {
+  --ds-select-height: var(--ds-control-md);
+  --ds-select-border-color: hsl(var(--input));
+  --ds-select-icon-size: var(--ds-icon-sm);
+
+  display: inline-grid;
+  box-sizing: border-box;
+  width: 100%;
+  align-items: center;
+}
+
+.ds-select-control {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ds-select-height);
+  margin: 0;
+  padding-block: var(--ds-space-2);
+  padding-inline: var(--ds-space-3)
+    calc(var(--ds-space-3) + var(--ds-select-icon-size) + var(--ds-space-2));
+  border: var(--ds-border-width) solid var(--ds-select-border-color);
+  border-radius: var(--ds-radius-md);
+  appearance: none;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--ds-font-sans);
+  /* 1rem keeps iOS from zooming into the field */
+  font-size: var(--ds-text-base);
+  line-height: var(--ds-leading-normal);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-select-icon {
+  grid-area: 1 / 1;
+  justify-self: end;
+  width: var(--ds-select-icon-size);
+  height: var(--ds-select-icon-size);
+  margin-inline-end: var(--ds-space-3);
+  color: hsl(var(--muted-foreground));
+  /* Clicks reach the select below */
+  pointer-events: none;
+}
+
+.ds-select-control:where(:has(option[data-placeholder]:checked)) {
+  color: hsl(var(--muted-foreground));
+}
+
+.ds-select-control:where(:focus-visible) {
+  outline: var(--ds-focus-outline);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+@media (hover: hover) {
+  .ds-select-control:where(:hover:not(:disabled, :focus-visible, [aria-invalid='true'])) {
+    --ds-select-border-color: hsl(var(--muted-foreground));
+  }
+}
+.ds-select-control:where([aria-invalid='true']) {
+  --ds-select-border-color: hsl(var(--destructive));
+}
+
+.ds-select-control:where(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:where(.ds-select-control:disabled) + .ds-select-icon {
+  opacity: 0.5;
+}
+
+/*
+ * Styled list (Chromium). Touch devices keep the system list, which is made for fingers.
+ * The list is in the browser's top layer, so it needs no z-index and works inside dialogs.
+ */
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    .ds-select-control,
+    .ds-select-control::picker(select) {
+      appearance: base-select;
+    }
+
+    /* The text no longer centres itself and would wrap */
+    .ds-select-control {
+      display: block;
+      /* Ends long text before the icon */
+      overflow: clip;
+      overflow-clip-margin: content-box;
+      white-space: nowrap;
+      padding-block: calc((var(--ds-select-height) - 1lh) / 2 - var(--ds-border-width));
+    }
+
+    .ds-select-control::picker-icon {
+      display: none;
+    }
+
+    .ds-select-control::picker(select) {
+      --ds-popover-from: 0 calc(-1 * var(--ds-space-1) * var(--ds-motion-space));
+      box-sizing: border-box;
+      max-width: calc(100vw - 2 * var(--ds-space-2));
+      margin-block: var(--ds-space-1);
+      padding: var(--ds-space-1);
+      border: var(--ds-border-width) solid hsl(var(--border));
+      border-radius: var(--ds-radius-md);
+      background: hsl(var(--popover));
+      color: hsl(var(--popover-foreground));
+      box-shadow: var(--ds-shadow-popover);
+      font-size: var(--ds-text-sm);
+      overscroll-behavior: contain;
+    }
+    .ds-select-control:where(:open)::picker(select) {
+      animation: ds-popover-in var(--ds-duration-fast) var(--ds-ease-standard);
+    }
+
+    .ds-select-control :where(option) {
+      box-sizing: border-box;
+      min-height: var(--ds-control-sm);
+      padding: var(--ds-space-1) var(--ds-space-2);
+      border-radius: var(--ds-radius-sm);
+      white-space: normal;
+      cursor: pointer;
+    }
+    .ds-select-control :where(option[hidden]) {
+      display: none;
+    }
+    .ds-select-control :where(option:is(:hover, :focus-visible):not(:disabled)) {
+      background: hsl(var(--accent));
+      color: hsl(var(--accent-foreground));
+    }
+    .ds-select-control :where(option:focus-visible) {
+      outline: var(--ds-focus-outline);
+      outline-offset: calc(-1 * var(--ds-focus-ring-width));
+    }
+    .ds-select-control :where(option:disabled) {
+      color: hsl(var(--muted-foreground));
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
