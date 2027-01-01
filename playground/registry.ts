@@ -19,6 +19,7 @@ import RadioGroupPage from './pages/radio-group.js';
 import SegmentedControlPage from './pages/segmented-control.js';
 import SelectPage from './pages/select.js';
 import SheetPage from './pages/sheet.js';
+import SkipLinkPage from './pages/skip-link.js';
 import SwitchPage from './pages/switch.js';
 import TabBarPage from './pages/tab-bar.js';
 import TextareaPage from './pages/textarea.js';
@@ -77,6 +78,7 @@ export const pages: PlaygroundPage[] = [
     group: 'Navigation',
     Component: SegmentedControlPage,
   },
+  { id: 'skip-link', title: 'SkipLink', group: 'Navigation', Component: SkipLinkPage },
   { id: 'tab-bar', title: 'TabBar', group: 'Navigation', Component: TabBarPage },
   { id: 'dialog', title: 'Dialog', group: 'Overlays', Component: DialogPage },
   { id: 'sheet', title: 'Sheet', group: 'Overlays', Component: SheetPage },

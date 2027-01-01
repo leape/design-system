@@ -3,6 +3,7 @@ import './playground.css';
 import content from 'virtual:playground-content';
 import { StrictMode, useSyncExternalStore, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { SkipLink } from '../src/ui/skip-link.js';
 import { PageSection } from './layout.js';
 import { groups, pages } from './registry.js';
 import { StartPage } from './start.js';
@@ -13,12 +14,16 @@ function subscribeHash(onChange: () => void): () => void {
   return () => window.removeEventListener('hashchange', onChange);
 }
 
+let route = '';
+/** Current hash; `#main` is the target of the skip link and keeps the page. */
+function readHash(): string {
+  const hash = window.location.hash.slice(1);
+  if (hash !== 'main') route = hash;
+  return route;
+}
+
 function useHash(): string {
-  return useSyncExternalStore(
-    subscribeHash,
-    () => window.location.hash.slice(1),
-    () => '',
-  );
+  return useSyncExternalStore(subscribeHash, readHash, () => '');
 }
 
 const listed = pages.filter((page) => !page.hidden);
@@ -33,6 +38,7 @@ function App() {
 
   return (
     <div className="pg-app">
+      <SkipLink href="#main">Skip to content</SkipLink>
       <header className="pg-header">
         <h1 className="pg-title">@leape/design-system</h1>
         <Toolbar />
@@ -67,7 +73,7 @@ function App() {
             <NavItem href="./csp.html">Strict CSP page</NavItem>
           </ul>
         </nav>
-        <main className="pg-main">
+        <main id="main" className="pg-main" tabIndex={-1}>
           {current ? (
             <PageSection
               key={current.id}

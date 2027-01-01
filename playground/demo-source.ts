@@ -9,7 +9,8 @@ import ts from 'typescript';
 
 const PACKAGE = '@leape/design-system';
 /** Playground layout classes that mean nothing in a product */
-const LAYOUT_CLASS = /\s*\bpg-(?:stack|form|row|badge-heading|note|inline|device(?:-screen)?)\b/g;
+const LAYOUT_CLASS =
+  /\s*\bpg-(?:stack|form|row|badge-heading|shown|note|inline|device(?:-screen)?)\b/g;
 
 /** True for the `name` in `x.name`, `{ name: x }` and `<X name={x}>`. */
 function isMemberName(node: ts.Identifier): boolean {

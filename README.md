@@ -75,7 +75,7 @@ All components accept `className` (merged with the `ds-*` classes) and `ref` (Re
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
-Some components also work without React, as markup with the `ds-*` classes (Badge, Link, Loader, Select, Tooltip). Some have
+Some components also work without React, as markup with the `ds-*` classes (Badge, Link, Loader, Select, SkipLink, Tooltip). Some have
 framework-free helpers under `@leape/design-system/dom/*`, for example
 `import { dismissableTooltips } from '@leape/design-system/dom/tooltip';`.
 
@@ -153,6 +153,7 @@ native `<select>` for the same reason.
 | [Checkbox](docs/components/checkbox.md)                  | Any number of options, also as a group             |
 | [RadioGroup](docs/components/radio-group.md)             | Single choice from a list                          |
 | [SegmentedControl](docs/components/segmented-control.md) | Single choice with a sliding indicator             |
+| [SkipLink](docs/components/skip-link.md)                 | Link to the main content, visible with focus       |
 | [TabBar](docs/components/tab-bar.md)                     | Bottom navigation building block, router-free      |
 | [Dialog](docs/components/dialog.md)                      | Modal dialog                                       |
 | [Sheet](docs/components/sheet.md)                        | Modal sheet sliding in from the bottom             |

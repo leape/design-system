@@ -10,6 +10,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Chip: `asChild` renders a link as the chip.
+- SkipLink (`@leape/design-system/ui/skip-link`): link to the main content, visible only with focus. Also as CSS-only
+  markup (`.ds-skip-link`). Docs in `docs/components/skip-link.md`.
 
 ## [0.4.0] - 2027-01-01
 

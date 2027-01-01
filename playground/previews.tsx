@@ -15,6 +15,7 @@ import { Chip } from '../src/ui/chip.js';
 import { RadioGroup, RadioGroupItem } from '../src/ui/radio-group.js';
 import { SegmentedControl } from '../src/ui/segmented-control.js';
 import { Select } from '../src/ui/select.js';
+import { SkipLink } from '../src/ui/skip-link.js';
 import { Switch } from '../src/ui/switch.js';
 import { TabBar } from '../src/ui/tab-bar.js';
 import { Textarea } from '../src/ui/textarea.js';
@@ -120,6 +121,11 @@ export const previews: Record<string, ReactNode> = {
         { value: 'week', label: 'Week' },
       ]}
     />
+  ),
+  'skip-link': (
+    <SkipLink href="#main" className="pg-shown">
+      Skip to content
+    </SkipLink>
   ),
   'tab-bar': (
     <div className="pg-device">

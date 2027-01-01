@@ -461,6 +461,17 @@ body {
   margin: 0;
 }
 
+/* SkipLink as it looks with focus, in the flow of the page */
+.pg-shown {
+  position: static;
+  transform: none;
+}
+
+/* Target of the skip link, not a control */
+.pg-main:focus {
+  outline: none;
+}
+
 .pg-tile-column > .pg-static {
   width: auto;
 }
