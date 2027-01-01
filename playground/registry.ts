@@ -21,36 +21,51 @@ import ToastPage from './pages/toast.js';
 import TooltipPage from './pages/tooltip.js';
 import VisuallyHiddenPage from './pages/visually-hidden.js';
 
+/** Sections of the start page and the navigation, in this order. */
+export const groups = ['Actions', 'Forms', 'Navigation', 'Overlays', 'Content', 'Theming'] as const;
+
 export type PlaygroundPage = {
   /** Hash route and `data-page` value */
   id: string;
   title: string;
+  /** Section on the start page; only hidden pages have none */
+  group?: (typeof groups)[number];
   Component: ComponentType;
   /** Test fixtures: reachable via #<id>, not listed in the navigation or in #all */
   hidden?: boolean;
 };
 
-// One line per page.
+// One line per page. The start page shows its preview from previews.tsx.
 export const pages: PlaygroundPage[] = [
-  { id: 'button', title: 'Button', Component: ButtonPage },
-  { id: 'link', title: 'Link', Component: LinkPage },
-  { id: 'icon', title: 'Icon', Component: IconPage },
-  { id: 'icon-button', title: 'IconButton', Component: IconButtonPage },
-  { id: 'input', title: 'Input', Component: InputPage },
-  { id: 'textarea', title: 'Textarea', Component: TextareaPage },
-  { id: 'label', title: 'Label', Component: LabelPage },
-  { id: 'card', title: 'Card', Component: CardPage },
-  { id: 'visually-hidden', title: 'VisuallyHidden', Component: VisuallyHiddenPage },
-  { id: 'pill', title: 'Pill', Component: PillPage },
-  { id: 'switch', title: 'Switch', Component: SwitchPage },
-  { id: 'radio-group', title: 'RadioGroup', Component: RadioGroupPage },
-  { id: 'segmented-control', title: 'SegmentedControl', Component: SegmentedControlPage },
-  { id: 'tab-bar', title: 'TabBar', Component: TabBarPage },
-  { id: 'dialog', title: 'Dialog', Component: DialogPage },
-  { id: 'sheet', title: 'Sheet', Component: SheetPage },
-  { id: 'toast', title: 'Toast', Component: ToastPage },
-  { id: 'popover', title: 'Popover', Component: PopoverPage },
-  { id: 'tooltip', title: 'Tooltip', Component: TooltipPage },
-  { id: 'accent', title: 'Accent (product example)', Component: AccentPage },
+  { id: 'button', title: 'Button', group: 'Actions', Component: ButtonPage },
+  { id: 'link', title: 'Link', group: 'Actions', Component: LinkPage },
+  { id: 'icon', title: 'Icon', group: 'Content', Component: IconPage },
+  { id: 'icon-button', title: 'IconButton', group: 'Actions', Component: IconButtonPage },
+  { id: 'input', title: 'Input', group: 'Forms', Component: InputPage },
+  { id: 'textarea', title: 'Textarea', group: 'Forms', Component: TextareaPage },
+  { id: 'label', title: 'Label', group: 'Forms', Component: LabelPage },
+  { id: 'card', title: 'Card', group: 'Content', Component: CardPage },
+  {
+    id: 'visually-hidden',
+    title: 'VisuallyHidden',
+    group: 'Content',
+    Component: VisuallyHiddenPage,
+  },
+  { id: 'pill', title: 'Pill', group: 'Forms', Component: PillPage },
+  { id: 'switch', title: 'Switch', group: 'Forms', Component: SwitchPage },
+  { id: 'radio-group', title: 'RadioGroup', group: 'Forms', Component: RadioGroupPage },
+  {
+    id: 'segmented-control',
+    title: 'SegmentedControl',
+    group: 'Navigation',
+    Component: SegmentedControlPage,
+  },
+  { id: 'tab-bar', title: 'TabBar', group: 'Navigation', Component: TabBarPage },
+  { id: 'dialog', title: 'Dialog', group: 'Overlays', Component: DialogPage },
+  { id: 'sheet', title: 'Sheet', group: 'Overlays', Component: SheetPage },
+  { id: 'toast', title: 'Toast', group: 'Overlays', Component: ToastPage },
+  { id: 'popover', title: 'Popover', group: 'Overlays', Component: PopoverPage },
+  { id: 'tooltip', title: 'Tooltip', group: 'Overlays', Component: TooltipPage },
+  { id: 'accent', title: 'Accent (product example)', group: 'Theming', Component: AccentPage },
   { id: 'fixtures', title: 'Fixtures', Component: FixturesPage, hidden: true },
 ];

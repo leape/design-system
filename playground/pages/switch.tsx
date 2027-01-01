@@ -1,24 +1,26 @@
 import { useId } from 'react';
 import { Label } from '../../src/ui/label.js';
 import { Switch } from '../../src/ui/switch.js';
-import { Demo } from '../layout.js';
+import { Comparison, Demo } from '../layout.js';
 
 export default function SwitchPage() {
   const id = useId();
-  const states = [
-    { key: 'off', label: 'Off', props: {} },
-    { key: 'on', label: 'On', props: { defaultChecked: true } },
-    { key: 'disabled', label: 'Disabled', props: { disabled: true } },
-    { key: 'on-disabled', label: 'On, disabled', props: { defaultChecked: true, disabled: true } },
-  ];
   return (
-    <Demo title="States">
-      {states.map((state) => (
-        <div key={state.key} className="pg-inline">
-          <Switch id={`${id}-${state.key}`} {...state.props} />
-          <Label htmlFor={`${id}-${state.key}`}>{state.label}</Label>
+    <>
+      <Comparison title="All states">
+        <div className="pg-row">
+          <Switch aria-label="Off" />
+          <Switch aria-label="On" defaultChecked />
+          <Switch aria-label="Off, disabled" disabled />
+          <Switch aria-label="On, disabled" defaultChecked disabled />
         </div>
-      ))}
-    </Demo>
+      </Comparison>
+      <Demo title="With a visible label">
+        <div className="pg-inline">
+          <Switch id={id} />
+          <Label htmlFor={id}>Weekly summary</Label>
+        </div>
+      </Demo>
+    </>
   );
 }

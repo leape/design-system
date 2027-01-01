@@ -21,6 +21,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Playground: overview page with previews, a configurator with live code for ten components,
+  highlighted source to copy for every other example, and the component docs on each page (`marked` and
+  `shiki` as development dependencies).
 - `@radix-ui/react-dialog` and `@radix-ui/react-toast` to 1.3.8, so all overlays share one copy of
   Radix' layer handling.
 

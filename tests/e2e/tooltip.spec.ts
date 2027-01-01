@@ -7,9 +7,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('React tooltip opens on hover and focus and closes on Escape', async ({ page }) => {
-  const trigger = page.getByRole('button', { name: 'bottom', exact: true });
+  const trigger = page.getByRole('button', { name: 'Share', exact: true });
   await trigger.hover();
-  await expect(page.getByRole('tooltip', { name: 'Placed bottom' })).toBeVisible();
+  await expect(page.getByRole('tooltip', { name: 'Copies the link' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('tooltip')).toHaveCount(0);
 
@@ -17,13 +17,13 @@ test('React tooltip opens on hover and focus and closes on Escape', async ({ pag
   await trigger.focus();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Shift+Tab');
-  await expect(page.getByRole('tooltip', { name: 'Placed bottom' })).toBeVisible();
+  await expect(page.getByRole('tooltip', { name: 'Copies the link' })).toBeVisible();
 });
 
 test('CSS tooltip opens on hover, stays open on the tooltip, closes on Escape', async ({
   page,
 }) => {
-  const trigger = page.getByRole('button', { name: 'CSS bottom' });
+  const trigger = page.getByRole('button', { name: 'CSS bottom', exact: true });
   const tooltip = page.locator('#css-tooltip-bottom');
   await expect(tooltip).toBeHidden();
 
@@ -46,10 +46,11 @@ test('CSS tooltip opens on hover, stays open on the tooltip, closes on Escape', 
 });
 
 test('CSS tooltip opens on keyboard focus and closes on Escape', async ({ page }) => {
-  const trigger = page.getByRole('button', { name: 'CSS top' });
+  const trigger = page.getByRole('button', { name: 'CSS top', exact: true });
   const tooltip = page.locator('#css-tooltip-top');
-  await page.getByRole('button', { name: 'CSS bottom' }).focus();
+  await trigger.focus();
   await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
   await expect(trigger).toBeFocused();
   await expect(tooltip).toBeVisible();
   const [t, a] = [(await tooltip.boundingBox())!, (await trigger.boundingBox())!];

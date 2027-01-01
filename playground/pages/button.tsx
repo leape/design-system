@@ -1,6 +1,5 @@
 import { Button, type ButtonSize, type ButtonVariant } from '../../src/ui/button.js';
-import { PlusIcon } from '../icons.js';
-import { Demo } from '../layout.js';
+import { Comparison, Demo } from '../layout.js';
 
 const variants: ButtonVariant[] = [
   'default',
@@ -15,40 +14,26 @@ const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 export default function ButtonPage() {
   return (
     <>
-      <Demo title="Variants">
-        {variants.map((variant) => (
-          <Button key={variant} variant={variant}>
-            {variant}
-          </Button>
+      <Comparison title="All variants, enabled and disabled">
+        {[false, true].map((disabled) => (
+          <div key={String(disabled)} className="pg-row">
+            {variants.map((variant) => (
+              <Button key={variant} variant={variant} disabled={disabled}>
+                {variant}
+              </Button>
+            ))}
+          </div>
         ))}
-      </Demo>
-      <Demo title="Disabled">
-        {variants.map((variant) => (
-          <Button key={variant} variant={variant} disabled>
-            {variant}
-          </Button>
-        ))}
-      </Demo>
-      <Demo title="Sizes">
-        {sizes.map((size) => (
-          <Button key={size} size={size}>
-            Size {size}
-          </Button>
-        ))}
-        <Button size="icon" aria-label="Add">
-          <PlusIcon />
-        </Button>
-      </Demo>
-      <Demo title="With icon">
-        <Button>
-          <PlusIcon />
-          New entry
-        </Button>
-        <Button variant="outline">
-          <PlusIcon />
-          New entry
-        </Button>
-      </Demo>
+      </Comparison>
+      <Comparison title="All sizes">
+        <div className="pg-row">
+          {sizes.map((size) => (
+            <Button key={size} size={size}>
+              Size {size}
+            </Button>
+          ))}
+        </div>
+      </Comparison>
       <Demo title="asChild (link)">
         <Button asChild variant="outline">
           <a href="#button">Link styled as button</a>

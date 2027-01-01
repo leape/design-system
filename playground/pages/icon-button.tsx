@@ -1,27 +1,28 @@
+import { Plus } from '../../src/icons.js';
 import type { ButtonVariant } from '../../src/ui/button.js';
+import { Icon } from '../../src/ui/icon.js';
 import { IconButton } from '../../src/ui/icon-button.js';
-import { CloseIcon, PlusIcon } from '../icons.js';
-import { Demo } from '../layout.js';
+import { Comparison } from '../layout.js';
 
 const variants: ButtonVariant[] = ['default', 'secondary', 'outline', 'ghost', 'destructive'];
 
 export default function IconButtonPage() {
   return (
-    <>
-      <Demo title="Variants">
-        {variants.map((variant) => (
-          <IconButton key={variant} variant={variant} label={`Add (${variant})`}>
-            <PlusIcon />
-          </IconButton>
-        ))}
-      </Demo>
-      <Demo title="Disabled">
-        {variants.map((variant) => (
-          <IconButton key={variant} variant={variant} label={`Close (${variant})`} disabled>
-            <CloseIcon />
-          </IconButton>
-        ))}
-      </Demo>
-    </>
+    <Comparison title="All variants, enabled and disabled">
+      {[false, true].map((disabled) => (
+        <div key={String(disabled)} className="pg-row">
+          {variants.map((variant) => (
+            <IconButton
+              key={variant}
+              variant={variant}
+              label={`Add (${variant})`}
+              disabled={disabled}
+            >
+              <Icon as={Plus} />
+            </IconButton>
+          ))}
+        </div>
+      ))}
+    </Comparison>
   );
 }

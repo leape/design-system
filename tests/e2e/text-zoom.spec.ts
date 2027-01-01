@@ -12,7 +12,7 @@ test('no ds-* element clips or overflows its content at 200 % text size', async 
   await expect(page.locator('section[data-page="button"]')).toBeVisible();
   // Toasts are part of the check too
   await page.getByRole('button', { name: 'Show toast', exact: true }).click();
-  await page.getByRole('button', { name: 'Show destructive toast' }).click();
+  await page.getByRole('button', { name: 'Show destructive toast', exact: true }).click();
   await expect(page.locator('.ds-toast')).toHaveCount(2);
   // The index page has no CSP, so a test stylesheet may be added here
   await page.addStyleTag({ content: 'html { font-size: 200% }' });

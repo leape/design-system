@@ -1,14 +1,14 @@
 import { Pill, type PillAppearance } from '../../src/ui/pill.js';
-import { Demo } from '../layout.js';
+import { Comparison } from '../layout.js';
 
 const appearances: PillAppearance[] = ['outline', 'filled'];
 
 export default function PillPage() {
   return (
-    <>
+    <Comparison title="Both appearances in every state">
       {appearances.map((appearance) => (
-        <Demo key={appearance} title={`appearance="${appearance}" (neutral tone)`}>
-          <Pill appearance={appearance}>Off</Pill>
+        <div key={appearance} className="pg-row">
+          <Pill appearance={appearance}>{appearance}</Pill>
           <Pill appearance={appearance} defaultPressed>
             Pressed
           </Pill>
@@ -21,22 +21,8 @@ export default function PillPage() {
           <Pill appearance={appearance} defaultPressed disabled>
             Pressed, disabled
           </Pill>
-        </Demo>
+        </div>
       ))}
-      <Demo title="tone prop (HSL channels)">
-        <Pill tone="200 80% 30%" toneForeground="0 0% 100%">
-          Outline
-        </Pill>
-        <Pill tone="200 80% 30%" toneForeground="0 0% 100%" defaultPressed>
-          Outline pressed
-        </Pill>
-        <Pill appearance="filled" tone="200 80% 30%" toneForeground="0 0% 100%">
-          Filled
-        </Pill>
-        <Pill appearance="filled" tone="200 80% 30%" toneForeground="0 0% 100%" defaultPressed>
-          Filled pressed
-        </Pill>
-      </Demo>
-    </>
+    </Comparison>
   );
 }

@@ -4,40 +4,15 @@ import { Link } from '../../src/icons.js';
 import { Button } from '../../src/ui/button.js';
 import { Icon } from '../../src/ui/icon.js';
 import { IconButton } from '../../src/ui/icon-button.js';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  type TooltipContentProps,
-} from '../../src/ui/tooltip.js';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../../src/ui/tooltip.js';
 import { Demo } from '../layout.js';
 
-const SIDES: NonNullable<TooltipContentProps['side']>[] = ['bottom', 'top', 'left', 'right'];
+const SIDES = ['bottom', 'top', 'left', 'right'];
 
 export default function TooltipPage() {
   useEffect(() => dismissableTooltips(), []);
   return (
     <>
-      <Demo title="Placement">
-        {SIDES.map((side) => (
-          <Tooltip key={side}>
-            <TooltipTrigger asChild>
-              <Button variant="outline">{side}</Button>
-            </TooltipTrigger>
-            <TooltipContent side={side}>Placed {side}</TooltipContent>
-          </Tooltip>
-        ))}
-      </Demo>
-      <Demo title="Delay">
-        {(['none', 'fast', 'slow'] as const).map((delay) => (
-          <Tooltip key={delay} delay={delay}>
-            <TooltipTrigger asChild>
-              <Button variant="outline">{delay}</Button>
-            </TooltipTrigger>
-            <TooltipContent>Delay {delay}</TooltipContent>
-          </Tooltip>
-        ))}
-      </Demo>
       <Demo title="Icon button and long text">
         <Tooltip>
           <TooltipTrigger asChild>

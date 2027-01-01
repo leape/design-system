@@ -53,9 +53,21 @@ for (const theme of THEMES) {
     });
   }
 
+  test(`overview has no axe violations (${theme})`, async ({ page }) => {
+    await open(page, '', theme);
+    await expect(page.locator('[data-start]')).toBeVisible();
+    expect(await analyze(page, '.pg-app')).toEqual([]);
+  });
+
+  test(`open demo code has no axe violations (${theme})`, async ({ page }) => {
+    await open(page, 'popover', theme);
+    await page.getByRole('button', { name: 'Show code: top' }).first().click();
+    expect(await analyze(page, '[data-page="popover"]')).toEqual([]);
+  });
+
   test(`open Dialog has no axe violations (${theme})`, async ({ page }) => {
     await open(page, 'dialog', theme);
-    await page.getByRole('button', { name: 'Open dialog' }).click();
+    await page.getByRole('button', { name: 'Open dialog', exact: true }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     expect(await analyze(page, '[role="dialog"]')).toEqual([]);
   });
@@ -77,7 +89,7 @@ for (const theme of THEMES) {
   test(`open Toasts have no axe violations (${theme})`, async ({ page }) => {
     await open(page, 'toast', theme);
     await page.getByRole('button', { name: 'Show toast', exact: true }).click();
-    await page.getByRole('button', { name: 'Show destructive toast' }).click();
+    await page.getByRole('button', { name: 'Show destructive toast', exact: true }).click();
     await expect(page.locator('.ds-toast')).toHaveCount(2);
     expect(await analyze(page, '[data-page="toast"]')).toEqual([]);
   });

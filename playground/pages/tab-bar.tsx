@@ -1,28 +1,23 @@
 import { useState } from 'react';
-import { TabBar, TabBarItem, TabBarList, type TabBarAppearance } from '../../src/ui/tab-bar.js';
-import { CalendarIcon, ChartIcon, HomeIcon, SettingsIcon } from '../icons.js';
+import { TabBar, TabBarItem, TabBarList } from '../../src/ui/tab-bar.js';
+import { CalendarDays, ChartColumn, House, Settings } from '../../src/icons.js';
+import { Icon } from '../../src/ui/icon.js';
 import { Demo } from '../layout.js';
 
 const items = [
-  { id: 'today', label: 'Today', icon: <HomeIcon /> },
-  { id: 'calendar', label: 'Calendar', icon: <CalendarIcon /> },
-  { id: 'insights', label: 'Insights', icon: <ChartIcon /> },
-  { id: 'settings', label: 'Settings', icon: <SettingsIcon /> },
+  { id: 'today', label: 'Today', icon: <Icon as={House} /> },
+  { id: 'calendar', label: 'Calendar', icon: <Icon as={CalendarDays} /> },
+  { id: 'insights', label: 'Insights', icon: <Icon as={ChartColumn} /> },
+  { id: 'settings', label: 'Settings', icon: <Icon as={Settings} /> },
 ];
 
-function Example({ appearance }: { appearance: TabBarAppearance }) {
+function AppFrame() {
   const [active, setActive] = useState('today');
   return (
     // The frame is product layout: the DS TabBar only adds the bottom safe area.
     <div className="pg-device">
       <div className="pg-device-screen">Screen: {active}</div>
-      <TabBar
-        aria-label={`Main (${appearance})`}
-        appearance={appearance}
-        items={items}
-        activeId={active}
-        onSelect={setActive}
-      />
+      <TabBar aria-label="Main (controlled)" items={items} activeId={active} onSelect={setActive} />
     </div>
   );
 }
@@ -30,23 +25,20 @@ function Example({ appearance }: { appearance: TabBarAppearance }) {
 export default function TabBarPage() {
   return (
     <>
-      <Demo title='appearance="icon-text"'>
-        <Example appearance="icon-text" />
-      </Demo>
-      <Demo title='appearance="text"'>
-        <Example appearance="text" />
+      <Demo title="Controlled, in an app frame">
+        <AppFrame />
       </Demo>
       <Demo title="Parts with links (asChild)">
         <div className="pg-device">
           <TabBar aria-label="Main (links)">
             <TabBarList>
-              <TabBarItem asChild active icon={<HomeIcon />}>
+              <TabBarItem asChild active icon={<Icon as={House} />}>
                 <a href="#tab-bar">Today</a>
               </TabBarItem>
-              <TabBarItem asChild icon={<CalendarIcon />}>
+              <TabBarItem asChild icon={<Icon as={CalendarDays} />}>
                 <a href="#tab-bar">Calendar</a>
               </TabBarItem>
-              <TabBarItem icon={<SettingsIcon />} disabled>
+              <TabBarItem icon={<Icon as={Settings} />} disabled>
                 Disabled
               </TabBarItem>
             </TabBarList>

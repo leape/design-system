@@ -6,19 +6,27 @@ import { Demo } from '../layout.js';
 export default function TextareaPage() {
   const id = useId();
   return (
-    <Demo title="States">
-      <div className="pg-stack">
-        <Label htmlFor={`${id}-default`}>Note</Label>
-        <Textarea id={`${id}-default`} placeholder="How was your day?" />
-      </div>
-      <div className="pg-stack">
-        <Label htmlFor={`${id}-invalid`}>Note (invalid)</Label>
-        <Textarea id={`${id}-invalid`} defaultValue="Too short" invalid />
-      </div>
-      <div className="pg-stack">
-        <Label htmlFor={`${id}-disabled`}>Disabled</Label>
-        <Textarea id={`${id}-disabled`} defaultValue="Read only" disabled />
-      </div>
-    </Demo>
+    <>
+      <Demo title="With a visible label">
+        <div className="pg-stack">
+          <Label htmlFor={`${id}-note`}>Note</Label>
+          <Textarea id={`${id}-note`} defaultValue="A calm day by the sea." />
+        </div>
+      </Demo>
+      <Demo title="With an error message">
+        <div className="pg-stack">
+          <Label htmlFor={`${id}-reason`}>Reason</Label>
+          <Textarea
+            id={`${id}-reason`}
+            defaultValue="Too short"
+            invalid
+            aria-describedby={`${id}-hint`}
+          />
+          <span id={`${id}-hint`} className="pg-note">
+            Use at least 20 characters.
+          </span>
+        </div>
+      </Demo>
+    </>
   );
 }

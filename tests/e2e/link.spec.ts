@@ -27,3 +27,15 @@ test('the arrow never wraps to a line of its own', async ({ page }) => {
   });
   expect(orphaned).toEqual([]);
 });
+
+test('hover colours the underline with the tone and keeps the text colour', async ({ page }) => {
+  await page.goto('/#link');
+  await page.getByLabel('tone').selectOption('violet');
+  const link = page.locator('[data-config-stage] a');
+  const textColor = await link.evaluate((element) => getComputedStyle(element).color);
+  await expect(link).toHaveCSS('text-decoration-thickness', '1px');
+  await link.hover();
+  await expect(link).toHaveCSS('text-decoration-thickness', '2px');
+  await expect(link).toHaveCSS('text-decoration-color', 'rgb(109, 44, 221)');
+  await expect(link).toHaveCSS('color', textColor);
+});

@@ -1,0 +1,157 @@
+import type { ReactNode } from 'react';
+import { CalendarDays, Heart, House, Info, Moon, Plus, Settings, Sun } from '../src/icons.js';
+import { Button } from '../src/ui/button.js';
+import { Card, CardContent, CardHeader, CardTitle } from '../src/ui/card.js';
+import { Icon } from '../src/ui/icon.js';
+import { IconButton } from '../src/ui/icon-button.js';
+import { Input } from '../src/ui/input.js';
+import { Label } from '../src/ui/label.js';
+import { Link } from '../src/ui/link.js';
+import { Pill } from '../src/ui/pill.js';
+import { RadioGroup, RadioGroupItem } from '../src/ui/radio-group.js';
+import { SegmentedControl } from '../src/ui/segmented-control.js';
+import { Switch } from '../src/ui/switch.js';
+import { TabBar } from '../src/ui/tab-bar.js';
+import { Textarea } from '../src/ui/textarea.js';
+
+/**
+ * Tile previews for the start page, by page id. Overlays show their surface as plain markup
+ * (`pg-static` takes them out of their fixed position), because tiles are not interactive.
+ */
+export const previews: Record<string, ReactNode> = {
+  button: (
+    <>
+      <Button>Save</Button>
+      <Button variant="outline">Cancel</Button>
+    </>
+  ),
+  link: (
+    <Link href="#link" icon>
+      Read more
+    </Link>
+  ),
+  icon: (
+    <>
+      <Icon as={Sun} size="lg" />
+      <Icon as={Moon} size="lg" />
+      <Icon as={Heart} size="lg" />
+    </>
+  ),
+  'icon-button': (
+    <>
+      <IconButton label="Add">
+        <Icon as={Plus} />
+      </IconButton>
+      <IconButton label="Settings" variant="outline">
+        <Icon as={Settings} />
+      </IconButton>
+    </>
+  ),
+  input: <Input aria-label="Name" defaultValue="Ada Lovelace" />,
+  textarea: <Textarea aria-label="Note" rows={2} defaultValue="A calm day by the sea." />,
+  label: (
+    <Label className="pg-stack">
+      City
+      <Input />
+    </Label>
+  ),
+  card: (
+    <Card className="pg-stack">
+      <CardHeader>
+        <CardTitle>Morning check-in</CardTitle>
+      </CardHeader>
+      <CardContent>Two minutes, three questions.</CardContent>
+    </Card>
+  ),
+  'visually-hidden': <span className="pg-tile-hidden">Only read aloud</span>,
+  pill: (
+    <>
+      <Pill defaultPressed>Calm</Pill>
+      <Pill>Tired</Pill>
+    </>
+  ),
+  switch: (
+    <>
+      <Switch aria-label="On" defaultChecked />
+      <Switch aria-label="Off" />
+    </>
+  ),
+  'radio-group': (
+    <RadioGroup aria-label="Order" defaultValue="newest">
+      <RadioGroupItem value="newest">Newest first</RadioGroupItem>
+      <RadioGroupItem value="oldest">Oldest first</RadioGroupItem>
+    </RadioGroup>
+  ),
+  'segmented-control': (
+    <SegmentedControl
+      aria-label="Range"
+      defaultValue="week"
+      items={[
+        { value: 'day', label: 'Day' },
+        { value: 'week', label: 'Week' },
+      ]}
+    />
+  ),
+  'tab-bar': (
+    <div className="pg-device">
+      <TabBar
+        aria-label="Preview"
+        activeId="today"
+        onSelect={() => {}}
+        items={[
+          { id: 'today', label: 'Today', icon: <Icon as={House} /> },
+          { id: 'calendar', label: 'Calendar', icon: <Icon as={CalendarDays} /> },
+        ]}
+      />
+    </div>
+  ),
+  dialog: (
+    <div className="ds-dialog pg-static">
+      <div className="ds-dialog-title">Delete entry?</div>
+      <div className="ds-dialog-footer">
+        <Button size="sm" variant="outline">
+          Cancel
+        </Button>
+        <Button size="sm" variant="destructive">
+          Delete
+        </Button>
+      </div>
+    </div>
+  ),
+  sheet: (
+    <div className="ds-sheet pg-static pg-static--bottom">
+      <div className="ds-sheet-title">Sort entries</div>
+      <Button size="sm">Done</Button>
+    </div>
+  ),
+  toast: (
+    <div className="ds-toast pg-static">
+      <div className="ds-toast-title">Entry saved</div>
+      <div className="ds-toast-description">Mood: calm, 08:30</div>
+    </div>
+  ),
+  popover: (
+    <div className="pg-tile-column">
+      <IconButton label="Info" variant="outline">
+        <Icon as={Info} />
+      </IconButton>
+      <div className="ds-popover pg-static">Estimated from twelve interviews.</div>
+    </div>
+  ),
+  tooltip: (
+    <div className="pg-tile-column">
+      <div className="ds-tooltip pg-static">Copies the link</div>
+      <Button variant="outline">Share</Button>
+    </div>
+  ),
+  accent: (
+    <>
+      <Pill tone="222 62% 36%" toneForeground="0 0% 100%" defaultPressed>
+        Sleep
+      </Pill>
+      <Pill tone="178 70% 24%" toneForeground="0 0% 100%" defaultPressed>
+        Move
+      </Pill>
+    </>
+  ),
+};

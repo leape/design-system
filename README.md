@@ -169,7 +169,9 @@ A component `<name>` (kebab-case) consists of:
 - [ ] `tests/ui/<name>.test.tsx`: unit tests (roles, states, keyboard)
 - [ ] `docs/components/<name>.md`: purpose, props, accent interface, accessibility, example
 - [ ] `playground/pages/<name>.tsx`: playground page
-- [ ] one entry in `playground/registry.ts` (import plus list entry; the accessibility tests pick it up)
+- [ ] one entry in `playground/registry.ts` (import plus list entry with its group; the accessibility tests pick it up)
+- [ ] one preview in `playground/previews.tsx`, shown on the overview
+- [ ] for components with several independent props: a configurator in `playground/configs.ts`
 - [ ] one `@import './components/<name>.css';` line in `styles/components.css`
 - [ ] one row in the components table above and a `CHANGELOG.md` entry
 
@@ -236,8 +238,12 @@ Requires Node 24 and npm 11.
 | `npm run test:e2e`           | Playwright: CSP, accessibility (axe), overlays, text zoom, accent |
 | `npm run check`              | All of the above checks in order                                  |
 
-The playground has one page per component, a theme and motion switch, and `csp.html`, which renders
-the components under a strict Content Security Policy.
+The playground opens with an overview of all components. Components with many props have a configurator
+with a live preview and matching code; every other example has its own source to show and copy. The
+component's documentation follows below. Source and docs are taken from the page files and
+`docs/components/` (`playground/content-plugin.ts`), so neither is maintained twice. There is also a
+theme and motion switch, and `csp.html`, which renders the components under a strict Content Security
+Policy.
 
 ## Release
 
