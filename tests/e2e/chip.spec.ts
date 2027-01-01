@@ -35,3 +35,21 @@ test('long text stays inside a narrow container', async ({ page }) => {
     expect(box.height).toBeGreaterThan(28);
   }
 });
+
+test('a link looks exactly like a button chip', async ({ page }) => {
+  await page.goto('/#chip');
+  const look = (name: string, role: 'link' | 'button') =>
+    page.getByRole(role, { name, exact: true }).evaluate((element) => {
+      const s = getComputedStyle(element);
+      return [
+        s.height,
+        s.padding,
+        s.font,
+        s.color,
+        s.backgroundColor,
+        s.border,
+        s.borderRadius,
+      ].concat(s.textDecorationLine);
+    });
+  expect(await look('Link styled as chip', 'link')).toEqual(await look('outline', 'button'));
+});

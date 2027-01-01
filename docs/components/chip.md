@@ -10,22 +10,24 @@ See [decision 0003](../decisions/0003-badge-and-chip.md).
 
 - **Selectable:** set `pressed`, `defaultPressed` or `onPressedChange` (Radix Toggle).
 - **For an action:** without these props it is a plain button with `onClick`.
+- **As a link:** with `asChild` and a single `<a>` inside. It looks the same and cannot be selected.
 
 A chip that cannot be pressed at the moment stays a chip with `disabled`.
 
 ## Props
 
-| Prop                         | Type                             | Default     | Notes                                                       |
-| ---------------------------- | -------------------------------- | ----------- | ----------------------------------------------------------- |
-| `pressed` / `defaultPressed` | `boolean`                        |             | Controlled / uncontrolled state, exposed as `aria-pressed`  |
-| `onPressedChange`            | `(pressed: boolean) => void`     |             |                                                             |
-| `appearance`                 | `'outline' \| 'soft' \| 'solid'` | `'outline'` | Border, tinted surface or filled with the accent            |
-| `check`                      | `boolean`                        | `false`     | Check mark while selected. `solid` always shows it          |
-| `size`                       | `'xs' \| 'sm' \| 'md'`           | `'sm'`      | 28, 36 or 44 px high, see [Sizes](../sizes.md)              |
-| `tone`                       | `string` (HSL channels)          |             | Sets `--ds-tone` on the element, e.g. `"200 80% 30%"`       |
-| `toneForeground`             | `string` (HSL channels)          |             | Sets `--ds-tone-foreground` (text on the accent surface)    |
-| `children`                   | `ReactNode`                      |             | Text, optionally with an [Icon](icon.md) before it          |
-| `className`                  | `string`                         |             | Merged with `ds-chip ds-chip--<appearance> ds-chip--<size>` |
+| Prop                         | Type                             | Default     | Notes                                                                         |
+| ---------------------------- | -------------------------------- | ----------- | ----------------------------------------------------------------------------- |
+| `pressed` / `defaultPressed` | `boolean`                        |             | Controlled / uncontrolled state, exposed as `aria-pressed`                    |
+| `onPressedChange`            | `(pressed: boolean) => void`     |             |                                                                               |
+| `appearance`                 | `'outline' \| 'soft' \| 'solid'` | `'outline'` | Border, tinted surface or filled with the accent                              |
+| `check`                      | `boolean`                        | `false`     | Check mark while selected. `solid` always shows it                            |
+| `size`                       | `'xs' \| 'sm' \| 'md'`           | `'sm'`      | 28, 36 or 44 px high, see [Sizes](../sizes.md)                                |
+| `tone`                       | `string` (HSL channels)          |             | Sets `--ds-tone` on the element, e.g. `"200 80% 30%"`                         |
+| `toneForeground`             | `string` (HSL channels)          |             | Sets `--ds-tone-foreground` (text on the accent surface)                      |
+| `asChild`                    | `boolean`                        | `false`     | Renders the single child (`<a>`) as the chip, without the props for selecting |
+| `children`                   | `ReactNode`                      |             | Text, optionally with an [Icon](icon.md) before it                            |
+| `className`                  | `string`                         |             | Merged with `ds-chip ds-chip--<appearance> ds-chip--<size>`                   |
 
 All other `<button>` props and `ref` are passed through.
 
@@ -61,6 +63,8 @@ or inside it (e.g. `<div class="dark mood">`).
   else that can be pressed.
 - `soft` writes the text in the accent on a 12 % tint of it, so the accent also needs enough contrast with the page
   background in light and dark.
+- With `asChild` the chip is a link for screen readers and the keyboard. Use it for navigation, and a button for an
+  action. A link cannot be `disabled`; leave it out instead.
 - The check mark is decorative (`aria-hidden`). It is the named icon `check`; replace it via
   `IconProvider` (see [Icon](icon.md)).
 
@@ -77,5 +81,8 @@ import { Icon } from '@leape/design-system/ui/icon';
 <Chip onClick={addEntry}>
   <Icon as={Plus} />
   Add entry
+</Chip>
+<Chip asChild>
+  <a href="/work">All projects</a>
 </Chip>
 ```

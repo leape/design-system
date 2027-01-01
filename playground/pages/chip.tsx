@@ -70,6 +70,11 @@ export default function ChipPage() {
           <span role="status">{count} added</span>
         </div>
       </Demo>
+      <Demo title="asChild (link)">
+        <Chip asChild>
+          <a href="#chip">Link styled as chip</a>
+        </Chip>
+      </Demo>
       <Demo title="With a check mark">
         <Chip check defaultPressed>
           Calm

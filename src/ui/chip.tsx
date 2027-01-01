@@ -1,6 +1,8 @@
+import { Slot } from '@radix-ui/react-slot';
 import * as TogglePrimitive from '@radix-ui/react-toggle';
-import type { ComponentPropsWithRef } from 'react';
+import { Children, cloneElement, type ComponentPropsWithRef, type ReactElement } from 'react';
 import { cx } from '../lib/cx.js';
+import { devError } from '../lib/dev.js';
 import { toneStyle } from '../lib/tone.js';
 import { Icon } from './icon.js';
 
@@ -23,11 +25,14 @@ export type ChipProps = ComponentPropsWithRef<'button'> & {
   tone?: string;
   /** Text colour on the accent surface as HSL channels; sets `--ds-tone-foreground` only. */
   toneForeground?: string;
+  /** Render the single child element (a link) as the chip. Not selectable. */
+  asChild?: boolean;
 };
 
 /**
  * Small round button. With `pressed`, `defaultPressed` or `onPressedChange` it is selectable (Radix
- * Toggle, state in `aria-pressed`), otherwise it triggers an action with `onClick`.
+ * Toggle, state in `aria-pressed`), otherwise it triggers an action with `onClick`,
+ * or is a link with `asChild`.
  * For a label that is only read, use Badge.
  */
 export function Chip({
@@ -39,6 +44,7 @@ export function Chip({
   size = 'sm',
   tone,
   toneForeground,
+  asChild = false,
   className,
   style,
   children,
@@ -48,16 +54,36 @@ export function Chip({
     pressed !== undefined || defaultPressed !== undefined || onPressedChange !== undefined;
   const accent = toneStyle(tone, toneForeground);
   const shared = {
-    type: 'button',
     className: cx('ds-chip', `ds-chip--${appearance}`, `ds-chip--${size}`, className),
     style: accent ? { ...style, ...accent } : style,
     ...props,
   } as const;
-  const label = <span className="ds-chip-label">{children}</span>;
 
-  if (!selectable) return <button {...shared}>{label}</button>;
+  if (asChild) {
+    if (selectable) devError('Chip with `asChild` is a link and cannot be selected.');
+    const child = Children.only(children) as ReactElement<ComponentPropsWithRef<'a'>>;
+    return (
+      <Slot {...shared}>
+        {cloneElement(
+          child,
+          undefined,
+          <span className="ds-chip-label">{child.props.children}</span>,
+        )}
+      </Slot>
+    );
+  }
+
+  const label = <span className="ds-chip-label">{children}</span>;
+  if (!selectable) {
+    return (
+      <button type="button" {...shared}>
+        {label}
+      </button>
+    );
+  }
   return (
     <TogglePrimitive.Root
+      type="button"
       pressed={pressed}
       defaultPressed={defaultPressed}
       onPressedChange={onPressedChange}

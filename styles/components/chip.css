@@ -33,6 +33,7 @@
   font-weight: var(--ds-weight-medium);
   line-height: var(--ds-leading-tight);
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;

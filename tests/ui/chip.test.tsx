@@ -116,4 +116,36 @@ describe('Chip', () => {
     );
     expect(container.querySelector('.ds-chip-check')).not.toBeNull();
   });
+
+  it('renders a link as the chip with asChild', () => {
+    const ref = createRef<HTMLButtonElement>();
+    const { container } = render(
+      <Chip asChild appearance="solid" size="xs" tone="200 80% 40%" className="product" ref={ref}>
+        <a href="/work" className="own">
+          All projects
+        </a>
+      </Chip>,
+    );
+    const link = screen.getByRole('link', { name: 'All projects' });
+    expect(link).toHaveAttribute('href', '/work');
+    expect(link).toHaveClass('ds-chip', 'ds-chip--solid', 'ds-chip--xs', 'product', 'own');
+    expect(link).not.toHaveAttribute('type');
+    expect(link).not.toHaveAttribute('aria-pressed');
+    expect(link.style.getPropertyValue('--ds-tone')).toBe('200 80% 40%');
+    expect(link.querySelector('.ds-chip-label')).toHaveTextContent('All projects');
+    expect(container.querySelector('button, .ds-chip-check')).toBeNull();
+    expect(ref.current).toBe(link);
+  });
+
+  it('reports asChild together with a pressed prop in development', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <Chip asChild pressed>
+        <a href="/work">All projects</a>
+      </Chip>,
+    );
+    expect(error).toHaveBeenCalledWith(expect.stringContaining('asChild'));
+    expect(screen.getByRole('link')).not.toHaveAttribute('aria-pressed');
+    error.mockRestore();
+  });
 });
