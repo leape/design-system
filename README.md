@@ -40,8 +40,7 @@ built `dist/` folder, so no build step runs on install.
 }
 ```
 
-Peer dependencies: `react` and `react-dom` `^19`. If the repository is private, the installing machine
-(and CI) needs read access to it through the usual GitHub SSH key or token setup.
+Peer dependencies: `react` and `react-dom` `^19`.
 
 ## Usage
 
@@ -88,7 +87,7 @@ import { Icon, IconProvider } from '@leape/design-system/ui/icon';
 
 <Icon as={CalendarDays} size="md" label="History" />;
 
-// Replace the icons the design system's components use (check, close, chevrons):
+// Replace the icons the design system's components use (names in docs/components/icon.md):
 <IconProvider icons={{ close: MyCloseIcon }}>
   <App />
 </IconProvider>;
@@ -127,7 +126,8 @@ const level = useMotionLevel(); // React hook, updates on attribute or media que
 
 The package injects no `<style>` elements and loads nothing from a CDN, so it works with
 `style-src 'self'`. Dialog and Sheet lock page scrolling by adding the class `ds-scroll-locked` to
-`<html>` while open (instead of Radix's style-injecting scroll lock).
+`<html>` while open (instead of Radix's style-injecting scroll lock). Select is a
+native `<select>` for the same reason.
 
 ## Components
 
@@ -157,7 +157,7 @@ The package injects no `<style>` elements and loads nothing from a CDN, so it wo
 | [Popover](docs/components/popover.md)                    | Non-modal surface on click, also as toggletip      |
 | [Tooltip](docs/components/tooltip.md)                    | Short description on hover and focus, no arrow     |
 
-Not included in v0.1: Tabs, Collapsible (added when needed).
+Not included yet: Tabs, Collapsible (added when needed).
 
 ## Conventions and extension
 
@@ -171,21 +171,23 @@ A component `<name>` (kebab-case) consists of:
 - [ ] `src/ui/<name>.tsx`: the React component(s) and their prop types
 - [ ] `styles/components/<name>.css`: its styles, starting with its usage tokens
 - [ ] `tests/ui/<name>.test.tsx`: unit tests (roles, states, keyboard)
+- [ ] `tests/e2e/<name>.spec.ts`: what only a real browser shows (layout, focus, motion), if needed
 - [ ] `docs/components/<name>.md`: purpose, props, accent interface, accessibility, example
 - [ ] `playground/pages/<name>.tsx`: playground page
 - [ ] one entry in `playground/registry.ts` (import plus list entry with its group; the accessibility tests pick it up)
 - [ ] one preview in `playground/previews.tsx`, shown on the overview
 - [ ] for components with several independent props: a configurator in `playground/configs.ts`
+- [ ] for a variant without React that needs scripting: a helper in `src/dom/<name>.ts`
 - [ ] one `@import './components/<name>.css';` line in `styles/components.css`
 - [ ] one row in the components table above and a `CHANGELOG.md` entry
 
-The package export `./ui/*` covers new components automatically.
+The package exports `./ui/*` and `./dom/*` cover new components automatically.
 
 ### Naming and states
 
 - Classes: `ds-<name>` for the root, `ds-<name>--<variant>` for variants, `ds-<name>-<part>` for parts.
 - States are attributes, not classes: `[data-state]`, `[aria-pressed]`, `[aria-checked]`,
-  `[aria-current]`, `[data-disabled]` / `:disabled`.
+  `[aria-current]`, `[aria-invalid]`, `[data-disabled]` / `:disabled`.
 - Specificity is exactly one class: the base rule is `.ds-x`; variants, states and parts are appended
   inside `:where()`, e.g. `.ds-button:where(.ds-button--ghost)` or `.ds-pill:where([aria-pressed='true'])`.
 - Focus uses `var(--ds-focus-outline)` on `:focus-visible`; transitions use motion tokens only.
@@ -195,7 +197,7 @@ The package export `./ui/*` covers new components automatically.
 1. `styles/tokens/base.css`: raw colour scales (gray, red) and the type, space and radius scales.
    Components never use the raw colour steps directly.
 2. `styles/tokens/semantic.css`: meaning (shadcn names such as `--background`, `--primary`, as HSL
-   channels), light and dark, accent interface, focus, control heights, safe area, layers.
+   channels), light and dark, accent interface, focus, control heights, shadows, safe area, layers.
 3. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
 4. Component usage tokens (`--ds-button-height`, `--ds-pill-border-color`, …) at the top of each
    component partial, derived from semantic and motion tokens. Products can override them per
@@ -212,6 +214,8 @@ themed element itself or on an element inside it (for example `.dark .mood { …
 ### Extending
 
 - **New component:** add the files of the module contract. Nothing else changes.
+- **New form control:** also read its `id`, `aria-describedby` and `invalid` through `useFieldControl` (groups:
+  `useFieldGroup`) from `src/lib/field.ts`, so it works inside a Field.
 - **New variant:** extend the variant type in `src/ui/<name>.tsx`, add a
   `.ds-<name>:where(.ds-<name>--<variant>)` rule in the component's partial, and update its test, doc
   and playground page.
@@ -222,25 +226,25 @@ themed element itself or on an element inside it (for example `.dark .mood { …
   `<Icon name="…" />`, and list it in `docs/components/icon.md`. Never import Lucide directly in a
   component.
 - **Shared code:** TypeScript helpers used by more than one component live in `src/lib/` (`cx`, tone
-  style, dev warnings, scroll lock, modal root and overlay, icon registry); shared CSS (overlay, scroll lock,
+  style, dev warnings, scroll lock, modal root and overlay, field context, icon registry); shared CSS (overlay, scroll lock,
   keyframes) lives in `styles/components/_shared.css`.
 
 ## Development
 
 Requires Node 24 and npm 11.
 
-| Script                       | Purpose                                                           |
-| ---------------------------- | ----------------------------------------------------------------- |
-| `npm run typecheck`          | TypeScript check of sources, tests and playground                 |
-| `npm run lint`               | ESLint and Prettier check                                         |
-| `npm run format`             | Format with Prettier                                              |
-| `npm test`                   | Unit, contrast and motion tests (Vitest, jsdom)                   |
-| `npm run build`              | Library build to `dist/`                                          |
-| `npm run playground:dev`     | Playground dev server                                             |
-| `npm run playground:build`   | Playground build to `dist-playground/`                            |
-| `npm run playground:preview` | Serve the built playground on port 4173                           |
-| `npm run test:e2e`           | Playwright: CSP, accessibility (axe), overlays, text zoom, accent |
-| `npm run check`              | All of the above checks in order                                  |
+| Script                       | Purpose                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `npm run typecheck`          | TypeScript check of sources, tests and playground                       |
+| `npm run lint`               | ESLint and Prettier check                                               |
+| `npm run format`             | Format with Prettier                                                    |
+| `npm test`                   | Unit, contrast, motion and playground code tests (Vitest)               |
+| `npm run build`              | Library build to `dist/`                                                |
+| `npm run playground:dev`     | Playground dev server                                                   |
+| `npm run playground:build`   | Playground build to `dist-playground/`                                  |
+| `npm run playground:preview` | Serve the built playground on port 4173                                 |
+| `npm run test:e2e`           | Playwright: CSP, accessibility (axe), text zoom, components, playground |
+| `npm run check`              | All of the above checks in order                                        |
 
 The playground opens with an overview of all components. Components with many props have a configurator
 with a live preview and matching code; every other example has its own source to show and copy. The
