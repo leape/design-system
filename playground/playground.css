@@ -478,6 +478,14 @@ body {
   width: min(100%, 24rem);
 }
 
+/* Smallest distance for chips of size xs (docs/sizes.md) */
+.pg-chip-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+  max-width: 18rem;
+}
+
 .pg-badge-heading {
   display: flex;
   flex-wrap: wrap;

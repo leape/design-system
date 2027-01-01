@@ -12,7 +12,8 @@ The values live in `styles/tokens/semantic.css`, the steps of a component in its
 
 1. Leave `size` out first. The default fits most cases.
 2. For elements in one row, give all of them the same `size`. Pick a step that every one of them has.
-3. Keep the distance from [Distance between small controls](#distance-between-small-controls) around `xs` and `sm`.
+3. Keep the distance from [Distance between small controls](#distance-between-small-controls) around `xs` and `sm`, to
+   everything that can be pressed.
 4. Use only the steps in the table. Other names are type errors in React and have no effect as a class.
 5. If a step is missing, take the nearest one. If that does not fit, the step is added in the design system
    ([Extending](#extending)). Do not rebuild it in the product with an own height or a changed
@@ -50,7 +51,7 @@ The values live in `styles/tokens/semantic.css`, the steps of a component in its
 | ---- | ----------------- | ------ | ------- | ------- | ------------------ |
 | `xs` | `--ds-control-xs` | 28 px  | default | yes     |                    |
 | `sm` | `--ds-control-sm` | 36 px  | yes     | default | yes                |
-| `md` | `--ds-control-md` | 44 px  |         | yes     | default            |
+| `md` | `--ds-control-md` | 44 px  | yes     | yes     | default            |
 | `lg` | `--ds-control-lg` | 52 px  |         |         | yes                |
 
 The tokens are in rem, so heights grow with the text size of the browser. They are minimum heights: text on
@@ -73,6 +74,9 @@ smaller, an invisible `::before` reaches beyond it on all sides. Button, IconBut
 RadioGroup have it. In Input, Select and SegmentedControl the visible surface is the hit area. Links in running text have
 none.
 
+"Touch devices" are those whose main input is a finger (`pointer: coarse`). A laptop with a touchscreen counts as a mouse
+device and keeps 36 px.
+
 ### Distance between small controls
 
 Hit areas of close neighbours overlap, and then the later element gets the press. To make sure that a press on a visible
@@ -82,6 +86,9 @@ control always reaches that control on touch devices, keep this distance, above 
 | ---- | -------- |
 | `xs` | 8 px     |
 | `sm` | 4 px     |
+
+The same distance applies to everything else that can be pressed next to a small control, for example an Input or a Link
+above a Chip, and to disabled controls.
 
 In general: (`--ds-hit-area` − height) / 2. Twice that distance keeps the hit areas fully apart. The distance is the
 product's job, as components do not position themselves.

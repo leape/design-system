@@ -3,7 +3,7 @@ import { cx } from '../lib/cx.js';
 import { toneStyle } from '../lib/tone.js';
 
 export type BadgeAppearance = 'outline' | 'soft' | 'solid';
-export type BadgeSize = 'xs' | 'sm';
+export type BadgeSize = 'xs' | 'sm' | 'md';
 
 export type BadgeProps = ComponentPropsWithRef<'span'> & {
   /** `outline`: border. `soft`: tinted surface. `solid`: filled. Default `soft`. */

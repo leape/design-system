@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 /** Heights of docs/sizes.md; the same name means the same height in every component. */
 const HEIGHTS = { xs: 28, sm: 36, md: 44, lg: 52 } as const;
 const COMPONENTS: [classes: string, steps: (keyof typeof HEIGHTS)[]][] = [
-  ['ds-badge ds-badge', ['xs', 'sm']],
+  ['ds-badge ds-badge', ['xs', 'sm', 'md']],
   ['ds-chip ds-chip', ['xs', 'sm', 'md']],
   ['ds-button ds-button', ['sm', 'md', 'lg']],
   ['ds-button ds-button--icon ds-button', ['sm', 'md', 'lg']],

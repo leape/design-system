@@ -19,11 +19,13 @@
   justify-content: center;
   gap: var(--ds-space-1);
   box-sizing: border-box;
+  max-width: 100%;
   min-height: var(--ds-chip-height);
   margin: 0;
   padding: var(--ds-space-1) var(--ds-chip-padding-inline);
   border: var(--ds-chip-border-width) solid var(--ds-chip-border-color);
-  border-radius: var(--ds-radius-full);
+  /* Half the height instead of fully round, so text on several lines keeps its corners */
+  border-radius: calc(var(--ds-chip-height) / 2);
   background: var(--ds-chip-background);
   color: var(--ds-chip-foreground);
   font-family: var(--ds-font-sans);
@@ -106,6 +108,7 @@
   align-items: center;
   gap: 0.35em;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Forced colours drop the fill, so the selection needs the system's own */

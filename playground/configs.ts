@@ -163,7 +163,7 @@ export const configs: Record<string, Config> = {
         options: ['outline', 'soft', 'solid'],
         initial: 'soft',
       },
-      size: { type: 'choice', label: 'size', options: ['xs', 'sm'], initial: 'xs' },
+      size: { type: 'choice', label: 'size', options: ['xs', 'sm', 'md'], initial: 'xs' },
       tone,
       number: { type: 'text', label: 'number', initial: '' },
       text: { type: 'text', label: 'Text', initial: 'Discovery' },

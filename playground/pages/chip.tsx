@@ -6,6 +6,20 @@ import { Comparison, Demo } from '../layout.js';
 
 const appearances: ChipAppearance[] = ['outline', 'soft', 'solid'];
 const sizes: ChipSize[] = ['xs', 'sm', 'md'];
+const feelings = [
+  'Calm',
+  'Tired',
+  'Happy',
+  'Curious',
+  'Restless',
+  'Proud',
+  'Sad',
+  'Focused',
+  'Relaxed',
+  'Tense',
+  'Hopeful',
+  'Bored',
+];
 
 export default function ChipPage() {
   const [count, setCount] = useState(0);
@@ -34,6 +48,15 @@ export default function ChipPage() {
           {sizes.map((size) => (
             <Chip key={size} size={size} defaultPressed={false}>
               Size {size}
+            </Chip>
+          ))}
+        </div>
+      </Comparison>
+      <Comparison title="Size xs on several rows, 8 px apart">
+        <div className="pg-chip-rows" role="group" aria-label="Feelings">
+          {feelings.map((feeling) => (
+            <Chip key={feeling} size="xs" defaultPressed={false}>
+              {feeling}
             </Chip>
           ))}
         </div>

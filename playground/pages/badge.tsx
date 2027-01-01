@@ -1,9 +1,10 @@
 import { Check, X } from '../../src/icons.js';
-import { Badge, type BadgeAppearance } from '../../src/ui/badge.js';
+import { Badge, type BadgeAppearance, type BadgeSize } from '../../src/ui/badge.js';
 import { Icon } from '../../src/ui/icon.js';
 import { Comparison, Demo } from '../layout.js';
 
 const appearances: BadgeAppearance[] = ['outline', 'soft', 'solid'];
+const sizes: BadgeSize[] = ['xs', 'sm', 'md'];
 
 export default function BadgePage() {
   return (
@@ -15,11 +16,17 @@ export default function BadgePage() {
             <Badge appearance={appearance} number={1}>
               With number
             </Badge>
-            <Badge appearance={appearance} size="sm">
-              Size sm
-            </Badge>
           </div>
         ))}
+      </Comparison>
+      <Comparison title="All sizes">
+        <div className="pg-row">
+          {sizes.map((size) => (
+            <Badge key={size} size={size} number={1}>
+              Size {size}
+            </Badge>
+          ))}
+        </div>
       </Comparison>
       <Demo title="With an icon">
         <Badge>

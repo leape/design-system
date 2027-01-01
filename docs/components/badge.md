@@ -14,7 +14,7 @@ its own decision; the two are easier to tell apart if they do not share a look t
 | `children`       | `ReactNode`                      |          | Text, optionally with an [Icon](icon.md) before it                        |
 | `number`         | `number \| string`               |          | In a circle at the start. Without `children` the badge is only the circle |
 | `appearance`     | `'outline' \| 'soft' \| 'solid'` | `'soft'` | Border, tinted surface or filled with the accent                          |
-| `size`           | `'xs' \| 'sm'`                   | `'xs'`   | 28 or 36 px high, see [Sizes](../sizes.md)                                |
+| `size`           | `'xs' \| 'sm' \| 'md'`           | `'xs'`   | 28, 36 or 44 px high, see [Sizes](../sizes.md)                            |
 | `tone`           | `string` (HSL channels)          |          | Sets `--ds-tone`. Without it the badge is grey, or black and white        |
 | `toneForeground` | `string` (HSL channels)          |          | Sets `--ds-tone-foreground` (text on the accent surface)                  |
 | `className`      | `string`                         |          | Merged with `ds-badge ds-badge--<appearance> ds-badge--<size>`            |

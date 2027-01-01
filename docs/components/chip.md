@@ -53,7 +53,11 @@ or inside it (e.g. `<div class="dark mood">`).
 - Selectable: `aria-pressed` reflects the state; Space and Enter toggle. For an action there is no `aria-pressed`.
 - Selection is never shown by colour alone: `outline` and `soft` become filled; `solid` shows a check
   mark and a heavier weight (Requirement 6.3). In forced colours a selected chip uses the system's highlight.
-- `xs` and `sm` have an invisible hit area of 44 px on touch devices. Keep 8 px (`xs`) or 4 px (`sm`) between rows.
+- Several selectable chips that belong together need a name: wrap them in an element with `role="group"` and
+  `aria-label` or `aria-labelledby`. If only one of them can be selected, use [RadioGroup](radio-group.md) or
+  [SegmentedControl](segmented-control.md) instead.
+- `xs` and `sm` have an invisible hit area of 44 px on touch devices. Keep 8 px (`xs`) or 4 px (`sm`) to everything
+  else that can be pressed.
 - `soft` writes the text in the accent on a 12 % tint of it, so the accent also needs enough contrast with the page
   background in light and dark.
 - The check mark is decorative (`aria-hidden`). It is the named icon `check`; replace it via

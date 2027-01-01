@@ -19,3 +19,19 @@ test('a chip for an action triggers it on every press', async ({ page }) => {
   await expect(page.getByText('2 added')).toBeVisible();
   await expect(chip).not.toHaveAttribute('aria-pressed');
 });
+
+test('long text stays inside a narrow container', async ({ page }) => {
+  await page.goto('/#chip');
+  const rows = page.getByRole('group', { name: 'Feelings' });
+  await rows.evaluate((element) => {
+    element.style.width = '10rem';
+    const labels = element.querySelectorAll('.ds-chip-label');
+    labels[0]!.textContent = 'A much longer name for this feeling';
+    labels[1]!.textContent = 'Averyveryverylongwordwithoutanyspaces';
+  });
+  for (const index of [0, 1]) {
+    const box = (await rows.getByRole('button').nth(index).boundingBox())!;
+    expect(box.width).toBeLessThanOrEqual(160);
+    expect(box.height).toBeGreaterThan(28);
+  }
+});

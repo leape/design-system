@@ -9,7 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- Badge (`@leape/design-system/ui/badge`): static label, `outline`, `soft` or `solid`, in two sizes, with an
+- Badge (`@leape/design-system/ui/badge`): static label, `outline`, `soft` or `solid`, in three sizes, with an
   optional `number` in a circle and the accent interface. Also as CSS-only markup (`.ds-badge`). Docs in
   `docs/components/badge.md`.
 - Chip: `appearance="soft"`, `check` for a check mark while selected, and a visible selection in forced colours.

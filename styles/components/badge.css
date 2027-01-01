@@ -51,6 +51,11 @@
   --ds-badge-padding-inline: var(--ds-space-4);
   --ds-badge-font-size: var(--ds-text-base);
 }
+.ds-badge:where(.ds-badge--md) {
+  --ds-badge-height: var(--ds-control-md);
+  --ds-badge-padding-inline: var(--ds-space-4);
+  --ds-badge-font-size: var(--ds-text-lg);
+}
 
 /* Circle, flush with the edge; grows sideways with more digits */
 .ds-badge-number {
