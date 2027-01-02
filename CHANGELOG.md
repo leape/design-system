@@ -5,21 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] - 2027-01-02
 
 ### Added
 
-- Chip: `asChild` renders a link as the chip.
-- SkipLink (`@leape/design-system/ui/skip-link`): link to the main content, visible only with focus. Also as CSS-only
-  markup (`.ds-skip-link`). Docs in `docs/components/skip-link.md`.
+- Text roles: 13 roles from `display-lg` to `caption` that set font, size, weight, line height and letter spacing
+  together, as classes (`.ds-text-*`) and size tokens (`--ds-text-*`). Docs in `docs/components/text.md`, with an example
+  for key figures.
+- `--ds-font-display`: font for headings and the titles of Card, Dialog and Sheet, the system font by default.
+- `--ds-weight-bold` (700).
 - Popover without React: `.ds-popover` with the browser's `popover` attribute, placed next to its `popovertarget` button
   with CSS anchor positioning. Works without a script; older browsers show it centred.
 - Popover: `openOnHover` also opens it while the mouse is over the trigger, a click keeps it open. For markup without
   React: `data-popover-hover` and `hoverPopovers` from `@leape/design-system/dom/popover`.
-- Text roles (`.ds-text-*` and `--ds-text-*`): 13 roles from `display-lg` to `caption` that set font, size, weight, line
-  height and letter spacing together. Docs in `docs/components/text.md`.
-- `--ds-font-display`: font for headings and the titles of Card, Dialog and Sheet, the system font by default.
-- `--ds-weight-bold` (700).
+- SkipLink (`@leape/design-system/ui/skip-link`): link to the main content, visible only with focus. Also as CSS-only
+  markup (`.ds-skip-link`). Docs in `docs/components/skip-link.md`.
+- Chip: `asChild` renders a link as the chip.
 
 ### Changed
 
