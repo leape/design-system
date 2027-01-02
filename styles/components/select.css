@@ -4,7 +4,7 @@
  */
 .ds-select {
   --ds-select-height: var(--ds-control-md);
-  --ds-select-border-color: hsl(var(--input));
+  --ds-select-border-color: var(--ds-color-icon);
   --ds-select-icon-size: var(--ds-icon-sm);
 
   display: inline-grid;
@@ -26,8 +26,8 @@
   border: var(--ds-border-width) solid var(--ds-select-border-color);
   border-radius: var(--ds-radius-md);
   appearance: none;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background: transparent;
+  color: var(--ds-color-text);
   font-family: var(--ds-font-sans);
   /* 1rem keeps iOS from zooming into the field */
   font-size: var(--ds-text-body-md);
@@ -43,13 +43,13 @@
   width: var(--ds-select-icon-size);
   height: var(--ds-select-icon-size);
   margin-inline-end: var(--ds-space-3);
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   /* Clicks reach the select below */
   pointer-events: none;
 }
 
 .ds-select-control:where(:has(option[data-placeholder]:checked)) {
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
 }
 
 .ds-select-control:where(:focus-visible) {
@@ -59,11 +59,11 @@
 
 @media (hover: hover) {
   .ds-select-control:where(:hover:not(:disabled, :focus-visible, [aria-invalid='true'])) {
-    --ds-select-border-color: hsl(var(--muted-foreground));
+    --ds-select-border-color: var(--ds-color-accent);
   }
 }
 .ds-select-control:where([aria-invalid='true']) {
-  --ds-select-border-color: hsl(var(--destructive));
+  --ds-select-border-color: var(--ds-color-critical);
 }
 
 .ds-select-control:where(:disabled) {
@@ -105,10 +105,10 @@
       max-width: calc(100vw - 2 * var(--ds-space-2));
       margin-block: var(--ds-space-1);
       padding: var(--ds-space-1);
-      border: var(--ds-border-width) solid hsl(var(--border));
+      border: var(--ds-border-width) solid var(--ds-color-line);
       border-radius: var(--ds-radius-md);
-      background: hsl(var(--popover));
-      color: hsl(var(--popover-foreground));
+      background: var(--ds-color-opaque);
+      color: var(--ds-color-text);
       box-shadow: var(--ds-shadow-popover);
       font-size: var(--ds-text-body-sm);
       overscroll-behavior: contain;
@@ -129,15 +129,15 @@
       display: none;
     }
     .ds-select-control :where(option:is(:hover, :focus-visible):not(:disabled)) {
-      background: hsl(var(--accent));
-      color: hsl(var(--accent-foreground));
+      background: var(--ds-color-bg-hover);
+      color: var(--ds-color-text);
     }
     .ds-select-control :where(option:focus-visible) {
       outline: var(--ds-focus-outline);
       outline-offset: calc(-1 * var(--ds-focus-ring-width));
     }
     .ds-select-control :where(option:disabled) {
-      color: hsl(var(--muted-foreground));
+      color: var(--ds-color-accent);
       opacity: 0.5;
       cursor: not-allowed;
     }

@@ -10,8 +10,8 @@
   box-sizing: border-box;
   padding-inline: var(--ds-safe-left) var(--ds-safe-right);
   padding-bottom: max(var(--ds-space-2), var(--ds-safe-bottom));
-  border-top: var(--ds-border-width) solid hsl(var(--border));
-  background: hsl(var(--background));
+  border-top: var(--ds-border-width) solid var(--ds-color-line);
+  background: var(--ds-color-opaque);
   font-family: var(--ds-font-sans);
 }
 
@@ -44,7 +44,7 @@
   padding: var(--ds-space-2) var(--ds-space-1);
   border: 0;
   background: transparent;
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font: inherit;
   font-size: var(--ds-text-label-sm);
   font-weight: var(--ds-weight-medium);
@@ -78,17 +78,17 @@
 
 @media (hover: hover) {
   .ds-tab-bar-action:where(:hover:not(:disabled, [aria-disabled='true'])) {
-    color: hsl(var(--foreground));
+    color: var(--ds-color-text);
   }
 }
 /* Press feedback (also on touch) */
 .ds-tab-bar-action:where(:active:not(:disabled, [aria-disabled='true'])) {
-  color: hsl(var(--foreground));
+  color: var(--ds-color-text);
 }
 
 /* Current entry: colour, indicator and heavier weight (Requirement 6.3) */
 .ds-tab-bar-action:where([aria-current='page']) {
-  color: hsl(var(--foreground));
+  color: var(--ds-color-text);
   font-weight: var(--ds-weight-semibold);
 }
 

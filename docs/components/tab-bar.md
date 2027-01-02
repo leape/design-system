@@ -31,9 +31,10 @@ Without `items`, compose the parts as children:
 Usage tokens on `.ds-tab-bar`: `--ds-tab-bar-item-height`, `--ds-tab-bar-icon-size`,
 `--ds-tab-bar-indicator-height`.
 
-## Accent interface
+## Colours
 
-None.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. The
+background is that of the surface, also inside an overlay, as content scrolls below it.
 
 ## Accessibility
 

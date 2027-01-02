@@ -85,9 +85,9 @@ A product sets them on `:root`, for example a headline font:
 
 The steps `--ds-text-xs` to `--ds-text-3xl` stay available for text that has no role.
 
-## Accent interface
+## Colours
 
-None. The text takes the colour of its surroundings.
+The text takes the colour of its surroundings.
 
 ## Accessibility
 
@@ -95,4 +95,4 @@ None. The text takes the colour of its surroundings.
 - Sizes are in rem and follow the text size of the browser. The growing sizes double at a browser zoom of at most
   380 % (WCAG 1.4.4).
 - `eyebrow` changes only the look. Write the text in normal case, not in capitals.
-- For muted text use `--muted-foreground`, which has enough contrast at every size here.
+- For muted text use `--ds-color-accent`, which has enough contrast at every size here.

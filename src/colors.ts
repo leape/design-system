@@ -128,6 +128,8 @@ export type ColorScale = {
   steps: string[];
   origin: { light: Origin; dark: Origin };
   vibrant: { base: string; hover: string; hover2: string };
+  /** The colour itself, or a stronger step if it hardly stands out from a plain surface */
+  edge: { light: string; dark: string };
 };
 
 /** One colour, or one per theme. `scale` is the colour the steps come from, `light` by default. */
@@ -208,8 +210,13 @@ export function colorScale(input: ColorInput): ColorScale {
   }
   const vibrantAt = (l: number) => lchToHex(l, maxChroma(l, source.h) * saturation, source.h);
 
+  const steps = lightness.map((l, step) => lchToHex(l, chroma[step]!, hueAt(l)));
+  const edge = (base: string, surface: number) =>
+    contrast(base, steps[surface]!) >= 3.1 ? base : steps[7]!;
+
   return {
-    steps: lightness.map((l, step) => lchToHex(l, chroma[step]!, hueAt(l))),
+    steps,
+    edge: { light: edge(light, 11), dark: edge(dark, 3) },
     origin: { light: originOf(light), dark: originOf(dark) },
     vibrant: {
       base: vibrantAt(vibrantL),
@@ -234,6 +241,11 @@ export type ColorRef =
   | 'vibrant'
   | 'vibrantHover'
   | 'vibrantHover2'
+  | 'edge'
+  | 'ground'
+  | 'critical3'
+  | 'critical6'
+  | 'critical8'
   | 'black'
   | 'white';
 /** Opaque, or `[colour, opacity]`. */
@@ -261,6 +273,12 @@ export type Surface = {
   /** Icons and field borders */
   icon: Pair<ColorRef>;
   line: Pair;
+  /** Errors, always in the colour of the role `critical` */
+  critical: Pair<ColorRef>;
+  /** Edge of `strong` where nothing else shows the shape, e.g. a checkbox */
+  strongLine: Pair<ColorRef>;
+  /** The surface itself, also inside an overlay. For layers that cover something. */
+  opaque: Pair<ColorRef>;
   /** Overlays tint the surface with this colour */
   tint: Pair<ColorRef>;
 };
@@ -279,13 +297,29 @@ const filled = {
     [1, LINE_ON_LIGHT],
     [12, LINE_ON_DARK],
   ],
+  critical: ['critical6', 'critical8'],
+  strongLine: ['edge', 'edge'],
   tint: [6, 9],
 } satisfies Partial<Surface>;
 
 /** Materials with a background of their own. They set every colour. */
 export const surfaces = {
-  'filled-1': { bg: [14, 0], bgHover: [12, 2], raised: [13, 1], raisedHover: [11, 3], ...filled },
-  'filled-2': { bg: [13, 1], bgHover: [11, 3], raised: [11, 3], raisedHover: [10, 4], ...filled },
+  'filled-1': {
+    bg: [14, 0],
+    bgHover: [12, 2],
+    raised: [13, 1],
+    raisedHover: [11, 3],
+    opaque: [14, 0],
+    ...filled,
+  },
+  'filled-2': {
+    bg: [13, 1],
+    bgHover: [11, 3],
+    raised: [11, 3],
+    raisedHover: [10, 4],
+    opaque: [13, 1],
+    ...filled,
+  },
   inverted: {
     bg: [0, 14],
     bgHover: [2, 12],
@@ -304,6 +338,9 @@ export const surfaces = {
       [14, LINE_ON_DARK],
       [3, LINE_ON_LIGHT],
     ],
+    critical: ['critical8', 'critical6'],
+    strongLine: [8, 6],
+    opaque: [0, 14],
     tint: [9, 6],
   },
   vibrant: {
@@ -324,6 +361,9 @@ export const surfaces = {
       ['black', LINE_ON_LIGHT],
       ['black', LINE_ON_LIGHT],
     ],
+    critical: ['critical3', 'critical3'],
+    strongLine: [3, 3],
+    opaque: ['vibrant', 'vibrant'],
     tint: ['white', 'white'],
   },
   origin: {
@@ -341,6 +381,9 @@ export const surfaces = {
     onRaised: ['onOrigin', 'onOrigin'],
     icon: ['on', 'on'],
     line: ['onLine', 'onLine'],
+    critical: ['on', 'on'],
+    strongLine: ['on', 'on'],
+    opaque: ['ground', 'ground'],
     tint: ['inverse', 'inverse'],
   },
 } satisfies Record<string, Surface>;
@@ -418,6 +461,11 @@ const refVar: Record<Exclude<ColorRef, number>, Pair<string>> = {
   vibrant: ['var(--ds-color-vibrant)', 'var(--ds-color-vibrant)'],
   vibrantHover: ['var(--ds-color-vibrant-hover)', 'var(--ds-color-vibrant-hover)'],
   vibrantHover2: ['var(--ds-color-vibrant-hover-2)', 'var(--ds-color-vibrant-hover-2)'],
+  edge: ['var(--ds-color-edge)', 'var(--ds-color-edge-dark)'],
+  ground: ['var(--ds-surface-origin)', 'var(--ds-surface-origin-dark)'],
+  critical3: ['var(--ds-critical-3)', 'var(--ds-critical-3)'],
+  critical6: ['var(--ds-critical-6)', 'var(--ds-critical-6)'],
+  critical8: ['var(--ds-critical-8)', 'var(--ds-critical-8)'],
   black: ['#000', '#000'],
   white: ['#fff', '#fff'],
 };
@@ -488,7 +536,7 @@ const BUTTON_ROLES = ['primary', 'critical'] as const;
 function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)): string {
   return names
     .map((name) => {
-      const { steps, origin, vibrant } = colorScale(colors[name]!);
+      const { steps, origin, vibrant, edge } = colorScale(colors[name]!);
       const own = roleNames.filter((role) => roles[role] === name);
       // Without specificity, so data-ds-color on <html> wins wherever the rule is
       const root = own.includes('neutral') ? [':where(:root)'] : [];
@@ -504,6 +552,7 @@ function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)):
             `--ds-color-on-origin${suffix}: ${on};`,
             `--ds-color-on-origin-line${suffix}: ${onLine};`,
             `--ds-color-inverse${suffix}: ${inverse};`,
+            `--ds-color-edge${suffix}: ${edge[theme]};`,
           ];
         }),
         ...BUTTON_ROLES.map((role) => `--ds-is-${role}: ${own.includes(role) ? 'initial' : ''};`),
@@ -512,7 +561,14 @@ function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)):
         `--ds-color-vibrant-hover-2: ${vibrant.hover2};`,
       ];
       const selectors = [...root, ...[name, ...own].map(colorSelector)];
-      return `${selectors.join(',\n')} {\n${declarations.map((line) => `  ${line}`).join('\n')}\n}`;
+      const rule = (names: string[], lines: string[]) =>
+        `${names.join(',\n')} {\n${lines.map((line) => `  ${line}`).join('\n')}\n}`;
+      // Errors keep their colour in every area, so these steps are there without an attribute
+      const errors = [3, 6, 8].map((step) => `--ds-critical-${step}: ${steps[step]};`);
+      return [
+        rule(selectors, declarations),
+        ...(own.includes('critical') ? [rule([':where(:root)'], errors)] : []),
+      ].join('\n\n');
     })
     .join('\n\n');
 }
@@ -576,6 +632,8 @@ ${overlayNames.map((name) => `${materialSelector(name)} { ${switches('over', ['n
 
 /* Text on the colour itself belongs to the surface. Overlays keep it, also with another colour. */
 :root, ${surfaceNames.map(materialSelector).join(', ')}, [data-ds-color]:where(:not([data-ds-material])) {
+  --ds-surface-origin: var(--ds-color-origin);
+  --ds-surface-origin-dark: var(--ds-color-origin-dark);
   --ds-surface-on: var(--ds-color-on-origin);
   --ds-surface-on-dark: var(--ds-color-on-origin-dark);
   --ds-surface-on-line: var(--ds-color-on-origin-line);
@@ -585,18 +643,25 @@ ${overlayNames.map((name) => `${materialSelector(name)} { ${switches('over', ['n
 }
 
 /*
- * Takes away the see-through line of a Button in the colour of the surface around it (button.css).
- * The button itself is left out. "* 0" and not "- 100%",
- * which minifiers break by removing the space.
+ * What a Button or Chip has to know about the surface around it. They are left out, as they can be
+ * a surface themselves.
+ * --ds-around-*: takes away the see-through line of a Button in the colour of the surface
+ * (button.css). "* 0" and not "- 100%", which minifiers break by removing the space.
  */
 ${[
   ':root',
+  '.light',
+  '.dark',
   ...surfaceNames.map(materialSelector),
   '[data-ds-color]:where(:not([data-ds-material]))',
 ]
-  .map((selector) => (selector === ':root' ? selector : `${selector}:where(:not(.ds-button))`))
+  .map((selector) =>
+    selector === ':root' ? selector : `${selector}:where(:not(.ds-button, .ds-chip))`,
+  )
   .join(', ')} {
 ${BUTTON_ROLES.map((role) => `  --ds-around-${role}: var(--ds-on-origin, var(--ds-is-${role}, * 0));`).join('\n')}
+  --ds-focus-color: ${bySurface('text')};
+  --ds-focus-outline: var(--ds-focus-ring-width) solid var(--ds-focus-color);
 }
 
 /*
@@ -615,6 +680,9 @@ ${BUTTON_ROLES.map((role) => `  --ds-around-${role}: var(--ds-on-origin, var(--d
   --ds-color-raised-hover: ${bySurface('raisedHover')};
   --ds-color-on-raised: ${bySurface('onRaised')};
   --ds-color-icon: ${bySurface('icon')};
+  --ds-color-critical: ${bySurface('critical')};
+  --ds-color-strong-line: ${bySurface('strongLine')};
+  --ds-color-opaque: ${bySurface('opaque')};
   --ds-surface-tint: ${bySurface('tint')};
   --ds-surface-line: ${bySurface('line')};
   --ds-color-bg: ${byLayer(bySurface('bg'), (name) => fade('var(--ds-surface-tint)', overlays[name].opacity))};

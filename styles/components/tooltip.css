@@ -9,9 +9,9 @@
   --ds-tooltip-padding-block: var(--ds-space-1);
   --ds-tooltip-padding-inline: var(--ds-space-2);
   --ds-tooltip-radius: var(--ds-radius-sm);
-  --ds-tooltip-background: hsl(var(--popover));
-  --ds-tooltip-foreground: hsl(var(--popover-foreground));
-  --ds-tooltip-border-color: hsl(var(--border));
+  --ds-tooltip-background: var(--ds-color-opaque);
+  --ds-tooltip-foreground: var(--ds-color-text);
+  --ds-tooltip-border-color: var(--ds-color-line);
   /* Distance the surface travels in from the trigger; 0 at motion `reduced` and `off` */
   --ds-tooltip-shift: calc(var(--ds-space-1) * var(--ds-motion-space));
   z-index: var(--ds-layer-tooltip);

@@ -27,9 +27,10 @@ Parts: `ds-field-label`, `ds-field-hint`, `ds-field-status`, `ds-field-error`, `
 `ds-field-error-text`. Usage tokens on `.ds-field`: `--ds-field-gap`, `--ds-field-hint-color`,
 `--ds-field-error-color`.
 
-## Accent interface
+## Colours
 
-None.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. Errors
+use the role `critical`; on `origin` they have the text colour there, and the icon and text show the error.
 
 ## Accessibility
 

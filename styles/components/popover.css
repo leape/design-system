@@ -8,9 +8,9 @@
   --ds-popover-max-width: min(20rem, var(--radix-popover-content-available-width, 100vw));
   --ds-popover-padding: var(--ds-space-4);
   --ds-popover-radius: var(--ds-radius-lg);
-  --ds-popover-background: hsl(var(--popover));
-  --ds-popover-foreground: hsl(var(--popover-foreground));
-  --ds-popover-border-color: hsl(var(--border));
+  --ds-popover-background: var(--ds-color-opaque);
+  --ds-popover-foreground: var(--ds-color-text);
+  --ds-popover-border-color: var(--ds-color-line);
   /* Distance the surface travels in from the trigger; 0 at motion `reduced` and `off` */
   --ds-popover-shift: calc(var(--ds-space-1) * var(--ds-motion-space));
   z-index: var(--ds-layer-popover);

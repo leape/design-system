@@ -1,6 +1,7 @@
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
+import { layer } from '../lib/layer.js';
 
 export type TooltipDelay = 'none' | 'fast' | 'slow';
 
@@ -45,6 +46,7 @@ export function TooltipContent({
         side={side}
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
+        {...layer}
         className={cx('ds-tooltip', className)}
         {...props}
       />

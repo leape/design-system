@@ -44,6 +44,8 @@ const defaults = new Map(
 const THEMES = ['light', 'dark'] as const;
 type Theme = (typeof THEMES)[number];
 
+const critical = defaults.get(defaultTheme.roles.critical)!;
+
 /** `surfaceScale` owns the text on `origin`, also when an overlay there has another colour. */
 function hexOf(ref: ColorRef, scale: ColorScale, surfaceScale: ColorScale, theme: Theme): string {
   if (typeof ref === 'number') return scale.steps[ref]!;
@@ -60,6 +62,11 @@ function hexOf(ref: ColorRef, scale: ColorScale, surfaceScale: ColorScale, theme
     vibrant: scale.vibrant.base,
     vibrantHover: scale.vibrant.hover,
     vibrantHover2: scale.vibrant.hover2,
+    edge: scale.edge[theme],
+    ground: surfaceScale.origin[theme].base,
+    critical3: critical.steps[3]!,
+    critical6: critical.steps[6]!,
+    critical8: critical.steps[8]!,
     black: '#000000',
     white: '#ffffff',
   }[ref];
@@ -96,7 +103,11 @@ function lowest(scales: Map<string, ColorScale>, grounds: Map<string, ColorScale
           note('text', fg(surface.onStrong[index]!), fg(surface.strongHover[index]!), where);
           note('text', fg(surface.onRaised[index]!), fg(surface.raised[index]!), where);
           note('text', fg(surface.onRaised[index]!), fg(surface.raisedHover[index]!), where);
+          // The selected label of a SegmentedControl, and the options of a Select
+          note('text', fg(surface.text[index]!), fg(surface.opaque[index]!), where);
+          note('text', fg(surface.critical[index]!), bg, () => `${where()} (critical)`);
           note('icon', fg(surface.icon[index]!), bg, where);
+          note('icon', fg(surface.strongLine[index]!), bg, () => `${where()} (strongLine)`);
         };
         check(
           scale,

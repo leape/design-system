@@ -19,10 +19,10 @@
   padding: var(--ds-dialog-padding);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: var(--ds-border-width) solid hsl(var(--border));
+  border: var(--ds-border-width) solid var(--ds-color-line);
   border-radius: var(--ds-dialog-radius);
-  background: hsl(var(--popover));
-  color: hsl(var(--popover-foreground));
+  background: var(--ds-color-opaque);
+  color: var(--ds-color-text);
   box-shadow: var(--ds-shadow-float);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-body-md);
@@ -57,7 +57,7 @@
 }
 .ds-dialog-description {
   margin: 0;
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-body-sm);
 }
 .ds-dialog-footer {

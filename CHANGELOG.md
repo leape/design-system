@@ -11,11 +11,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Colour tokens: 9 colours with 15 steps each, 6 roles (`neutral`, `primary`, `info`, `success`, `warning`, `critical`)
   and 8 materials. Set `data-ds-color` and `data-ds-material` on an element and use `--ds-color-bg`, `--ds-color-text`,
-  `--ds-color-line` and others in it. Colour and material are inherited separately. Docs in `docs/colors.md`. The
-  semantic tokens have not changed.
+  `--ds-color-line` and others in it. Colour and material are inherited separately. Docs in `docs/colors.md`.
 - `ds-colors`: command that turns a product's own colours and roles into CSS with the same steps and contrast. Types and
   functions are in `@leape/design-system/colors`. See "Own colours" in `docs/colors.md`.
-- `color` and `material` on Button, IconButton, Badge and Chip, `color` on Link. Every colour can be read on every surface.
+- `color` and `material` on Button, IconButton, Badge, Chip and Card, `color` on Link. Every colour can be read on every surface.
 
 ### Changed
 
@@ -32,6 +31,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `primary` has the colour `primary`, violet unless the product sets another one. `primary` and `destructive` take neither
   `color` nor `material`. Markup without React also needs `data-ds-material` and `data-ds-color`.
 
+- **Breaking:** components no longer read the semantic tokens (`--primary`, `--input`, `--popover`, `--ring` and so on).
+  A product that changed them to colour components defines its colours with `ds-colors` instead. The tokens are still there.
+- **Breaking:** Card is `outlined` by default and has no background of its own. For one, set `material="filled-1"`.
+- **Breaking:** Popover and Tooltip without React also need `data-ds-color="neutral"` and `data-ds-material="filled-1"`; Card
+  without React needs `data-ds-material`.
+- Fields, Switch, SegmentedControl, TabBar and SkipLink take the colours of the area they are in, and so does the focus
+  ring. Fields no longer have a background of their own.
+- Switch: off is a line instead of a grey fill, so it differs from on without relying on the colour.
+- SegmentedControl: labels that are not selected have the full text colour.
 - **Breaking:** ToastClose has no `variant`, it is always `ghost`. ToastAction takes the new Button variants.
 - **Breaking:** Badge and Chip: `material` replaces `appearance`. `outline` is now `outlined`, `soft` is `semi-transparent`
   and `solid` is `origin`. The classes `--outline`, `--soft` and `--solid` are gone; markup without React sets

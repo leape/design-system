@@ -34,9 +34,9 @@ Usage tokens on `.ds-skip-link`: `--ds-skip-link-offset`, `--ds-skip-link-height
 
 No script is needed.
 
-## Accent interface
+## Colours
 
-None.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own.
 
 ## Accessibility
 

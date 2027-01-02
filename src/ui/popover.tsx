@@ -9,6 +9,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { cx } from '../lib/cx.js';
+import { layer } from '../lib/layer.js';
 import { devError } from '../lib/dev.js';
 import { HOVER_CLOSE_DELAY, HOVER_OPEN_DELAY } from '../lib/hover.js';
 
@@ -178,6 +179,7 @@ export function PopoverContent({
         side={side}
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
+        {...layer}
         className={cx('ds-popover', className)}
         {...props}
         onOpenAutoFocus={(event) => {

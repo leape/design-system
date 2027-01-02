@@ -16,7 +16,7 @@
 .ds-checkbox {
   --ds-checkbox-size: 1.25rem;
   --ds-checkbox-radius: var(--ds-radius-sm);
-  --ds-checkbox-border-color: hsl(var(--input));
+  --ds-checkbox-border-color: var(--ds-color-icon);
 
   position: relative;
   display: inline-flex;
@@ -30,8 +30,8 @@
   padding: 0;
   border: var(--ds-border-width) solid var(--ds-checkbox-border-color);
   border-radius: var(--ds-checkbox-radius);
-  background: hsl(var(--background));
-  color: hsl(var(--primary-foreground));
+  background: transparent;
+  color: var(--ds-color-on-strong);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -53,30 +53,30 @@
 
 @media (hover: hover) {
   .ds-checkbox:where(:hover:not(:disabled)) {
-    --ds-checkbox-border-color: hsl(var(--foreground));
+    --ds-checkbox-border-color: var(--ds-color-text);
   }
 }
 /* Press feedback (also on touch) */
 .ds-checkbox:where(:active:not(:disabled)) {
-  --ds-checkbox-border-color: hsl(var(--foreground));
-  background: hsl(var(--accent));
+  --ds-checkbox-border-color: var(--ds-color-text);
+  background: var(--ds-color-bg-hover);
 }
 
 .ds-checkbox:where([data-state='checked'], [data-state='indeterminate']) {
-  --ds-checkbox-border-color: hsl(var(--primary));
-  background: hsl(var(--primary));
+  --ds-checkbox-border-color: var(--ds-color-strong-line);
+  background: var(--ds-color-strong);
 }
 @media (hover: hover) {
   .ds-checkbox:where(:hover:not(:disabled, [data-state='unchecked'])) {
-    background: hsl(var(--primary) / 0.9);
+    background: var(--ds-color-strong-hover);
   }
 }
 .ds-checkbox:where(:active:not(:disabled, [data-state='unchecked'])) {
-  background: hsl(var(--primary) / 0.9);
+  background: var(--ds-color-strong-hover);
 }
 
 .ds-checkbox:where([aria-invalid='true'], [data-invalid] *) {
-  --ds-checkbox-border-color: hsl(var(--destructive));
+  --ds-checkbox-border-color: var(--ds-color-critical);
 }
 
 .ds-checkbox:where(:disabled) {
@@ -102,7 +102,7 @@
 .ds-checkbox-label {
   /* Centres the first line on the box (1.25rem, its default size) */
   margin-block-start: calc((1.25rem - 1lh) / 2);
-  color: hsl(var(--foreground));
+  color: var(--ds-color-text);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-label-md);
   font-weight: var(--ds-weight-medium);

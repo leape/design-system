@@ -35,9 +35,10 @@ Usage tokens on `.ds-dialog`: `--ds-dialog-width` (32rem), `--ds-dialog-margin`,
 `--ds-dialog-padding`, `--ds-dialog-gap`, `--ds-dialog-radius`. Backdrop: `--ds-backdrop`
 (`.ds-overlay`, shared with Sheet). Stacking: `--ds-layer-modal`.
 
-## Accent interface
+## Colours
 
-None. The surface uses `--popover` / `--popover-foreground`.
+Always `neutral` and `filled-1`, whatever area opened it, so its content can be read everywhere. Components inside take
+these colours.
 
 ## Accessibility
 

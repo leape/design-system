@@ -35,9 +35,10 @@ Usage tokens on `.ds-sheet`: `--ds-sheet-max-width` (40rem), `--ds-sheet-max-hei
 `--ds-sheet-padding`, `--ds-sheet-gap`, `--ds-sheet-radius`, `--ds-sheet-handle-color`.
 The handle is decorative; hide it with a product rule on `.ds-sheet-handle` if not wanted.
 
-## Accent interface
+## Colours
 
-None. The surface uses `--popover` / `--popover-foreground`.
+Always `neutral` and `filled-1`, whatever area opened it, so its content can be read everywhere. Components inside take
+these colours.
 
 ## Accessibility
 

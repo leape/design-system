@@ -16,7 +16,7 @@
   min-height: var(--ds-segmented-control-height);
   padding: var(--ds-segmented-control-padding);
   border-radius: var(--ds-segmented-control-radius);
-  background: hsl(var(--muted));
+  background: var(--ds-color-raised);
   font-family: var(--ds-font-sans);
 }
 
@@ -27,9 +27,9 @@
   inset-inline-start: var(--ds-segmented-control-padding);
   box-sizing: border-box;
   width: calc((100% - 2 * var(--ds-segmented-control-padding)) / var(--ds-segment-count, 1));
-  border: var(--ds-border-width) solid hsl(var(--border));
+  border: var(--ds-border-width) solid var(--ds-color-line);
   border-radius: calc(var(--ds-segmented-control-radius) - var(--ds-segmented-control-padding));
-  background: hsl(var(--background));
+  background: var(--ds-color-opaque);
   /* --ds-segment-direction flips the movement under right-to-left text */
   transform: translateX(calc(var(--ds-segment-index, 0) * 100% * var(--ds-segment-direction, 1)));
   /* Spatial movement: instant under reduced/off (--ds-motion-space: 0) */
@@ -53,7 +53,7 @@
   border: 0;
   border-radius: calc(var(--ds-segmented-control-radius) - var(--ds-segmented-control-padding));
   background: transparent;
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-on-raised);
   font: inherit;
   font-size: var(--ds-text-label-md);
   font-weight: var(--ds-weight-medium);
@@ -70,18 +70,18 @@
 }
 
 @media (hover: hover) {
-  .ds-segmented-control-item:where(:hover:not(:disabled, [data-disabled])) {
-    color: hsl(var(--foreground));
+  .ds-segmented-control-item:where(:hover:not(:disabled, [data-disabled], [data-state='on'])) {
+    background: var(--ds-color-raised-hover);
   }
 }
 /* Press feedback (also on touch) */
-.ds-segmented-control-item:where(:active:not(:disabled, [data-disabled])) {
-  color: hsl(var(--foreground));
+.ds-segmented-control-item:where(:active:not(:disabled, [data-disabled], [data-state='on'])) {
+  background: var(--ds-color-raised-hover);
 }
 
 /* Selected: colour plus heavier weight (Requirement 6.3) */
 .ds-segmented-control-item:where([data-state='on']) {
-  color: hsl(var(--foreground));
+  color: var(--ds-color-text);
   font-weight: var(--ds-weight-semibold);
 }
 

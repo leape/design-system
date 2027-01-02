@@ -56,9 +56,9 @@ Names without a replacement keep the Lucide default. Nested providers extend out
 | `--ds-icon-sm` / `-md` / `-lg` | 1 / 1.25 / 1.5 rem | `styles/tokens/base.css`     |
 | `--ds-icon-stroke`             | `1.75`             | `styles/components/icon.css` |
 
-## Accent interface
+## Colours
 
-None. Icons use `currentColor`.
+Icons use `currentColor`.
 
 ## Accessibility
 

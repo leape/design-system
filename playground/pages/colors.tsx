@@ -1,7 +1,15 @@
 import { Badge } from '../../src/ui/badge.js';
 import { Button } from '../../src/ui/button.js';
+import { Card, CardDescription, CardHeader, CardTitle } from '../../src/ui/card.js';
+import { Checkbox } from '../../src/ui/checkbox.js';
 import { Chip } from '../../src/ui/chip.js';
+import { Field } from '../../src/ui/field.js';
+import { Input } from '../../src/ui/input.js';
 import { Link } from '../../src/ui/link.js';
+import { RadioGroup, RadioGroupItem } from '../../src/ui/radio-group.js';
+import { SegmentedControl } from '../../src/ui/segmented-control.js';
+import { Select } from '../../src/ui/select.js';
+import { Switch } from '../../src/ui/switch.js';
 import { Comparison, Demo } from '../layout.js';
 
 const ROLES = ['neutral', 'primary', 'info', 'success', 'warning', 'critical'];
@@ -107,6 +115,64 @@ export default function ColorsPage() {
               <Button variant="ghost">Ghost</Button>
               <Button variant="link">Link</Button>
             </div>
+          </div>
+        ))}
+      </Comparison>
+      <Comparison title="Cards and fields in an area">
+        {AREAS.map(([color, material]) => (
+          <div
+            key={`${color} ${material}`}
+            className="pg-tone-surface pg-stack"
+            data-ds-color={color}
+            data-ds-material={material}
+          >
+            <p>
+              {color}, {material}
+            </p>
+            <div className="pg-row">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Default</CardTitle>
+                  <CardDescription>A line, no background</CardDescription>
+                </CardHeader>
+              </Card>
+              <Card material="filled-1">
+                <CardHeader>
+                  <CardTitle>filled-1</CardTitle>
+                  <CardDescription>A surface of its own</CardDescription>
+                </CardHeader>
+              </Card>
+            </div>
+            <Field label="Name" hint="As on the door bell">
+              <Input placeholder="Placeholder" />
+            </Field>
+            <Field label="Email" error="Enter an email address">
+              <Input defaultValue="lea" />
+            </Field>
+            <Field label="Fruit">
+              <Select defaultValue="pear">
+                <option value="apple">Apple</option>
+                <option value="pear">Pear</option>
+              </Select>
+            </Field>
+            <div className="pg-row">
+              <Checkbox defaultChecked>On</Checkbox>
+              <Checkbox>Off</Checkbox>
+              <Switch aria-label={`On, ${color}`} defaultChecked />
+              <Switch aria-label={`Off, ${color}`} />
+            </div>
+            <RadioGroup aria-label={`Size, ${color}`} defaultValue="s">
+              <RadioGroupItem value="s">Small</RadioGroupItem>
+              <RadioGroupItem value="l">Large</RadioGroupItem>
+            </RadioGroup>
+            <SegmentedControl
+              aria-label={`Period, ${color}`}
+              defaultValue="day"
+              items={[
+                { value: 'day', label: 'Day' },
+                { value: 'week', label: 'Week' },
+              ]}
+            />
           </div>
         ))}
       </Comparison>

@@ -22,9 +22,10 @@ Parts: `ds-radio-group-option`, `ds-radio-group-item`, `ds-radio-group-indicator
 Usage tokens: `--ds-radio-group-gap` on `.ds-radio-group`, `--ds-radio-size` and `--ds-radio-border-color`
 on `.ds-radio-group-item`.
 
-## Accent interface
+## Colours
 
-None. Selection uses `--primary`, the circle border `--input`.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. The
+selected circle uses `--ds-color-strong-line`, the border `--ds-color-icon`.
 
 ## Accessibility
 

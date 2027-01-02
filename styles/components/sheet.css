@@ -5,7 +5,7 @@
   --ds-sheet-padding: var(--ds-space-6);
   --ds-sheet-gap: var(--ds-space-4);
   --ds-sheet-radius: var(--ds-radius-lg);
-  --ds-sheet-handle-color: hsl(var(--muted-foreground) / 0.35);
+  --ds-sheet-handle-color: color-mix(in srgb, var(--ds-color-icon) 50%, transparent);
   position: fixed;
   z-index: var(--ds-layer-modal);
   display: flex;
@@ -19,9 +19,9 @@
     max(var(--ds-space-4), var(--ds-safe-bottom)) max(var(--ds-sheet-padding), var(--ds-safe-left));
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: var(--ds-border-width) solid hsl(var(--border));
-  background: hsl(var(--popover));
-  color: hsl(var(--popover-foreground));
+  border: var(--ds-border-width) solid var(--ds-color-line);
+  background: var(--ds-color-opaque);
+  color: var(--ds-color-text);
   box-shadow: var(--ds-shadow-float);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-body-md);
@@ -69,7 +69,7 @@
 }
 .ds-sheet-description {
   margin: 0;
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-body-sm);
 }
 .ds-sheet-footer {

@@ -1,5 +1,6 @@
 import { Slot } from '@radix-ui/react-slot';
 import type { ComponentPropsWithRef } from 'react';
+import type { ColorName, Material } from '../colors.js';
 import { cx } from '../lib/cx.js';
 
 type SlottableProps<E extends 'div' | 'h3' | 'p'> = ComponentPropsWithRef<E> & {
@@ -7,7 +8,12 @@ type SlottableProps<E extends 'div' | 'h3' | 'p'> = ComponentPropsWithRef<E> & {
   asChild?: boolean | undefined;
 };
 
-export type CardProps = SlottableProps<'div'>;
+export type CardProps = Omit<SlottableProps<'div'>, 'color'> & {
+  /** Role or colour, e.g. `turquoise`. Without it, the colour of the surroundings. */
+  color?: ColorName | undefined;
+  /** Surface, see docs/colors.md. Default `outlined`. */
+  material?: Material | undefined;
+};
 export type CardHeaderProps = ComponentPropsWithRef<'div'>;
 export type CardTitleProps = SlottableProps<'h3'>;
 export type CardDescriptionProps = ComponentPropsWithRef<'p'>;
@@ -15,9 +21,22 @@ export type CardContentProps = ComponentPropsWithRef<'div'>;
 export type CardFooterProps = ComponentPropsWithRef<'div'>;
 
 /** Surface that groups related content. */
-export function Card({ asChild = false, className, ...props }: CardProps) {
+export function Card({
+  asChild = false,
+  color,
+  material = 'outlined',
+  className,
+  ...props
+}: CardProps) {
   const Component = asChild ? Slot : 'div';
-  return <Component className={cx('ds-card', className)} {...props} />;
+  return (
+    <Component
+      className={cx('ds-card', className)}
+      data-ds-color={color}
+      data-ds-material={material}
+      {...props}
+    />
+  );
 }
 
 export function CardHeader({ className, ...props }: CardHeaderProps) {

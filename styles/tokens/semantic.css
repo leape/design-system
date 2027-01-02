@@ -93,9 +93,6 @@
 :root,
 .light,
 .dark {
-  /* Focus */
-  --ds-focus-outline: var(--ds-focus-ring-width) solid hsl(var(--ring));
-
   /* Floating layers (dialog, sheet, toast, tooltip) */
   --ds-shadow-float: 0 1px 2px hsl(var(--foreground) / 0.06);
 }

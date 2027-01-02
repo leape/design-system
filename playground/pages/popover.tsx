@@ -101,6 +101,8 @@ export default function PopoverPage() {
               popover="auto"
               id={`native-popover-${side}`}
               className="ds-popover"
+              data-ds-color="neutral"
+              data-ds-material="filled-1"
               role="dialog"
               aria-label={`Native ${side}`}
               tabIndex={-1}
@@ -124,6 +126,8 @@ export default function PopoverPage() {
             popover="auto"
             id="native-popover-hover"
             className="ds-popover"
+            data-ds-color="neutral"
+            data-ds-material="filled-1"
             role="dialog"
             aria-label="Native, also on hover"
             tabIndex={-1}

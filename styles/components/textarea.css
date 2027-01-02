@@ -1,7 +1,7 @@
 /* Textarea: multi-line text field */
 .ds-textarea {
   --ds-textarea-min-height: 5rem;
-  --ds-textarea-border-color: hsl(var(--input));
+  --ds-textarea-border-color: var(--ds-color-icon);
 
   display: block;
   box-sizing: border-box;
@@ -11,8 +11,8 @@
   padding: var(--ds-space-2) var(--ds-space-3);
   border: var(--ds-border-width) solid var(--ds-textarea-border-color);
   border-radius: var(--ds-radius-md);
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background: transparent;
+  color: var(--ds-color-text);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-body-md);
   line-height: var(--ds-leading-normal);
@@ -28,7 +28,7 @@
 }
 
 .ds-textarea::placeholder {
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   opacity: 1;
 }
 
@@ -39,11 +39,11 @@
 
 @media (hover: hover) {
   .ds-textarea:where(:hover:not(:disabled, :focus-visible, [aria-invalid='true'])) {
-    --ds-textarea-border-color: hsl(var(--muted-foreground));
+    --ds-textarea-border-color: var(--ds-color-accent);
   }
 }
 .ds-textarea:where([aria-invalid='true']) {
-  --ds-textarea-border-color: hsl(var(--destructive));
+  --ds-textarea-border-color: var(--ds-color-critical);
 }
 
 .ds-textarea:where(:disabled) {

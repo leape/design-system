@@ -53,9 +53,9 @@ At `off` only the shape is left, so prefer visible text (`children`).
 
 Sizes: add `ds-loader--sm`, `ds-loader--md` or `ds-loader--lg`.
 
-## Accent interface
+## Colours
 
-None. The loader takes the text colour of its surroundings; set `color` or `--ds-loader-color` to change it.
+The loader takes the text colour of its surroundings; set `color` or `--ds-loader-color` to change it.
 
 ## Accessibility
 

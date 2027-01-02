@@ -17,18 +17,28 @@ Surface that groups related content, with a fine border and no shadow.
 
 ## Props
 
-| Prop        | Type      | Default | Notes                                                                       |
-| ----------- | --------- | ------- | --------------------------------------------------------------------------- |
-| `asChild`   | `boolean` | `false` | `Card` and `CardTitle`: render the child element (e.g. `<article>`, `<h2>`) |
-| `className` | `string`  |         | Merged with the part class                                                  |
+| Prop        | Type        | Default    | Notes                                                                       |
+| ----------- | ----------- | ---------- | --------------------------------------------------------------------------- |
+| `asChild`   | `boolean`   | `false`    | `Card` and `CardTitle`: render the child element (e.g. `<article>`, `<h2>`) |
+| `color`     | `ColorName` |            | `Card`: role or colour, without it that of the surroundings                 |
+| `material`  | `Material`  | `outlined` | `Card`: surface, see [Colours](../colors.md)                                |
+| `className` | `string`    |            | Merged with the part class                                                  |
 
 All other props of the element and `ref` are passed through.
 
 Usage tokens on `.ds-card`: `--ds-card-padding`, `--ds-card-radius`.
 
-## Accent interface
+## Colours
 
-None.
+`material` is `outlined` by default: a line, and the background of the area. Set a surface to make it stand out:
+
+```tsx
+<Card material="filled-2">…</Card>
+<Card color="turquoise" material="filled-1">…</Card>
+```
+
+Everything inside follows, for example fields and Buttons. Markup without React sets `data-ds-material`, and
+`data-ds-color` for a colour. See [Colours](../colors.md).
 
 ## Accessibility
 

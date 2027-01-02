@@ -2,8 +2,8 @@
 
 How to colour an area so that text, lines and surfaces fit together and can be read, in light and dark.
 
-Button, IconButton, Badge, Chip and Link use these tokens through `color` and `material`. The other components follow.
-Until then, do not put a Card, field or menu in an area with the materials `inverted`, `vibrant` or `origin`.
+All components use these tokens, so they can be read in every area. Button, IconButton, Badge, Chip and Card also take a
+`color` and a `material` of their own, Link a `color`.
 
 ## Use
 
@@ -31,21 +31,26 @@ attribute the colour is `neutral` and the material `filled-1`.
 
 ## Tokens
 
-| Token                                          | For                                                     | Contrast |
-| ---------------------------------------------- | ------------------------------------------------------- | -------- |
-| `--ds-color-bg`, `--ds-color-bg-hover`         | Background                                              |          |
-| `--ds-color-text`                              | Text, also on hover                                     | 4.5:1    |
-| `--ds-color-accent`, `--ds-color-accent-hover` | Text in the colour. Use the hover one on hover          | 4.5:1    |
-| `--ds-color-on-accent`                         | Text on `--ds-color-accent` as a background             | 4.5:1    |
-| `--ds-color-strong`, `--ds-color-strong-hover` | Background that stands out, e.g. for something selected |          |
-| `--ds-color-on-strong`                         | Text on `--ds-color-strong`, also on hover              | 4.5:1    |
-| `--ds-color-raised`, `--ds-color-raised-hover` | Background one step away from the surface               |          |
-| `--ds-color-on-raised`                         | Text on `--ds-color-raised`, also on hover              | 4.5:1    |
-| `--ds-color-icon`                              | Icons and field borders, not on hover                   | 3:1      |
-| `--ds-color-line`                              | Decorative lines and borders                            | none     |
+| Token                                          | For                                                            | Contrast |
+| ---------------------------------------------- | -------------------------------------------------------------- | -------- |
+| `--ds-color-bg`, `--ds-color-bg-hover`         | Background                                                     |          |
+| `--ds-color-text`                              | Text, also on hover                                            | 4.5:1    |
+| `--ds-color-accent`, `--ds-color-accent-hover` | Text in the colour. Use the hover one on hover                 | 4.5:1    |
+| `--ds-color-on-accent`                         | Text on `--ds-color-accent` as a background                    | 4.5:1    |
+| `--ds-color-strong`, `--ds-color-strong-hover` | Background that stands out, e.g. for something selected        |          |
+| `--ds-color-on-strong`                         | Text on `--ds-color-strong`, also on hover                     | 4.5:1    |
+| `--ds-color-raised`, `--ds-color-raised-hover` | Background one step away from the surface                      |          |
+| `--ds-color-on-raised`                         | Text on `--ds-color-raised`, also on hover                     | 4.5:1    |
+| `--ds-color-icon`                              | Icons and field borders, not on hover                          | 3:1      |
+| `--ds-color-critical`                          | Errors, always in the colour of the role `critical`            | 4.5:1    |
+| `--ds-color-strong-line`                       | Edge of `--ds-color-strong` where nothing else shows the shape | 3:1      |
+| `--ds-color-opaque`                            | The surface itself, for something that covers content          |          |
+| `--ds-color-line`                              | Decorative lines and borders                                   | none     |
 
 `--ds-color-strong` is the colour itself on `filled-1` and `filled-2`. On the other surfaces that could look like the
 surface, so there it is a light or dark tone.
+
+The focus ring (`--ds-focus-outline`) has the text colour of the surface around the element.
 
 These are complete colours, so use them without `hsl()`. The steps `--ds-color-0` (dark) to `--ds-color-14` (light) are
 there for special cases. They do not change between light and dark.
@@ -147,7 +152,8 @@ An overlay has no surface of its own. It keeps the text, icon and line colours o
   as well.
 - Overlays inside overlays add up their tint. The contrast is tested for one overlay on a surface.
 - Very light colours hardly stand out from a light page as `origin`, and very dark ones from a dark page. Keep the line.
-- Dialogs, popovers and other layers at the top of the page do not inherit from the area that opened them.
+- On `origin`, errors have the text colour, as red cannot be read on every colour. Always say what is wrong as text.
+- Dialogs, sheets, popovers, tooltips and toasts are always `neutral` and `filled-1`, whatever area opened them.
 
 ## Extending
 

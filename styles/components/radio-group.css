@@ -14,7 +14,7 @@
 
 .ds-radio-group-item {
   --ds-radio-size: 1.25rem;
-  --ds-radio-border-color: hsl(var(--input));
+  --ds-radio-border-color: var(--ds-color-icon);
 
   position: relative;
   display: inline-flex;
@@ -28,8 +28,8 @@
   padding: 0;
   border: var(--ds-border-width) solid var(--ds-radio-border-color);
   border-radius: var(--ds-radius-full);
-  background: hsl(var(--background));
-  color: hsl(var(--primary));
+  background: transparent;
+  color: var(--ds-color-strong-line);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -50,21 +50,21 @@
 }
 
 .ds-radio-group-item:where([data-state='checked']) {
-  --ds-radio-border-color: hsl(var(--primary));
+  --ds-radio-border-color: var(--ds-color-strong-line);
 }
 @media (hover: hover) {
   .ds-radio-group-item:where(:hover:not(:disabled, [data-disabled])) {
-    border-color: hsl(var(--foreground));
+    border-color: var(--ds-color-text);
   }
 }
 /* Press feedback (also on touch) */
 .ds-radio-group-item:where(:active:not(:disabled, [data-disabled])) {
-  border-color: hsl(var(--foreground));
-  background: hsl(var(--accent));
+  border-color: var(--ds-color-text);
+  background: var(--ds-color-bg-hover);
 }
 
 .ds-radio-group-item:where([aria-invalid='true'] *) {
-  border-color: hsl(var(--destructive));
+  border-color: var(--ds-color-critical);
 }
 
 .ds-radio-group-item:where(:disabled, [data-disabled]) {
@@ -81,7 +81,7 @@
 }
 
 .ds-radio-group-label {
-  color: hsl(var(--foreground));
+  color: var(--ds-color-text);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-label-md);
   font-weight: var(--ds-weight-medium);

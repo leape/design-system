@@ -15,9 +15,10 @@ All other `<input>` props and `ref` are passed through.
 
 Usage tokens on `.ds-input`: `--ds-input-height`, `--ds-input-border-color`.
 
-## Accent interface
+## Colours
 
-None.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. Errors
+use the role `critical`; on `origin` they have the text colour, so always give the reason as text.
 
 ## Accessibility
 

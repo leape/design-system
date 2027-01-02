@@ -40,9 +40,10 @@ For a checkbox that stands for several others, e.g. "All days": set `checked="in
 some of them are checked. A click then reports `true`. The state is only shown; it is never the result of
 a click.
 
-## Accent interface
+## Colours
 
-None. Checked uses `--primary`, the border `--input`.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. Checked
+uses `--ds-color-strong`, like a selected Chip, the border `--ds-color-icon`.
 
 ## Accessibility
 

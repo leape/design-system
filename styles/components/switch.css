@@ -2,11 +2,13 @@
 .ds-switch {
   --ds-switch-width: 2.75rem;
   --ds-switch-height: 1.5rem;
-  --ds-switch-padding: 0.125rem;
+  --ds-switch-padding: 0.1875rem;
   --ds-switch-thumb-size: calc(var(--ds-switch-height) - 2 * var(--ds-switch-padding));
-  --ds-switch-track: hsl(var(--input));
-  /* Hover/press: shift towards the foreground so contrast against the background rises in both themes */
-  --ds-switch-track-hover: color-mix(in srgb, hsl(var(--input)) 82%, hsl(var(--foreground)));
+  /* Off: only a line. On: filled, like a selected Chip, so the two differ on every surface */
+  --ds-switch-track: transparent;
+  --ds-switch-track-hover: var(--ds-color-bg-hover);
+  --ds-switch-border-color: var(--ds-color-icon);
+  --ds-switch-thumb: var(--ds-color-icon);
 
   position: relative;
   display: inline-flex;
@@ -18,6 +20,8 @@
   margin: 0;
   padding: var(--ds-switch-padding);
   border: 0;
+  /* Inside, so the sizes stay the same */
+  box-shadow: inset 0 0 0 var(--ds-border-width) var(--ds-switch-border-color);
   border-radius: var(--ds-radius-full);
   background: var(--ds-switch-track);
   cursor: pointer;
@@ -38,8 +42,10 @@
 }
 
 .ds-switch:where([data-state='checked']) {
-  --ds-switch-track: hsl(var(--primary));
-  --ds-switch-track-hover: hsl(var(--primary) / 0.9);
+  --ds-switch-track: var(--ds-color-strong);
+  --ds-switch-track-hover: var(--ds-color-strong-hover);
+  --ds-switch-border-color: var(--ds-color-strong-line);
+  --ds-switch-thumb: var(--ds-color-on-strong);
 }
 @media (hover: hover) {
   .ds-switch:where(:hover:not(:disabled, [data-disabled])) {
@@ -64,7 +70,7 @@
   width: var(--ds-switch-thumb-size);
   height: var(--ds-switch-thumb-size);
   border-radius: var(--ds-radius-full);
-  background: hsl(var(--background));
+  background: var(--ds-switch-thumb);
   pointer-events: none;
   /* Spatial movement: instant under reduced/off (--ds-motion-space: 0) */
   transition:

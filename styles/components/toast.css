@@ -29,11 +29,11 @@
 .ds-toast {
   --ds-toast-padding: var(--ds-space-4);
   --ds-toast-radius: var(--ds-radius-lg);
-  --ds-toast-background: hsl(var(--popover));
-  --ds-toast-foreground: hsl(var(--popover-foreground));
-  --ds-toast-border-color: hsl(var(--border));
-  --ds-toast-muted-foreground: hsl(var(--muted-foreground));
-  --ds-toast-hover-background: hsl(var(--accent));
+  --ds-toast-background: var(--ds-color-opaque);
+  --ds-toast-foreground: var(--ds-color-text);
+  --ds-toast-border-color: var(--ds-color-line);
+  --ds-toast-muted-foreground: var(--ds-color-accent);
+  --ds-toast-hover-background: var(--ds-color-bg-hover);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
@@ -53,13 +53,6 @@
 .ds-toast:where(:focus-visible) {
   outline: var(--ds-focus-outline);
   outline-offset: var(--ds-focus-ring-offset);
-}
-.ds-toast:where(.ds-toast--destructive) {
-  --ds-toast-background: var(--ds-color-bg);
-  --ds-toast-foreground: var(--ds-color-text);
-  --ds-toast-border-color: var(--ds-color-line);
-  --ds-toast-muted-foreground: var(--ds-color-text);
-  --ds-toast-hover-background: var(--ds-color-bg-hover);
 }
 /* Enter and exit: one animation per state (Radix Presence unmounts on animationend) */
 .ds-toast:where([data-state='open']) {

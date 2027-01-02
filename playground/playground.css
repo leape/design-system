@@ -4,8 +4,8 @@
  */
 body {
   margin: 0;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background: var(--ds-color-bg);
+  color: var(--ds-color-text);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-base);
   line-height: var(--ds-leading-normal);
@@ -18,7 +18,7 @@ body {
   justify-content: space-between;
   gap: var(--ds-space-4);
   padding: var(--ds-space-4) var(--ds-space-6);
-  border-bottom: var(--ds-border-width) solid hsl(var(--border));
+  border-bottom: var(--ds-border-width) solid var(--ds-color-line);
 }
 
 .pg-title {
@@ -49,7 +49,7 @@ body {
 
 .pg-note {
   margin: 0;
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-sm);
 }
 
@@ -66,7 +66,7 @@ body {
 
 .pg-nav {
   padding: var(--ds-space-4) var(--ds-space-6);
-  border-right: var(--ds-border-width) solid hsl(var(--border));
+  border-right: var(--ds-border-width) solid var(--ds-color-line);
   font-size: var(--ds-text-sm);
 }
 
@@ -98,17 +98,17 @@ body {
 }
 
 .pg-nav a {
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   text-decoration: none;
 }
 
 .pg-nav a:hover {
-  color: hsl(var(--foreground));
+  color: var(--ds-color-text);
   text-decoration: underline;
 }
 
 .pg-nav a[aria-current='page'] {
-  color: hsl(var(--foreground));
+  color: var(--ds-color-text);
   font-weight: var(--ds-weight-semibold);
 }
 
@@ -144,7 +144,7 @@ body {
 
 .pg-demo-title {
   margin: 0;
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-medium);
 }
@@ -154,7 +154,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
   overflow: hidden;
-  border: var(--ds-border-width) solid hsl(var(--border));
+  border: var(--ds-border-width) solid var(--ds-color-line);
   border-radius: var(--ds-radius-lg);
 }
 
@@ -170,7 +170,7 @@ body {
   align-content: start;
   gap: var(--ds-space-4);
   padding: var(--ds-space-4);
-  border-inline-start: var(--ds-border-width) solid hsl(var(--border));
+  border-inline-start: var(--ds-border-width) solid var(--ds-color-line);
 }
 
 .pg-config-field {
@@ -216,7 +216,7 @@ body {
   }
 
   .pg-config-controls {
-    border-block-start: var(--ds-border-width) solid hsl(var(--border));
+    border-block-start: var(--ds-border-width) solid var(--ds-color-line);
     border-inline-start: 0;
   }
 }
@@ -236,12 +236,12 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: var(--ds-border-width) solid hsl(var(--border));
+  border: var(--ds-border-width) solid var(--ds-color-line);
   border-radius: var(--ds-radius-lg);
 }
 
 .pg-example:has([aria-controls]) {
-  border-color: hsl(var(--input));
+  border-color: var(--ds-color-icon);
 }
 
 .pg-example-stage {
@@ -265,8 +265,8 @@ body {
   align-items: center;
   padding: var(--ds-space-1);
   padding-inline-start: var(--ds-space-3);
-  border-top: var(--ds-border-width) solid hsl(var(--border));
-  color: hsl(var(--muted-foreground));
+  border-top: var(--ds-border-width) solid var(--ds-color-line);
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-sm);
 }
 
@@ -281,7 +281,7 @@ body {
 }
 
 .pg-example-action[aria-expanded='true'] {
-  background: hsl(var(--accent));
+  background: var(--ds-color-raised);
 }
 
 .pg-panel {
@@ -317,7 +317,7 @@ body {
 .pg-docs {
   min-width: 0;
   padding-top: var(--ds-space-6);
-  border-top: var(--ds-border-width) solid hsl(var(--border));
+  border-top: var(--ds-border-width) solid var(--ds-color-line);
 }
 
 .pg-docs :is(h3, h4, h5) {
@@ -344,7 +344,7 @@ body {
 .pg-docs :not(pre) > code {
   padding: 0 var(--ds-space-1);
   border-radius: var(--ds-radius-sm);
-  background: hsl(var(--muted));
+  background: var(--ds-color-raised);
   font-size: 0.9em;
 }
 
@@ -361,7 +361,7 @@ body {
 
 .pg-scroll :is(th, td) {
   padding: var(--ds-space-2) var(--ds-space-3);
-  border-bottom: var(--ds-border-width) solid hsl(var(--border));
+  border-bottom: var(--ds-border-width) solid var(--ds-color-line);
   text-align: start;
   vertical-align: top;
 }
@@ -391,12 +391,12 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: var(--ds-border-width) solid hsl(var(--border));
+  border: var(--ds-border-width) solid var(--ds-color-line);
   border-radius: var(--ds-radius-lg);
 }
 
 .pg-tile:hover {
-  border-color: hsl(var(--input));
+  border-color: var(--ds-color-icon);
 }
 
 .pg-tile:has(:focus-visible) {
@@ -418,7 +418,7 @@ body {
 
 .pg-tile-text {
   padding: var(--ds-space-4);
-  border-top: var(--ds-border-width) solid hsl(var(--border));
+  border-top: var(--ds-border-width) solid var(--ds-color-line);
 }
 
 .pg-tile-text h3 {
@@ -447,9 +447,9 @@ body {
 
 .pg-tile-hidden {
   padding: var(--ds-space-2) var(--ds-space-3);
-  border: var(--ds-border-width) dashed hsl(var(--input));
+  border: var(--ds-border-width) dashed var(--ds-color-icon);
   border-radius: var(--ds-radius-md);
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-sm);
 }
 
@@ -495,7 +495,7 @@ body {
   gap: var(--ds-space-1);
 }
 .pg-text-role > code {
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-xs);
 }
 .pg-demo [class*='ds-text-'] {
@@ -539,20 +539,23 @@ body {
 .pg-device {
   width: min(100%, 24rem);
   overflow: hidden;
-  border: var(--ds-border-width) solid hsl(var(--border));
+  border: var(--ds-border-width) solid var(--ds-color-line);
   border-radius: var(--ds-radius-lg);
 }
 
 .pg-device-screen {
   min-height: 6rem;
   padding: var(--ds-space-4);
-  color: hsl(var(--muted-foreground));
+  color: var(--ds-color-accent);
   font-size: var(--ds-text-sm);
 }
 
 /* A box that takes its colours from data-ds-color and data-ds-material */
 .pg-tone-surface {
   display: grid;
+  /* Wide content wraps instead of widening the box */
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
   gap: var(--ds-space-2);
   padding: var(--ds-space-3) var(--ds-space-4);
   border: var(--ds-border-width) solid var(--ds-color-line);

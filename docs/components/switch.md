@@ -19,9 +19,10 @@ Turns a setting on or off immediately (Radix Switch).
 Usage tokens on `.ds-switch`: `--ds-switch-width`, `--ds-switch-height`, `--ds-switch-padding`,
 `--ds-switch-thumb-size`, `--ds-switch-track`.
 
-## Accent interface
+## Colours
 
-None. On uses `--primary`, off uses `--input`.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. On is
+filled with `--ds-color-strong`, like a selected Chip, off is only a line.
 
 ## Accessibility
 

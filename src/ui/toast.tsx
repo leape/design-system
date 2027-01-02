@@ -1,6 +1,7 @@
 import * as ToastPrimitive from '@radix-ui/react-toast';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
+import { layer } from '../lib/layer.js';
 import { Button, type ButtonBaseProps, type ButtonLook } from './button.js';
 import { Icon } from './icon.js';
 import { IconButton, type IconButtonProps } from './icon-button.js';
@@ -53,8 +54,9 @@ export function Toast({ variant = 'default', className, ...props }: ToastProps) 
   return (
     <ToastPrimitive.Root
       className={cx('ds-toast', `ds-toast--${variant}`, className)}
-      data-ds-color={variant === 'destructive' ? 'critical' : 'neutral'}
-      data-ds-material={variant === 'destructive' ? 'origin' : 'filled-1'}
+      {...(variant === 'destructive'
+        ? { 'data-ds-color': 'critical', 'data-ds-material': 'origin' }
+        : layer)}
       {...props}
     />
   );

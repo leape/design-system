@@ -30,6 +30,15 @@ describe('Card', () => {
     expect(screen.getByTestId('footer')).toHaveClass('ds-card-footer');
   });
 
+  it('is outlined in the colour of the area, unless told otherwise', () => {
+    const { rerender } = render(<Card data-testid="card" />);
+    expect(screen.getByTestId('card')).toHaveAttribute('data-ds-material', 'outlined');
+    expect(screen.getByTestId('card')).not.toHaveAttribute('data-ds-color');
+    rerender(<Card data-testid="card" color="turquoise" material="filled-2" />);
+    expect(screen.getByTestId('card')).toHaveAttribute('data-ds-material', 'filled-2');
+    expect(screen.getByTestId('card')).toHaveAttribute('data-ds-color', 'turquoise');
+  });
+
   it('forwards the ref', () => {
     const ref = createRef<HTMLDivElement>();
     render(<Card ref={ref}>Ref</Card>);

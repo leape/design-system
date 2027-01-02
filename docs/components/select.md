@@ -51,9 +51,10 @@ In Astro, `<Icon name="chevronDown" className="ds-select-icon" />` from `@leape/
 renders the SVG at build time. A placeholder is
 `<option value="" disabled hidden selected data-placeholder>`.
 
-## Accent interface
+## Colours
 
-None.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. The
+list of options has the same surface as the field.
 
 ## Accessibility
 

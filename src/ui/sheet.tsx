@@ -1,6 +1,7 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
+import { layer } from '../lib/layer.js';
 import { ModalOverlay, ModalRoot, type ModalRootProps } from '../lib/modal.js';
 
 export type SheetSide = 'bottom';
@@ -38,6 +39,7 @@ export function SheetContent({
     <DialogPrimitive.Portal>
       <ModalOverlay />
       <DialogPrimitive.Content
+        {...layer}
         className={cx('ds-sheet', `ds-sheet--${side}`, className)}
         {...props}
       >

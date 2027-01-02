@@ -13,6 +13,14 @@ const COLORS = Object.keys(defaultTheme.colors);
 const SURFACES = Object.keys(surfaces);
 const OVERLAYS = Object.keys(overlays);
 
+const critical = colorScale(defaultTheme.colors[defaultTheme.roles.critical]!).steps;
+
+/** A step of a default colour, as the browser reports it */
+function rgbOf(color: string, step: number): string {
+  const hex = colorScale(defaultTheme.colors[color]!).steps[step]!;
+  return `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+}
+
 /** The colours a surface must have, straight from the calculation */
 const expected = Object.fromEntries(
   Object.entries(defaultTheme.colors).flatMap(([color, input]) => {
@@ -30,6 +38,11 @@ const expected = Object.fromEntries(
         vibrant: scale.vibrant.base,
         vibrantHover: scale.vibrant.hover,
         vibrantHover2: scale.vibrant.hover2,
+        edge: scale.edge[theme],
+        ground: base,
+        critical3: critical[3]!,
+        critical6: critical[6]!,
+        critical8: critical[8]!,
         black: '#000000',
         white: '#ffffff',
       };
@@ -50,6 +63,9 @@ const expected = Object.fromEntries(
           s.raisedHover,
           s.onRaised,
           s.icon,
+          s.critical,
+          s.strongLine,
+          s.opaque,
         ].map((pair) => hex(pair[index]!)),
       ]);
     });
@@ -74,6 +90,9 @@ test('colour and material are inherited separately', async ({ page }) => {
         'raised-hover',
         'on-raised',
         'icon',
+        'critical',
+        'strong-line',
+        'opaque',
         'line',
       ];
       const errors: string[] = [];
@@ -225,4 +244,44 @@ test('the CSS of a product changes its colours and leaves the others alone', asy
     primary: '#0a6e8a',
     ocean: '#0a6e8a',
   });
+});
+
+test('layers keep their own colours, whatever area the page is', async ({ page }) => {
+  for (const [hash, trigger, layer] of [
+    ['dialog', 'Open dialog', '.ds-dialog'],
+    ['sheet', 'Open sheet', '.ds-sheet'],
+    ['popover', 'Native bottom', '#native-popover-bottom'],
+  ] as const) {
+    await page.goto(`/#${hash}`);
+    await page.evaluate(() => {
+      document.documentElement.dataset.dsColor = 'blue';
+      document.documentElement.dataset.dsMaterial = 'origin';
+    });
+    await page.getByRole('button', { name: trigger, exact: true }).click();
+    const element = page.locator(layer);
+    await expect(element).toBeVisible();
+    // gray, filled-1
+    await expect(element, hash).toHaveCSS('background-color', rgbOf('gray', 14));
+    await expect(element, hash).toHaveCSS('color', rgbOf('gray', 1));
+  }
+});
+
+test('the focus ring and errors can be seen in every area', async ({ page }) => {
+  await page.goto('/#colors');
+  for (const [area, ring, error] of [
+    ['turquoise, filled-2', rgbOf('turquoise', 1), rgbOf('red', 6)],
+    ['violet, inverted', rgbOf('violet', 14), rgbOf('red', 8)],
+    ['yellow, vibrant', 'rgb(0, 0, 0)', rgbOf('red', 3)],
+    ['blue, origin', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)'],
+  ] as const) {
+    const box = page
+      .locator('.pg-tone-surface')
+      .filter({ has: page.getByText(area, { exact: true }) })
+      .filter({ has: page.getByLabel('Email') });
+    const email = box.getByLabel('Email');
+    await expect(email, area).toHaveCSS('border-top-color', error);
+    await email.focus();
+    await expect(email, area).toHaveCSS('outline-color', ring);
+    await expect(email, area).toHaveCSS('outline-style', 'solid');
+  }
 });

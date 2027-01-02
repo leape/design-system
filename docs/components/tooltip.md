@@ -61,7 +61,15 @@ over the anchor (after the delay) and at once when the trigger has keyboard focu
   >
     …
   </button>
-  <span class="ds-tooltip" role="tooltip" id="copy-tip" data-side="top">Copies the address</span>
+  <span
+    class="ds-tooltip"
+    data-ds-color="neutral"
+    data-ds-material="filled-1"
+    role="tooltip"
+    id="copy-tip"
+    data-side="top"
+    >Copies the address</span
+  >
 </span>
 ```
 
@@ -93,9 +101,10 @@ dismissableTooltips();
 Usage tokens on `.ds-tooltip-anchor`: `--ds-tooltip-offset` (distance to the trigger),
 `--ds-tooltip-delay` (set by `data-delay`).
 
-## Accent interface
+## Colours
 
-None. The surface uses `--popover` / `--popover-foreground` with a `--border` line.
+Always `neutral` and `filled-1`, whatever area opened it, so its content can be read everywhere. Components inside take
+these colours. Markup without React sets `data-ds-color` and `data-ds-material` itself.
 
 ## Accessibility
 

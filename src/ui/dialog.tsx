@@ -1,6 +1,7 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
+import { layer } from '../lib/layer.js';
 import { ModalOverlay, ModalRoot, type ModalRootProps } from '../lib/modal.js';
 
 export type DialogProps = ModalRootProps;
@@ -27,7 +28,7 @@ export function DialogContent({ className, children, ...props }: DialogContentPr
   return (
     <DialogPrimitive.Portal>
       <ModalOverlay />
-      <DialogPrimitive.Content className={cx('ds-dialog', className)} {...props}>
+      <DialogPrimitive.Content {...layer} className={cx('ds-dialog', className)} {...props}>
         {children}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>

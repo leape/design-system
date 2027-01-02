@@ -80,6 +80,8 @@ The browser opens, closes and places the popover. This works without any script:
 </button>
 <div
   class="ds-popover"
+  data-ds-color="neutral"
+  data-ds-material="filled-1"
   id="figure-info"
   popover
   role="dialog"
@@ -125,9 +127,10 @@ Browsers without [CSS anchor positioning](https://developer.mozilla.org/en-US/do
 show the surface in the middle of the viewport, and it opens on click only. Why there are two
 versions: [decision 0005](../decisions/0005-native-popover-without-react.md).
 
-## Accent interface
+## Colours
 
-None. The surface uses `--popover` / `--popover-foreground` with a `--border` line.
+Always `neutral` and `filled-1`, whatever area opened it, so its content can be read everywhere. Components inside take
+these colours. Markup without React sets `data-ds-color` and `data-ds-material` itself.
 
 ## Accessibility
 

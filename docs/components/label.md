@@ -15,9 +15,9 @@ All other `<label>` props and `ref` are passed through.
 
 Usage token on `.ds-label`: `--ds-label-font-size`.
 
-## Accent interface
+## Colours
 
-None.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own.
 
 ## Accessibility
 

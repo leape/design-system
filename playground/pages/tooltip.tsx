@@ -43,7 +43,14 @@ export default function TooltipPage() {
             >
               CSS {side}
             </button>
-            <span className="ds-tooltip" role="tooltip" id={`css-tooltip-${side}`} data-side={side}>
+            <span
+              className="ds-tooltip"
+              data-ds-color="neutral"
+              data-ds-material="filled-1"
+              role="tooltip"
+              id={`css-tooltip-${side}`}
+              data-side={side}
+            >
               CSS tooltip {side}
             </span>
           </span>
@@ -59,6 +66,8 @@ export default function TooltipPage() {
           </button>
           <span
             className="ds-tooltip"
+            data-ds-color="neutral"
+            data-ds-material="filled-1"
             role="tooltip"
             id="css-tooltip-end"
             data-side="top"

@@ -24,9 +24,10 @@ root is `dir="rtl"` (Radix `DirectionProvider`), the indicator sets `--ds-segmen
 Usage tokens on `.ds-segmented-control`: `--ds-segmented-control-height`, `--ds-segmented-control-padding`,
 `--ds-segmented-control-radius`.
 
-## Accent interface
+## Colours
 
-None.
+Takes the colour and material of the area it is in and can be read on every surface. There is no `color` of its own. The track
+is one step away from the surface, like a `filled` Button.
 
 ## Accessibility
 

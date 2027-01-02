@@ -13,9 +13,9 @@ stylesheet: Radix applies the hiding styles through the `style` prop, which work
 
 All other `<span>` props and `ref` are passed through.
 
-## Accent interface
+## Colours
 
-None.
+None, it is not visible.
 
 ## Accessibility
 

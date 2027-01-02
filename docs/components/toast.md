@@ -44,7 +44,7 @@ Usage tokens: on `.ds-toast-viewport` `--ds-toast-viewport-width` (26rem),
 
 ## Colours
 
-`default` uses `--popover`. `destructive` has the colour `critical` and the material `origin`, and its buttons adapt to
+`default` is `neutral` and `filled-1`. `destructive` has the colour `critical` and the material `origin`, and its buttons adapt to
 it, see [Colours](../colors.md). `ToastAction` takes the variants of [Button](button.md#variants), `ToastClose` is always
 `ghost`.
 
