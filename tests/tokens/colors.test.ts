@@ -47,11 +47,12 @@ type Theme = (typeof THEMES)[number];
 /** `surfaceScale` owns the text on `origin`, also when an overlay there has another colour. */
 function hexOf(ref: ColorRef, scale: ColorScale, surfaceScale: ColorScale, theme: Theme): string {
   if (typeof ref === 'number') return scale.steps[ref]!;
-  const { base, hover } = scale.origin[theme];
+  const { base, hover, on: onOrigin } = scale.origin[theme];
   const { on, inverse } = surfaceScale.origin[theme];
   return {
     origin: base,
     originHover: hover,
+    onOrigin,
     on,
     inverse,
     vibrant: scale.vibrant.base,
@@ -87,6 +88,9 @@ function lowest(scales: Map<string, ColorScale>, grounds: Map<string, ColorScale
           note('text', fg(surface.text[index]!), bgHover, where);
           note('text', fg(surface.accent[index]!), bg, where);
           note('text', fg(surface.accentHover[index]!), bgHover, where);
+          note('text', fg(surface.onAccent[index]!), fg(surface.accent[index]!), where);
+          note('text', fg(surface.onStrong[index]!), fg(surface.strong[index]!), where);
+          note('text', fg(surface.onStrong[index]!), fg(surface.strongHover[index]!), where);
           note('icon', fg(surface.icon[index]!), bg, where);
         };
         check(

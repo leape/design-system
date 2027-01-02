@@ -1,60 +1,29 @@
-import { Chip, type ChipAppearance } from '../../src/ui/chip.js';
+import { defaultTheme, overlays, surfaces, type Material } from '../../src/colors.js';
+import { Chip } from '../../src/ui/chip.js';
 
 /**
- * Test fixtures for Property 2 (tests/e2e/accent.spec.ts): Chips of all appearances,
- * pressed and unpressed, untinted and with 12 generated tones. Hidden from navigation.
+ * Test fixtures for Property 2 (tests/e2e/chip-colors.spec.ts): Chips in every colour and
+ * material, pressed and unpressed. Hidden from navigation.
  */
-const tones = Array.from({ length: 12 }, (_, index) => {
-  const light = index % 2 === 0;
-  return {
-    tone: `${index * 30} 70% ${light ? 30 : 60}%`,
-    toneForeground: light ? '0 0% 100%' : '0 0% 0%',
-  };
-});
-
-const variants: Array<{ appearance: ChipAppearance; pressed: boolean }> = [
-  { appearance: 'outline', pressed: false },
-  { appearance: 'outline', pressed: true },
-  { appearance: 'soft', pressed: false },
-  { appearance: 'soft', pressed: true },
-  { appearance: 'solid', pressed: false },
-  { appearance: 'solid', pressed: true },
-];
-
-function Row(props: { tone?: string; toneForeground?: string }) {
-  return (
-    <div className="pg-row">
-      {variants.map(({ appearance, pressed }) => (
-        <Chip
-          key={`${appearance}-${pressed}`}
-          appearance={appearance}
-          defaultPressed={pressed}
-          data-fixture={`${appearance}-${pressed ? 'on' : 'off'}`}
-          {...props}
-        >
-          Chip
-        </Chip>
-      ))}
-    </div>
-  );
-}
+const colors = [undefined, ...Object.keys(defaultTheme.colors)];
+const materials = [...Object.keys(surfaces), ...Object.keys(overlays)] as Material[];
 
 export default function FixturesPage() {
-  return (
-    <>
-      <div data-tone-index="none" data-tone="" data-tone-foreground="">
-        <Row />
-      </div>
-      {tones.map((entry, index) => (
-        <div
-          key={entry.tone}
-          data-tone-index={index}
-          data-tone={entry.tone}
-          data-tone-foreground={entry.toneForeground}
-        >
-          <Row tone={entry.tone} toneForeground={entry.toneForeground} />
-        </div>
-      ))}
-    </>
-  );
+  return colors.map((color) => (
+    <div key={color ?? 'none'} className="pg-row">
+      {materials.flatMap((material) =>
+        [false, true].map((pressed) => (
+          <Chip
+            key={`${material} ${pressed}`}
+            color={color}
+            material={material}
+            defaultPressed={pressed}
+            data-fixture={`${color ?? 'none'} ${material} ${pressed ? 'on' : 'off'}`}
+          >
+            Chip
+          </Chip>
+        )),
+      )}
+    </div>
+  ));
 }

@@ -550,10 +550,6 @@ body {
   font-size: var(--ds-text-sm);
 }
 
-/*
- * Accent demo: product-side colours. A product defines its own palette and hands it to
- * DS components only through --ds-tone / --ds-tone-foreground (or the tone prop).
- */
 /* A box that takes its colours from data-ds-color and data-ds-material */
 .pg-tone-surface {
   display: grid;
@@ -571,27 +567,4 @@ body {
 
 .pg-tone-accent {
   color: var(--ds-color-accent);
-}
-
-.pg-product-tones {
-  --product-sleep: 222 62% 36%;
-  --product-mood: 262 48% 42%;
-  --product-move: 178 70% 24%;
-  --product-food: 196 80% 28%;
-  --product-on-tone: 0 0% 100%;
-}
-
-.pg-tone-sleep {
-  --ds-tone: var(--product-sleep);
-  --ds-tone-foreground: var(--product-on-tone);
-}
-
-.pg-tone-mood {
-  --ds-tone: var(--product-mood);
-  --ds-tone-foreground: var(--product-on-tone);
-}
-
-.pg-tone-move {
-  --ds-tone: var(--product-move);
-  --ds-tone-foreground: var(--product-on-tone);
 }

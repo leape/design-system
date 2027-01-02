@@ -22,6 +22,7 @@ const expected = Object.fromEntries(
       const named = {
         origin: base,
         originHover: hover,
+        onOrigin: on,
         on,
         inverse,
         vibrant: scale.vibrant.base,
@@ -32,7 +33,18 @@ const expected = Object.fromEntries(
       const hex = (ref: ColorRef) => (typeof ref === 'number' ? scale.steps[ref]! : named[ref]);
       return Object.entries(surfaces).map(([name, s]) => [
         `${theme} ${color} ${name}`,
-        [s.bg, s.bgHover, s.text, s.accent, s.accentHover, s.icon].map((pair) => hex(pair[index]!)),
+        [
+          s.bg,
+          s.bgHover,
+          s.text,
+          s.accent,
+          s.accentHover,
+          s.onAccent,
+          s.strong,
+          s.strongHover,
+          s.onStrong,
+          s.icon,
+        ].map((pair) => hex(pair[index]!)),
       ]);
     });
   }),
@@ -42,7 +54,19 @@ test('colour and material are inherited separately', async ({ page }) => {
   await page.goto('/#colors');
   const result = await page.evaluate(
     ({ colors, surfaces, overlays, expected }) => {
-      const tokens = ['bg', 'bg-hover', 'text', 'accent', 'accent-hover', 'icon', 'line'];
+      const tokens = [
+        'bg',
+        'bg-hover',
+        'text',
+        'accent',
+        'accent-hover',
+        'on-accent',
+        'strong',
+        'strong-hover',
+        'on-strong',
+        'icon',
+        'line',
+      ];
       const errors: string[] = [];
       let checked = 0;
       const add = (parent: Element, color?: string, material?: string) => {

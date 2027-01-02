@@ -1,40 +1,35 @@
 import type { ComponentPropsWithRef } from 'react';
+import type { ColorName, Material } from '../colors.js';
 import { cx } from '../lib/cx.js';
-import { toneStyle } from '../lib/tone.js';
 
-export type BadgeAppearance = 'outline' | 'soft' | 'solid';
 export type BadgeSize = 'xs' | 'sm' | 'md';
 
-export type BadgeProps = ComponentPropsWithRef<'span'> & {
-  /** `outline`: border. `soft`: tinted surface. `solid`: filled. Default `soft`. */
-  appearance?: BadgeAppearance | undefined;
+export type BadgeProps = Omit<ComponentPropsWithRef<'span'>, 'color'> & {
+  /** Role or colour, e.g. `primary` or `turquoise`. Without it, the colour of the surroundings. */
+  color?: ColorName | undefined;
+  /** Surface, see docs/colors.md. Default `outlined`. */
+  material?: Material | undefined;
   /** Height on the shared scale. Default `xs`. */
   size?: BadgeSize | undefined;
   /** Number in a circle at the start; without children the badge is only the circle. */
   number?: number | string | undefined;
-  /** Accent colour as HSL channels (`"200 80% 40%"`); sets `--ds-tone` only. */
-  tone?: string | undefined;
-  /** Text colour on the accent surface as HSL channels; sets `--ds-tone-foreground` only. */
-  toneForeground?: string | undefined;
 };
 
 /** Static label, only read. For something to press, use Chip. */
 export function Badge({
-  appearance = 'soft',
+  color,
+  material = 'outlined',
   size = 'xs',
   number,
-  tone,
-  toneForeground,
   className,
-  style,
   children,
   ...props
 }: BadgeProps) {
-  const accent = toneStyle(tone, toneForeground);
   return (
     <span
-      className={cx('ds-badge', `ds-badge--${appearance}`, `ds-badge--${size}`, className)}
-      style={accent ? { ...style, ...accent } : style}
+      className={cx('ds-badge', `ds-badge--${size}`, className)}
+      data-ds-color={color}
+      data-ds-material={material}
       {...props}
     >
       {number !== undefined && <span className="ds-badge-number">{number}</span>}

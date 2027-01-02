@@ -1,4 +1,7 @@
-import { Demo } from '../layout.js';
+import { Badge } from '../../src/ui/badge.js';
+import { Chip } from '../../src/ui/chip.js';
+import { Link } from '../../src/ui/link.js';
+import { Comparison, Demo } from '../layout.js';
 
 const ROLES = ['neutral', 'primary', 'info', 'success', 'warning', 'critical'];
 const MATERIALS = [
@@ -10,6 +13,14 @@ const MATERIALS = [
   'outlined',
   'semi-transparent',
   'transparent',
+];
+
+const AREAS = [
+  ['neutral', 'filled-1'],
+  ['turquoise', 'filled-2'],
+  ['yellow', 'vibrant'],
+  ['violet', 'inverted'],
+  ['blue', 'origin'],
 ];
 
 /** Colour tokens (docs/colors.md). `.pg-tone-surface` in playground.css reads them. */
@@ -61,11 +72,35 @@ export default function ColorsPage() {
             </div>
           </div>
         </div>
-        <p className="pg-note">
-          The box reads --ds-color-bg, --ds-color-text and --ds-color-line. The design system
-          components do not use these tokens yet.
-        </p>
+        <p className="pg-note">The box reads --ds-color-bg, --ds-color-text and --ds-color-line.</p>
       </Demo>
+      <Comparison title="Components in an area">
+        {AREAS.map(([color, material]) => (
+          <div
+            key={`${color} ${material}`}
+            className="pg-tone-surface"
+            data-ds-color={color}
+            data-ds-material={material}
+          >
+            <p>
+              {color}, {material}: <Link href="#link">a link</Link> and{' '}
+              <Link href="#link" color="primary">
+                one in primary
+              </Link>
+            </p>
+            <div className="pg-row">
+              <Badge number={1}>Badge</Badge>
+              <Badge material="semi-transparent" number={1}>
+                Tinted
+              </Badge>
+              <Chip defaultPressed={false}>Chip</Chip>
+              <Chip check defaultPressed>
+                Selected
+              </Chip>
+            </div>
+          </div>
+        ))}
+      </Comparison>
     </>
   );
 }

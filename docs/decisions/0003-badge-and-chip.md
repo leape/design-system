@@ -17,10 +17,11 @@ The function decides which component is used, not the look:
 - **Chip** replaces Pill and is pressed. It is selectable with `pressed`, `defaultPressed` or `onPressedChange`, and a
   plain button without them.
 
-Both have the same looks: `outline`, `soft` and `solid`. The design system does not prescribe which look stands for what.
+Both can have every material ([0007](0007-colours-by-role-and-material.md)) and are `outlined` by default. The design
+system does not prescribe which material stands for what.
 
 ## Consequences
 
-- Products set their own rules for the looks. Badge and Chip are easier to tell apart if they do not share one.
+- Products set their own rules for the materials. Badge and Chip are easier to tell apart if they do not share one.
 - A Chip for an action has no `aria-pressed`, so it is not announced as a toggle.
-- The change is breaking: the Pill names are gone and `filled` is now `solid`. See the [changelog](../../CHANGELOG.md).
+- The change is breaking: the Pill names are gone. See the [changelog](../../CHANGELOG.md).

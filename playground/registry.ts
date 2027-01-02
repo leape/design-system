@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react';
-import AccentPage from './pages/accent.js';
 import BadgePage from './pages/badge.js';
 import ButtonPage from './pages/button.js';
 import CardPage from './pages/card.js';
@@ -90,6 +89,5 @@ export const pages: PlaygroundPage[] = [
   { id: 'popover', title: 'Popover', group: 'Overlays', Component: PopoverPage },
   { id: 'tooltip', title: 'Tooltip', group: 'Overlays', Component: TooltipPage },
   { id: 'colors', title: 'Colours', group: 'Theming', Component: ColorsPage },
-  { id: 'accent', title: 'Accent (product example)', group: 'Theming', Component: AccentPage },
   { id: 'fixtures', title: 'Fixtures', Component: FixturesPage, hidden: true },
 ];

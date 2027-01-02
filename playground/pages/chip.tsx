@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import type { Material } from '../../src/colors.js';
 import { Plus } from '../../src/icons.js';
-import { Chip, type ChipAppearance, type ChipSize } from '../../src/ui/chip.js';
+import { Chip, type ChipSize } from '../../src/ui/chip.js';
 import { Icon } from '../../src/ui/icon.js';
 import { Comparison, Demo } from '../layout.js';
 
-const appearances: ChipAppearance[] = ['outline', 'soft', 'solid'];
+const materials: Material[] = ['outlined', 'semi-transparent', 'filled-2', 'origin'];
+const colors = ['neutral', 'primary', 'turquoise'];
 const sizes: ChipSize[] = ['xs', 'sm', 'md'];
 const feelings = [
   'Calm',
@@ -25,20 +27,35 @@ export default function ChipPage() {
   const [count, setCount] = useState(0);
   return (
     <>
-      <Comparison title="All looks in every state">
-        {appearances.map((appearance) => (
-          <div key={appearance} className="pg-row">
-            <Chip appearance={appearance} defaultPressed={false}>
-              {appearance}
+      <Comparison title="Materials in every state">
+        {materials.map((material) => (
+          <div key={material} className="pg-row">
+            <Chip material={material} defaultPressed={false}>
+              {material}
             </Chip>
-            <Chip appearance={appearance} defaultPressed>
+            <Chip material={material} defaultPressed>
               Selected
             </Chip>
-            <Chip appearance={appearance} defaultPressed={false} disabled>
+            <Chip material={material} defaultPressed={false} disabled>
               Disabled
             </Chip>
-            <Chip appearance={appearance} defaultPressed disabled>
+            <Chip material={material} defaultPressed disabled>
               Selected, disabled
+            </Chip>
+          </div>
+        ))}
+      </Comparison>
+      <Comparison title="In colours">
+        {colors.map((color) => (
+          <div key={color} className="pg-row">
+            <Chip color={color} defaultPressed={false}>
+              {color}
+            </Chip>
+            <Chip color={color} material="semi-transparent" defaultPressed={false}>
+              semi-transparent
+            </Chip>
+            <Chip color={color} defaultPressed>
+              Selected
             </Chip>
           </div>
         ))}

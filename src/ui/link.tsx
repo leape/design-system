@@ -1,20 +1,20 @@
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import type { ComponentPropsWithRef } from 'react';
+import type { ColorName } from '../colors.js';
 import { isExternal } from '../dom/link.js';
 import { cx } from '../lib/cx.js';
 import { devError } from '../lib/dev.js';
-import { toneStyle } from '../lib/tone.js';
 import { Icon } from './icon.js';
 
-export type LinkProps = ComponentPropsWithRef<'a'> & {
+export type LinkProps = Omit<ComponentPropsWithRef<'a'>, 'color'> & {
   /** Origin of the product (`"https://example.com"`); absolute URLs on this host stay in the same tab. */
   ownOrigin?: string | undefined;
   /** Screen reader hint for links that open a new tab, in the page language (`"opens in a new tab"`). */
   newTabLabel?: string | undefined;
   /** Arrow after the text: right for internal, up-right for external targets. Default `false`. */
   icon?: boolean | undefined;
-  /** Underline colour on hover as HSL channels (`"200 80% 40%"`); sets `--ds-tone` only. */
-  tone?: string | undefined;
+  /** Role or colour, e.g. `primary`. Without it, the link has the colour of the text around it. */
+  color?: ColorName | undefined;
   /** Render the single child element (e.g. a router link) with link styles instead of an `<a>`. */
   asChild?: boolean | undefined;
 };
@@ -27,13 +27,12 @@ export function Link({
   ownOrigin,
   newTabLabel,
   icon = false,
-  tone,
+  color,
   asChild = false,
   href,
   target,
   rel,
   className,
-  style,
   children,
   ...props
 }: LinkProps) {
@@ -44,7 +43,6 @@ export function Link({
     devError('Link: a link that opens a new tab needs `newTabLabel` for screen readers.');
   }
 
-  const accent = toneStyle(tone);
   const Comp = asChild ? Slot : 'a';
   return (
     <Comp
@@ -53,7 +51,8 @@ export function Link({
       {...(resolvedTarget !== undefined && { target: resolvedTarget })}
       {...(newTab ? { rel: cx('noopener noreferrer', rel) } : rel !== undefined && { rel })}
       className={cx('ds-link', className)}
-      style={accent ? { ...style, ...accent } : style}
+      // A link has no surface. `transparent` keeps the one around it, so the colour can be read there
+      {...(color !== undefined && { 'data-ds-color': color, 'data-ds-material': 'transparent' })}
       {...props}
     >
       <Slottable>{children}</Slottable>

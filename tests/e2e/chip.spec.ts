@@ -3,12 +3,12 @@ import { expect, test } from '@playwright/test';
 test('a selected chip stays recognisable in forced colours', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('/#chip');
-  const row = page.locator('.pg-row', { has: page.getByRole('button', { name: 'outline' }) });
+  const row = page.locator('.pg-row', { has: page.getByRole('button', { name: 'outlined' }) });
   const background = (name: string) =>
     row
       .getByRole('button', { name, exact: true })
       .evaluate((element) => getComputedStyle(element).backgroundColor);
-  expect(await background('Selected')).not.toBe(await background('outline'));
+  expect(await background('Selected')).not.toBe(await background('outlined'));
 });
 
 test('a chip for an action triggers it on every press', async ({ page }) => {
@@ -51,25 +51,34 @@ test('a link looks exactly like a button chip', async ({ page }) => {
         s.borderRadius,
       ].concat(s.textDecorationLine);
     });
-  expect(await look('Link styled as chip', 'link')).toEqual(await look('outline', 'button'));
+  expect(await look('Link styled as chip', 'link')).toEqual(await look('outlined', 'button'));
 });
 
-test('text is regular, only a selected solid chip is heavier, all through one token', async ({
-  page,
-}) => {
+test('the weight is regular in every state and set through one token', async ({ page }) => {
   await page.goto('/#chip');
-  const rows = page.locator('.pg-demo').filter({ hasText: 'All looks in every state' });
   const weights = () =>
-    rows
-      .locator('.pg-row')
-      .evaluateAll((all) =>
-        all.map((row) =>
-          [...row.querySelectorAll('.ds-chip')].map((chip) => getComputedStyle(chip).fontWeight),
-        ),
-      );
-  const regular = ['400', '400', '400', '400'];
-  expect(await weights()).toEqual([regular, regular, ['400', '600', '400', '600']]);
-
+    page
+      .locator('.pg-demo')
+      .filter({ hasText: 'Materials in every state' })
+      .locator('.ds-chip')
+      .evaluateAll((all) => all.map((chip) => getComputedStyle(chip).fontWeight));
+  expect(await weights()).toEqual(Array(16).fill('400'));
   await page.addStyleTag({ content: '.ds-chip { --ds-chip-font-weight: 500 }' });
-  expect((await weights()).flat()).toEqual(Array(12).fill('500'));
+  expect(await weights()).toEqual(Array(16).fill('500'));
+});
+
+test('the text of a tinted chip gets darker with its background', async ({ page }) => {
+  await page.goto('/#chip');
+  const chip = page
+    .locator('.pg-row', { has: page.getByRole('button', { name: 'turquoise' }) })
+    .getByRole('button', { name: 'semi-transparent' });
+  const colors = () =>
+    chip.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.color, style.backgroundColor];
+    });
+  const before = await colors();
+  await chip.hover();
+  await expect.poll(async () => (await colors())[0]).not.toBe(before[0]);
+  await expect.poll(async () => (await colors())[1]).not.toBe(before[1]);
 });

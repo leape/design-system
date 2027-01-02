@@ -384,6 +384,38 @@
     var(--ds-on-inverted, light-dark(var(--ds-color-10), var(--ds-color-4)))
     var(--ds-on-vibrant, var(--ds-color-1))
     var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
+  --ds-color-on-accent: var(--ds-on-filled-1, light-dark(var(--ds-color-14), var(--ds-color-0)))
+    var(--ds-on-filled-2, light-dark(var(--ds-color-14), var(--ds-color-0)))
+    var(--ds-on-inverted, light-dark(var(--ds-color-0), var(--ds-color-14)))
+    var(--ds-on-vibrant, var(--ds-color-14))
+    var(--ds-on-origin, light-dark(var(--ds-surface-inverse), var(--ds-surface-inverse-dark)));
+  --ds-color-strong: var(
+      --ds-on-filled-1,
+      light-dark(var(--ds-color-origin), var(--ds-color-origin-dark))
+    )
+    var(--ds-on-filled-2, light-dark(var(--ds-color-origin), var(--ds-color-origin-dark)))
+    var(--ds-on-inverted, light-dark(var(--ds-color-8), var(--ds-color-6)))
+    var(--ds-on-vibrant, var(--ds-color-3))
+    var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
+  --ds-color-strong-hover: var(
+      --ds-on-filled-1,
+      light-dark(var(--ds-color-origin-hover), var(--ds-color-origin-hover-dark))
+    )
+    var(
+      --ds-on-filled-2,
+      light-dark(var(--ds-color-origin-hover), var(--ds-color-origin-hover-dark))
+    )
+    var(--ds-on-inverted, light-dark(var(--ds-color-10), var(--ds-color-4)))
+    var(--ds-on-vibrant, var(--ds-color-1))
+    var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
+  --ds-color-on-strong: var(
+      --ds-on-filled-1,
+      light-dark(var(--ds-color-on-origin), var(--ds-color-on-origin-dark))
+    )
+    var(--ds-on-filled-2, light-dark(var(--ds-color-on-origin), var(--ds-color-on-origin-dark)))
+    var(--ds-on-inverted, light-dark(var(--ds-color-0), var(--ds-color-14)))
+    var(--ds-on-vibrant, var(--ds-color-14))
+    var(--ds-on-origin, light-dark(var(--ds-surface-inverse), var(--ds-surface-inverse-dark)));
   --ds-color-icon: var(--ds-on-filled-1, var(--ds-color-7)) var(--ds-on-filled-2, var(--ds-color-7))
     var(--ds-on-inverted, var(--ds-color-7)) var(--ds-on-vibrant, var(--ds-color-3))
     var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
@@ -396,17 +428,17 @@
       --ds-on-filled-1,
       light-dark(
         color-mix(in srgb, var(--ds-color-1) 16%, transparent),
-        color-mix(in srgb, var(--ds-color-13) 16%, transparent)
+        color-mix(in srgb, var(--ds-color-13) 24%, transparent)
       )
     )
     var(
       --ds-on-filled-2,
       light-dark(
         color-mix(in srgb, var(--ds-color-1) 16%, transparent),
-        color-mix(in srgb, var(--ds-color-13) 16%, transparent)
+        color-mix(in srgb, var(--ds-color-13) 24%, transparent)
       )
     )
-    var(--ds-on-inverted, light-dark(var(--ds-color-3), var(--ds-color-11)))
+    var(--ds-on-inverted, light-dark(var(--ds-color-4), var(--ds-color-11)))
     var(--ds-on-vibrant, var(--ds-color-6))
     var(
       --ds-on-origin,

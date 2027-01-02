@@ -15,6 +15,7 @@ import { Switch } from '../src/ui/switch.js';
 import { TabBar } from '../src/ui/tab-bar.js';
 import { Textarea } from '../src/ui/textarea.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../src/ui/tooltip.js';
+import { defaultTheme, overlays, roleNames, surfaces } from '../src/colors.js';
 import type { IconComponent } from '../src/ui/icon.js';
 import type { Item, JsxNode } from './jsx-code.js';
 
@@ -51,16 +52,16 @@ export function initialValues(config: Config): Values {
 const unless = (value: string | boolean | undefined, standard: string) =>
   value === standard ? undefined : value;
 
-/** Example product colours (HSL channels) for the accent interface. */
-const TONES: Record<string, string | undefined> = {
-  violet: '262 72% 52%',
-  blue: '222 62% 36%',
-  green: '178 70% 24%',
-};
-const tone = {
+const color = {
   type: 'choice',
-  label: 'tone',
-  options: ['neutral', ...Object.keys(TONES)],
+  label: 'color',
+  options: ['none', ...roleNames, ...Object.keys(defaultTheme.colors)],
+} as const;
+const material = {
+  type: 'choice',
+  label: 'material',
+  options: [...Object.keys(surfaces), ...Object.keys(overlays)],
+  initial: 'outlined',
 } as const;
 
 const icon = (value: IconComponent, name: string): JsxNode => ({
@@ -120,10 +121,10 @@ export const configs: Record<string, Config> = {
     controls: {
       target: { type: 'choice', label: 'Target', options: ['internal', 'external'] },
       icon: { type: 'switch', label: 'icon' },
-      tone,
+      color,
       text: { type: 'text', label: 'Text', initial: 'Read more' },
     },
-    build: ({ target, icon, tone, text }) => ({
+    build: ({ target, icon, color, text }) => ({
       component: Link,
       name: 'Link',
       from: 'ui/link',
@@ -131,7 +132,7 @@ export const configs: Record<string, Config> = {
         href: target === 'external' ? EXTERNAL : '/work',
         newTabLabel: target === 'external' ? 'opens in a new tab' : undefined,
         icon,
-        tone: TONES[String(tone)],
+        color: unless(color, 'none'),
       },
       children: [String(text)],
     }),
@@ -157,26 +158,20 @@ export const configs: Record<string, Config> = {
   },
   badge: {
     controls: {
-      appearance: {
-        type: 'choice',
-        label: 'appearance',
-        options: ['outline', 'soft', 'solid'],
-        initial: 'soft',
-      },
+      color,
+      material,
       size: { type: 'choice', label: 'size', options: ['xs', 'sm', 'md'], initial: 'xs' },
-      tone,
       number: { type: 'text', label: 'number', initial: '' },
       text: { type: 'text', label: 'Text', initial: 'Discovery' },
     },
-    build: ({ appearance, size, tone, number, text }) => ({
+    build: ({ color, material, size, number, text }) => ({
       component: Badge,
       name: 'Badge',
       from: 'ui/badge',
       props: {
-        appearance: unless(appearance, 'soft'),
+        color: unless(color, 'none'),
+        material: unless(material, 'outlined'),
         size: unless(size, 'xs'),
-        tone: TONES[String(tone)],
-        toneForeground: TONES[String(tone)] && '0 0% 100%',
         number: optional(number),
       },
       children: text ? [String(text)] : undefined,
@@ -184,23 +179,22 @@ export const configs: Record<string, Config> = {
   },
   chip: {
     controls: {
-      appearance: { type: 'choice', label: 'appearance', options: ['outline', 'soft', 'solid'] },
+      color,
+      material,
       size: { type: 'choice', label: 'size', options: ['xs', 'sm', 'md'], initial: 'sm' },
-      tone,
       defaultPressed: { type: 'switch', label: 'defaultPressed' },
       check: { type: 'switch', label: 'check' },
       disabled: { type: 'switch', label: 'disabled' },
       text: { type: 'text', label: 'Text', initial: 'Calm' },
     },
-    build: ({ appearance, size, tone, defaultPressed, check, disabled, text }) => ({
+    build: ({ color, material, size, defaultPressed, check, disabled, text }) => ({
       component: Chip,
       name: 'Chip',
       from: 'ui/chip',
       props: {
-        appearance: unless(appearance, 'outline'),
+        color: unless(color, 'none'),
+        material: unless(material, 'outlined'),
         size: unless(size, 'sm'),
-        tone: TONES[String(tone)],
-        toneForeground: TONES[String(tone)] && '0 0% 100%',
         defaultPressed,
         check,
         disabled,

@@ -2,7 +2,7 @@
 
 How to colour an area so that text, lines and surfaces fit together and can be read, in light and dark.
 
-The design system components do not use these tokens yet. They can be used in product CSS now.
+Badge, Chip and Link use these tokens through `color` and `material`. The other components follow.
 
 ## Use
 
@@ -30,16 +30,32 @@ attribute the colour is `neutral` and the material `filled-1`.
 
 ## Tokens
 
-| Token                                          | For                                            | Contrast |
-| ---------------------------------------------- | ---------------------------------------------- | -------- |
-| `--ds-color-bg`, `--ds-color-bg-hover`         | Background                                     |          |
-| `--ds-color-text`                              | Text, also on hover                            | 4.5:1    |
-| `--ds-color-accent`, `--ds-color-accent-hover` | Text in the colour. Use the hover one on hover | 4.5:1    |
-| `--ds-color-icon`                              | Icons and field borders, not on hover          | 3:1      |
-| `--ds-color-line`                              | Decorative lines and borders                   | none     |
+| Token                                          | For                                                     | Contrast |
+| ---------------------------------------------- | ------------------------------------------------------- | -------- |
+| `--ds-color-bg`, `--ds-color-bg-hover`         | Background                                              |          |
+| `--ds-color-text`                              | Text, also on hover                                     | 4.5:1    |
+| `--ds-color-accent`, `--ds-color-accent-hover` | Text in the colour. Use the hover one on hover          | 4.5:1    |
+| `--ds-color-on-accent`                         | Text on `--ds-color-accent` as a background             | 4.5:1    |
+| `--ds-color-strong`, `--ds-color-strong-hover` | Background that stands out, e.g. for something selected |          |
+| `--ds-color-on-strong`                         | Text on `--ds-color-strong`, also on hover              | 4.5:1    |
+| `--ds-color-icon`                              | Icons and field borders, not on hover                   | 3:1      |
+| `--ds-color-line`                              | Decorative lines and borders                            | none     |
+
+`--ds-color-strong` is the colour itself on `filled-1` and `filled-2`. On the other surfaces that could look like the
+surface, so there it is a light or dark tone.
 
 These are complete colours, so use them without `hsl()`. The steps `--ds-color-0` (dark) to `--ds-color-14` (light) are
 there for special cases. They do not change between light and dark.
+
+### On components
+
+```tsx
+<Badge color="success" material="semi-transparent">Done</Badge>
+<Chip color="turquoise" defaultPressed>Sleep</Chip>
+```
+
+Materials belong to components with a surface. Plain text and icons, such as Link, only have a `color`. Without `color` a
+component takes the colour of the area it is in.
 
 ## Roles
 

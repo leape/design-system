@@ -11,7 +11,7 @@ describe('Badge', () => {
         Draft
       </Badge>,
     );
-    expect(ref.current).toHaveClass('ds-badge ds-badge--soft ds-badge--xs product', {
+    expect(ref.current).toHaveClass('ds-badge ds-badge--xs product', {
       exact: true,
     });
     expect(ref.current).toHaveTextContent(/^Draft$/);
@@ -31,20 +31,18 @@ describe('Badge', () => {
     expect(container.querySelector('.ds-badge-text')).toBeNull();
   });
 
-  it('tone sets only the accent variables, next to a product style', () => {
-    render(
-      <Badge
-        data-testid="badge"
-        tone="200 80% 40%"
-        toneForeground="0 0% 100%"
-        style={{ margin: 4 }}
-      >
+  it('sets colour and material as attributes, outlined and without a colour by default', () => {
+    const { container, rerender } = render(<Badge>Food</Badge>);
+    const badge = container.firstElementChild!;
+    expect(badge).toHaveAttribute('data-ds-material', 'outlined');
+    expect(badge).not.toHaveAttribute('data-ds-color');
+    rerender(
+      <Badge color="turquoise" material="origin">
         Food
       </Badge>,
     );
-    const { style } = screen.getByTestId('badge');
-    expect(style.getPropertyValue('--ds-tone')).toBe('200 80% 40%');
-    expect(style.getPropertyValue('--ds-tone-foreground')).toBe('0 0% 100%');
-    expect(style.margin).toBe('4px');
+    expect(badge).toHaveAttribute('data-ds-material', 'origin');
+    expect(badge).toHaveAttribute('data-ds-color', 'turquoise');
+    expect(badge).not.toHaveAttribute('color');
   });
 });

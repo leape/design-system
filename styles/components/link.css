@@ -1,13 +1,12 @@
 /*
  * Link: underlined text link, also for markup without React (<a class="ds-link">).
- * Takes colour and font from the surrounding text; the accent (--ds-tone) only colours the
- * underline on hover and press.
+ * Takes colour and font from the surrounding text. With data-ds-color the text has that colour.
  */
 .ds-link {
   --ds-link-underline-offset: 0.2em;
   --ds-link-underline-width: 1px;
   --ds-link-hover-underline-width: 2px;
-  --ds-link-hover-underline-color: hsl(var(--ds-tone));
+  --ds-link-hover-underline-color: currentColor;
   --ds-link-icon-size: 1em;
   --ds-link-icon-gap: 0.2em;
 
@@ -35,6 +34,19 @@
 .ds-link:where(:active) {
   text-decoration-color: var(--ds-link-hover-underline-color);
   text-decoration-thickness: var(--ds-link-hover-underline-width);
+}
+
+/* In a colour of its own */
+.ds-link:where([data-ds-color]) {
+  color: var(--ds-color-accent);
+}
+@media (hover: hover) {
+  .ds-link:where([data-ds-color]:hover) {
+    color: var(--ds-color-accent-hover);
+  }
+}
+.ds-link:where([data-ds-color]:active) {
+  color: var(--ds-color-accent-hover);
 }
 
 /* Optional arrow after the text. Starts with a word joiner (U+2060), so it never wraps alone. */

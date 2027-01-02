@@ -16,18 +16,17 @@ of the latest release with live examples and code to copy.
 The design system provides tokens and components. Products decide which components appear where,
 in which colour and in which layout.
 
-- **Products own colours.** Module or category colours live in the product. Components that carry a
-  product colour expose the accent interface `--ds-tone` / `--ds-tone-foreground` (HSL channels) and
-  the `tone` / `toneForeground` props, which set only these two variables. The accent never changes
-  size, spacing or typography.
+- **Products own colours.** A product defines its colours in one file and turns them into CSS with `ds-colors`. Components
+  take them by name with `color`, and `material` decides how the surface looks. Both change only colours, never size,
+  spacing or type. See [docs/colors.md](docs/colors.md).
 - **Products own layout and navigation.** Which navigation a product uses (TabBar, SegmentedControl,
   Chips) and where it sits is decided in the product and can change there without touching the design
   system. No component positions itself on the page (for example, `TabBar` adds bottom safe-area
   padding but is not `position: fixed`); only the toast viewport places itself.
 - **Products can override tokens** globally (`:root { --radius: 0.75rem; }`) or for a subtree
-  (`.my-module { --ds-tone: 262 48% 42%; }`).
+  (`.my-module { --radius: 0; }`).
 - **Colours and materials** as tokens: `data-ds-color` and `data-ds-material` colour an area and everything in it that
-  reads `--ds-color-*`, with tested contrast. See [docs/colors.md](docs/colors.md). The components do not use them yet.
+  reads `--ds-color-*`, with tested contrast. See [docs/colors.md](docs/colors.md). Badge, Chip and Link use them, the other components follow.
 - **Product CSS wins.** Every design system rule has the specificity of exactly one class
   (`.ds-button`, with variants and states inside `:where()`). A product rule with one class loaded
   after the design system CSS overrides it; element resets such as `button { … }` do not.
@@ -70,7 +69,7 @@ import { Button } from '@leape/design-system/ui/button';
 import { Chip } from '@leape/design-system/ui/chip';
 
 <Button variant="outline">Save</Button>
-<Chip tone="196 80% 28%" toneForeground="0 0% 100%" defaultPressed>Food</Chip>
+<Chip color="turquoise" defaultPressed>Food</Chip>
 ```
 
 All components accept `className` (merged with the `ds-*` classes) and `ref` (React 19 ref as prop).
@@ -181,7 +180,7 @@ A component `<name>` (kebab-case) consists of:
 - [ ] `styles/components/<name>.css`: its styles, starting with its usage tokens
 - [ ] `tests/ui/<name>.test.tsx`: unit tests (roles, states, keyboard)
 - [ ] `tests/e2e/<name>.spec.ts`: what only a real browser shows (layout, focus, motion), if needed
-- [ ] `docs/components/<name>.md`: purpose, props, accent interface, accessibility, example
+- [ ] `docs/components/<name>.md`: purpose, props, colours, accessibility, example
 - [ ] `playground/pages/<name>.tsx`: playground page
 - [ ] one entry in `playground/registry.ts` (import plus list entry with its group; the accessibility tests pick it up)
 - [ ] one preview in `playground/previews.tsx`, shown on the overview
@@ -206,7 +205,7 @@ The package exports `./ui/*` and `./dom/*` cover new components automatically.
 1. `styles/tokens/base.css`: raw colour scales (gray, red) and the type, space and radius scales.
    Components never use the raw colour steps directly.
 2. `styles/tokens/semantic.css`: meaning (shadcn names such as `--background`, `--primary`, as HSL
-   channels), light and dark, accent interface, text roles, focus, control heights, hit area, shadows, safe area, layers.
+   channels), light and dark, text roles, focus, control heights, hit area, shadows, safe area, layers.
 3. `styles/tokens/color.css`: colour steps, roles and materials, generated from `src/colors.ts` with `npm run colors`
    ([docs/colors.md](docs/colors.md)).
 4. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
@@ -214,13 +213,7 @@ The package exports `./ui/*` and `./dom/*` cover new components automatically.
    component partial, derived from semantic and motion tokens. Products can override them per
    component.
 
-Colours in components come only from semantic tokens; durations and easings only from motion tokens.
-
-The accent defaults (`--ds-tone`, `--ds-tone-foreground`) are declared on `:root`, `.light` and
-`.dark`, so a themed subtree derives them from its own colours. As a consequence, a `.light` or
-`.dark` element inside a product tone scope resets the accent to neutral. Set the tone on the
-themed element itself or on an element inside it (for example `.dark .mood { … }` or
-`<div class="dark mood">`).
+Colours in components come only from semantic tokens and `--ds-color-*`; durations and easings only from motion tokens.
 
 ### Sizes
 
@@ -253,8 +246,8 @@ a decision.
 - **New named icon:** add the name and its Lucide default in `src/lib/icon-registry.ts`, use it via
   `<Icon name="…" />`, and list it in `docs/components/icon.md`. Never import Lucide directly in a
   component.
-- **Shared code:** TypeScript helpers used by more than one component live in `src/lib/` (`cx`, tone
-  style, dev warnings, scroll lock, modal root and overlay, field context, icon registry); shared CSS (overlay, scroll lock,
+- **Shared code:** TypeScript helpers used by more than one component live in `src/lib/` (`cx`, dev
+  warnings, scroll lock, modal root and overlay, field context, icon registry); shared CSS (overlay, scroll lock,
   keyframes) lives in `styles/components/_shared.css`.
 
 ## Development

@@ -76,7 +76,7 @@ describe('IconProvider', () => {
   it('replaces the check in Chip and the cross in ToastClose', () => {
     render(
       <IconProvider icons={{ check: Custom, close: Custom }}>
-        <Chip appearance="solid" defaultPressed>
+        <Chip check defaultPressed>
           Sleep
         </Chip>
         <ToastProvider>

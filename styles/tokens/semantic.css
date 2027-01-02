@@ -93,10 +93,6 @@
 :root,
 .light,
 .dark {
-  /* Accent interface: products set these (HSL channels) to colour a component. Default neutral. */
-  --ds-tone: var(--foreground);
-  --ds-tone-foreground: var(--background);
-
   /* Focus */
   --ds-focus-outline: var(--ds-focus-ring-width) solid hsl(var(--ring));
 

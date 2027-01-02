@@ -88,16 +88,16 @@ describe('Link', () => {
     expect(error).toHaveBeenCalledWith(expect.stringContaining('newTabLabel'));
   });
 
-  it('merges className, keeps style next to the tone and forwards the ref', () => {
+  it('merges className, sets the colour and forwards the ref', () => {
     const ref = createRef<HTMLAnchorElement>();
     render(
-      <Link href="/a" className="product" tone="200 80% 40%" style={{ marginTop: 4 }} ref={ref}>
+      <Link href="/a" className="product" color="primary" style={{ marginTop: 4 }} ref={ref}>
         A
       </Link>,
     );
     const link = screen.getByRole('link');
     expect(link).toHaveClass('ds-link', 'product');
-    expect(link.style.getPropertyValue('--ds-tone')).toBe('200 80% 40%');
+    expect(link).toHaveAttribute('data-ds-color', 'primary');
     expect(link.style.marginTop).toBe('4px');
     expect(ref.current).toBe(link);
   });

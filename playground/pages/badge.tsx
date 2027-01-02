@@ -1,19 +1,32 @@
 import { Check, X } from '../../src/icons.js';
-import { Badge, type BadgeAppearance, type BadgeSize } from '../../src/ui/badge.js';
+import type { Material } from '../../src/colors.js';
+import { Badge, type BadgeSize } from '../../src/ui/badge.js';
 import { Icon } from '../../src/ui/icon.js';
 import { Comparison, Demo } from '../layout.js';
 
-const appearances: BadgeAppearance[] = ['outline', 'soft', 'solid'];
+const materials: Material[] = [
+  'outlined',
+  'semi-transparent',
+  'transparent',
+  'filled-1',
+  'filled-2',
+  'inverted',
+  'vibrant',
+  'origin',
+];
 const sizes: BadgeSize[] = ['xs', 'sm', 'md'];
 
 export default function BadgePage() {
   return (
     <>
-      <Comparison title="All looks">
-        {appearances.map((appearance) => (
-          <div key={appearance} className="pg-row">
-            <Badge appearance={appearance}>{appearance}</Badge>
-            <Badge appearance={appearance} number={1}>
+      <Comparison title="All materials">
+        {materials.map((material) => (
+          <div key={material} className="pg-row">
+            <Badge material={material}>{material}</Badge>
+            <Badge color="primary" material={material}>
+              primary
+            </Badge>
+            <Badge color="primary" material={material} number={1}>
               With number
             </Badge>
           </div>

@@ -1,16 +1,15 @@
 /*
- * Badge: static label in the same three looks as Chip.
- * The accent (--ds-tone, --ds-tone-foreground) changes only colours.
+ * Badge: static label. Colour and material (docs/colors.md) change only colours.
  */
 .ds-badge {
   --ds-badge-height: var(--ds-control-xs);
   --ds-badge-padding-inline: var(--ds-space-3);
   --ds-badge-font-size: var(--ds-text-label-md);
-  --ds-badge-border-color: transparent;
-  --ds-badge-background: hsl(var(--ds-tone) / 0.12);
-  --ds-badge-foreground: hsl(var(--ds-tone));
-  --ds-badge-number-background: hsl(var(--ds-tone));
-  --ds-badge-number-foreground: hsl(var(--ds-tone-foreground));
+  --ds-badge-border-color: var(--ds-color-line);
+  --ds-badge-background: var(--ds-color-bg);
+  --ds-badge-foreground: var(--ds-color-text);
+  --ds-badge-number-background: var(--ds-color-accent);
+  --ds-badge-number-foreground: var(--ds-color-on-accent);
 
   display: inline-flex;
   align-items: center;
@@ -32,17 +31,13 @@
   outline-offset: calc(-1 * var(--ds-border-width));
 }
 
-.ds-badge:where(.ds-badge--outline) {
-  --ds-badge-border-color: hsl(var(--ds-tone));
-  --ds-badge-background: hsl(var(--background));
-  --ds-badge-foreground: hsl(var(--foreground));
+/* Tinted with its own colour, so the text shows the colour too */
+.ds-badge:where([data-ds-material='semi-transparent']) {
+  --ds-badge-foreground: var(--ds-color-accent);
 }
 
-.ds-badge:where(.ds-badge--solid) {
-  --ds-badge-background: hsl(var(--ds-tone));
-  --ds-badge-foreground: hsl(var(--ds-tone-foreground));
-  --ds-badge-number-background: hsl(var(--ds-tone-foreground));
-  --ds-badge-number-foreground: hsl(var(--ds-tone));
+.ds-badge:where([data-ds-material='origin']) {
+  --ds-badge-number-foreground: var(--ds-color-bg);
 }
 
 /* Sizes (default xs) */
@@ -86,7 +81,9 @@
   overflow-wrap: anywhere;
 }
 /* On a filled badge the circle is inset, so no line of the fill is left at its outer edge */
-.ds-badge-number:where(.ds-badge--solid > *) {
+.ds-badge-number:where(
+  :is([data-ds-material='origin'], [data-ds-material='inverted'], [data-ds-material='vibrant']) > *
+) {
   border: 2px solid transparent;
   background-clip: padding-box;
 }

@@ -195,6 +195,7 @@ export type ColorRef =
   | number
   | 'origin'
   | 'originHover'
+  | 'onOrigin'
   | 'on'
   | 'inverse'
   | 'vibrant'
@@ -213,6 +214,12 @@ export type Surface = {
   /** Text in the colour */
   accent: Pair<ColorRef>;
   accentHover: Pair<ColorRef>;
+  /** Text on `accent` as a background */
+  onAccent: Pair<ColorRef>;
+  /** Background that stands out from the surface, e.g. for a selected chip, and the text on it */
+  strong: Pair<ColorRef>;
+  strongHover: Pair<ColorRef>;
+  onStrong: Pair<ColorRef>;
   /** Icons and field borders */
   icon: Pair<ColorRef>;
   line: Pair;
@@ -224,10 +231,15 @@ const filled = {
   text: [1, 12],
   accent: [6, 8],
   accentHover: [4, 10],
+  onAccent: [14, 0],
+  strong: ['origin', 'origin'],
+  strongHover: ['originHover', 'originHover'],
+  onStrong: ['onOrigin', 'onOrigin'],
   icon: [7, 7],
+  // Thin lines look weaker on a dark background, so they get more contrast there
   line: [
     [1, 0.16],
-    [13, 0.16],
+    [13, 0.24],
   ],
   tint: [6, 9],
 } satisfies Partial<Surface>;
@@ -242,8 +254,12 @@ export const surfaces = {
     text: [14, 3],
     accent: [8, 6],
     accentHover: [10, 4],
+    onAccent: [0, 14],
+    strong: [8, 6],
+    strongHover: [10, 4],
+    onStrong: [0, 14],
     icon: [7, 7],
-    line: [3, 11],
+    line: [4, 11],
     tint: [9, 6],
   },
   vibrant: {
@@ -252,6 +268,10 @@ export const surfaces = {
     text: ['black', 'black'],
     accent: [3, 3],
     accentHover: [1, 1],
+    onAccent: [14, 14],
+    strong: [3, 3],
+    strongHover: [1, 1],
+    onStrong: [14, 14],
     icon: [3, 3],
     line: [6, 6],
     tint: ['white', 'white'],
@@ -262,6 +282,10 @@ export const surfaces = {
     text: ['on', 'on'],
     accent: ['on', 'on'],
     accentHover: ['on', 'on'],
+    onAccent: ['inverse', 'inverse'],
+    strong: ['on', 'on'],
+    strongHover: ['on', 'on'],
+    onStrong: ['inverse', 'inverse'],
     icon: ['on', 'on'],
     line: [
       ['on', 0.16],
@@ -287,6 +311,20 @@ export type Material = SurfaceName | OverlayName;
 /** Meanings that always exist. Components use these, never the name of a colour. */
 export const roleNames = ['neutral', 'primary', 'info', 'success', 'warning', 'critical'] as const;
 export type ColorRole = (typeof roleNames)[number];
+
+/** A role, a colour of the design system, or one the product has added. */
+export type ColorName =
+  | ColorRole
+  | 'gray'
+  | 'yellow'
+  | 'orange'
+  | 'red'
+  | 'pink'
+  | 'violet'
+  | 'blue'
+  | 'turquoise'
+  | 'green'
+  | (string & {});
 
 export type ColorTheme = {
   /** Any number of colours with any name */
@@ -322,6 +360,7 @@ export const defaultTheme: ColorTheme = {
 const refVar: Record<Exclude<ColorRef, number>, Pair<string>> = {
   origin: ['var(--ds-color-origin)', 'var(--ds-color-origin-dark)'],
   originHover: ['var(--ds-color-origin-hover)', 'var(--ds-color-origin-hover-dark)'],
+  onOrigin: ['var(--ds-color-on-origin)', 'var(--ds-color-on-origin-dark)'],
   on: ['var(--ds-surface-on)', 'var(--ds-surface-on-dark)'],
   inverse: ['var(--ds-surface-inverse)', 'var(--ds-surface-inverse-dark)'],
   vibrant: ['var(--ds-color-vibrant)', 'var(--ds-color-vibrant)'],
@@ -486,6 +525,10 @@ ${overlayNames.map((name) => `${materialSelector(name)} { ${switches('over', ['n
   --ds-color-text: ${bySurface('text')};
   --ds-color-accent: ${bySurface('accent')};
   --ds-color-accent-hover: ${bySurface('accentHover')};
+  --ds-color-on-accent: ${bySurface('onAccent')};
+  --ds-color-strong: ${bySurface('strong')};
+  --ds-color-strong-hover: ${bySurface('strongHover')};
+  --ds-color-on-strong: ${bySurface('onStrong')};
   --ds-color-icon: ${bySurface('icon')};
   --ds-surface-tint: ${bySurface('tint')};
   --ds-surface-line: ${bySurface('line')};

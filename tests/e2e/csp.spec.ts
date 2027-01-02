@@ -28,7 +28,7 @@ test('strict CSP page renders all components without violations', async ({ page 
     await expect(page.locator(`section[data-page="${id}"]`)).toBeVisible();
   }
 
-  // Exercise inline-style paths (tone, segment geometry) and the theme/motion switches.
+  // Exercise inline-style paths (segment geometry) and the theme/motion switches.
   await page.getByTestId('theme-select').selectOption('dark');
   await page.getByTestId('motion-select').selectOption('reduced');
   await page.locator('[data-page="chip"] .ds-chip').first().click();

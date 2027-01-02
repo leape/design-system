@@ -19,10 +19,14 @@ and Chips have the same problem, because they do not know what is behind them.
   keep at least half of what their hue can show. Without that, yellow, green and turquoise turn grey.
 - **Roles:** components use six meanings, never the name of a colour. A product can point a role at another colour.
 - **Materials** say which step is the background, the text, the line and so on. They are independent of the colour.
-  `outline`, `soft` and `solid` are variants of a component that choose a material.
+  Components with a surface have one they start with, usually `outlined`, and `material` changes it. Text and icons have
+  only a colour.
 - **Two kinds of materials:** surfaces set every colour. Overlays keep the text of the surface and only tint it, so they
   can be read on all of them.
 - **Two surface levels,** `filled-1` and `filled-2`.
+- **What stands out** (`--ds-color-strong`) depends on the surface: the colour itself on plain surfaces, a light or dark
+  tone on coloured ones. Otherwise a selected chip in an area of its own colour could not be told apart.
+- **No colours of a single product** in the design system. A product gives its areas colours in its own file.
 - The CSS is calculated in advance, not in the browser.
 - The attributes have a prefix (`data-ds-color`), as products already use `data-color` for themselves.
 
@@ -42,4 +46,5 @@ The idea of steps with equal contrast and of adaptive materials comes from the
 - Products get tested contrast for any colour they enter.
 - `light-dark()` and `color-mix()` are needed: Chrome 123, Safari 17.5, Firefox 120 or newer. Build tools may replace
   `light-dark()` for older browsers.
-- The components follow step by step. Until then the existing tokens stay as they are.
+- `--ds-tone`, `tone` and `toneForeground` are gone. Badge, Chip and Link use `color` and `material`, the other components
+  follow step by step. Until then the semantic tokens stay as they are.

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { colorScale, defaultTheme } from '../../src/colors.js';
 
 test('external links name the new tab, React and CSS only', async ({ page }) => {
   await page.goto('/#link');
@@ -28,14 +29,33 @@ test('the arrow never wraps to a line of its own', async ({ page }) => {
   expect(orphaned).toEqual([]);
 });
 
-test('hover colours the underline with the tone and keeps the text colour', async ({ page }) => {
+test('hover makes the underline thicker and keeps the text colour', async ({ page }) => {
   await page.goto('/#link');
-  await page.getByLabel('tone').selectOption('violet');
   const link = page.locator('[data-config-stage] a');
   const textColor = await link.evaluate((element) => getComputedStyle(element).color);
   await expect(link).toHaveCSS('text-decoration-thickness', '1px');
   await link.hover();
   await expect(link).toHaveCSS('text-decoration-thickness', '2px');
-  await expect(link).toHaveCSS('text-decoration-color', 'rgb(109, 44, 221)');
+  await expect(link).toHaveCSS('text-decoration-color', textColor);
   await expect(link).toHaveCSS('color', textColor);
+});
+
+test('a link in a colour uses it for the text and stays readable on every surface', async ({
+  page,
+}) => {
+  await page.goto('/#colors');
+  const areas = page.locator('.pg-demo').filter({ hasText: 'Components in an area' });
+  const colorIn = (area: string) =>
+    areas
+      .locator('[data-ds-material]')
+      .filter({ hasText: area })
+      .getByRole('link', { name: 'one in primary' })
+      .evaluate((element) => getComputedStyle(element).color);
+  const { steps } = colorScale(defaultTheme.colors.violet!);
+  const rgb = (hex: string) =>
+    `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+  expect(await colorIn('neutral, filled-1')).toBe(rgb(steps[6]!));
+  expect(await colorIn('violet, inverted')).toBe(rgb(steps[8]!));
+  // On a colour itself only black or white can be read for sure
+  expect(await colorIn('blue, origin')).toBe('rgb(255, 255, 255)');
 });

@@ -126,7 +126,7 @@ describe.each(Object.entries(configs))('configurator: %s', (id, config) => {
 
   it('shows only the required props at the start', () => {
     const start = codeText(printExample(config.build(initialValues(config))));
-    expect(start).not.toMatch(/variant|size|tone|disabled|appearance/);
+    expect(start).not.toMatch(/variant|size|color|material|disabled|appearance/);
   });
 });
 

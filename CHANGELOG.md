@@ -12,14 +12,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Colour tokens: 9 colours with 15 steps each, 6 roles (`neutral`, `primary`, `info`, `success`, `warning`, `critical`)
   and 8 materials. Set `data-ds-color` and `data-ds-material` on an element and use `--ds-color-bg`, `--ds-color-text`,
   `--ds-color-line` and others in it. Colour and material are inherited separately. Docs in `docs/colors.md`. The
-  components and the existing tokens have not changed.
+  semantic tokens have not changed.
 - `ds-colors`: command that turns a product's own colours and roles into CSS with the same steps and contrast. Types and
   functions are in `@leape/design-system/colors`. See "Own colours" in `docs/colors.md`.
+- `color` and `material` on Badge and Chip, `color` on Link. Every colour can be read on every surface.
 
 ### Changed
 
+- **Breaking:** the accent interface is gone: `--ds-tone`, `--ds-tone-foreground` and the props `tone` and
+  `toneForeground`. Define the colours of the product with `ds-colors` and use `color`.
+- **Breaking:** Badge and Chip: `material` replaces `appearance`. `outline` is now `outlined`, `soft` is `semi-transparent`
+  and `solid` is `origin`. The classes `--outline`, `--soft` and `--solid` are gone; markup without React sets
+  `data-ds-material`.
+- **Breaking:** Badge is `outlined` by default instead of `soft`. For the previous look set `material="semi-transparent"`.
+- Badge and Chip: the outline is a light line instead of the full text colour.
+- Chip: a selected chip stands out on coloured surfaces too.
+- Link: the underline keeps the colour of the text on hover. For another one set `--ds-link-hover-underline-color`.
 - Chip: regular weight (400) instead of medium (500), as chips can hold whole sentences. Set `--ds-chip-font-weight` for
-  another weight. A selected `solid` chip stays semibold.
+  another weight.
 
 ### Fixed
 

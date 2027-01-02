@@ -1,7 +1,6 @@
 /*
- * Chip: small round button, selectable or for an action, with an accent colour.
- * The accent (--ds-tone, --ds-tone-foreground) changes only border, background and text
- * colour; box metrics never depend on it (Property 2).
+ * Chip: small round button, selectable or for an action. Colour and material (docs/colors.md)
+ * change only border, background and text colour; box metrics never depend on them (Property 2).
  */
 .ds-chip {
   --ds-chip-height: var(--ds-control-sm);
@@ -9,10 +8,11 @@
   --ds-chip-font-size: var(--ds-text-label-md);
   --ds-chip-font-weight: var(--ds-weight-regular);
   --ds-chip-border-width: var(--ds-border-width);
-  --ds-chip-border-color: hsl(var(--ds-tone));
-  --ds-chip-background: hsl(var(--background));
-  --ds-chip-foreground: hsl(var(--foreground));
-  --ds-chip-hover-background: hsl(var(--ds-tone) / 0.08);
+  --ds-chip-border-color: var(--ds-color-line);
+  --ds-chip-background: var(--ds-color-bg);
+  --ds-chip-foreground: var(--ds-color-text);
+  --ds-chip-hover-background: var(--ds-color-bg-hover);
+  --ds-chip-hover-foreground: var(--ds-color-text);
 
   position: relative;
   display: inline-flex;
@@ -60,11 +60,13 @@
 @media (hover: hover) {
   .ds-chip:where(:hover:not(:disabled, [data-disabled])) {
     background: var(--ds-chip-hover-background);
+    color: var(--ds-chip-hover-foreground);
   }
 }
 /* Press feedback (also on touch): tint plus a slight scale, no scaling under reduced/off */
 .ds-chip:where(:active:not(:disabled, [data-disabled])) {
   background: var(--ds-chip-hover-background);
+  color: var(--ds-chip-hover-foreground);
   transform: scale(calc(1 - 0.03 * var(--ds-motion-space)));
 }
 
@@ -73,26 +75,22 @@
   cursor: not-allowed;
 }
 
-/* Same three looks as Badge */
-.ds-chip:where(.ds-chip--soft) {
-  --ds-chip-border-color: transparent;
-  --ds-chip-background: hsl(var(--ds-tone) / 0.12);
-  --ds-chip-foreground: hsl(var(--ds-tone));
-  --ds-chip-hover-background: hsl(var(--ds-tone) / 0.18);
+/* Tinted with its own colour, so the text shows the colour too */
+.ds-chip:where([data-ds-material='semi-transparent']) {
+  --ds-chip-foreground: var(--ds-color-accent);
+  --ds-chip-hover-foreground: var(--ds-color-accent-hover);
 }
 
-/* Selected: filled with the accent, whatever the look before (second cue besides colour) */
-.ds-chip:where(.ds-chip--solid),
+/* Selected: filled, and stands out from every surface (Requirement 6.3) */
 .ds-chip:where([aria-pressed='true']) {
-  --ds-chip-border-color: hsl(var(--ds-tone));
-  --ds-chip-background: hsl(var(--ds-tone));
-  --ds-chip-foreground: hsl(var(--ds-tone-foreground));
-  --ds-chip-hover-background: hsl(var(--ds-tone) / 0.9);
+  --ds-chip-background: var(--ds-color-strong);
+  --ds-chip-foreground: var(--ds-color-on-strong);
+  --ds-chip-hover-background: var(--ds-color-strong-hover);
+  --ds-chip-hover-foreground: var(--ds-color-on-strong);
 }
-
-/* solid is filled already: check mark and heavier weight */
-.ds-chip:where(.ds-chip--solid[aria-pressed='true']) {
-  --ds-chip-font-weight: var(--ds-weight-semibold);
+/* Selected is black or white here, so the line keeps the colour and the shape */
+.ds-chip:where([data-ds-material='origin'][aria-pressed='true']) {
+  --ds-chip-border-color: var(--ds-color-bg);
 }
 
 .ds-chip-check {

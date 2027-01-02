@@ -80,7 +80,7 @@ export const previews: Record<string, ReactNode> = {
   badge: (
     <>
       <Badge>Draft</Badge>
-      <Badge appearance="solid" number={1}>
+      <Badge color="primary" material="semi-transparent" number={1}>
         Discovery
       </Badge>
     </>
@@ -199,16 +199,6 @@ export const previews: Record<string, ReactNode> = {
       <div className="pg-tone-surface" data-ds-color="success" data-ds-material="filled-2">
         Success
       </div>
-    </>
-  ),
-  accent: (
-    <>
-      <Chip tone="222 62% 36%" toneForeground="0 0% 100%" defaultPressed>
-        Sleep
-      </Chip>
-      <Chip tone="178 70% 24%" toneForeground="0 0% 100%" defaultPressed>
-        Move
-      </Chip>
     </>
   ),
 };

@@ -36,11 +36,11 @@ export default function IconPage() {
         </IconButton>
       </Demo>
       <Demo title="Named icons: default and overridden via IconProvider">
-        <Chip appearance="solid" defaultPressed>
+        <Chip check defaultPressed>
           Default check
         </Chip>
         <IconProvider icons={{ check: DotCheck }}>
-          <Chip appearance="solid" defaultPressed>
+          <Chip check defaultPressed>
             Product check
           </Chip>
         </IconProvider>

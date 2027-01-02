@@ -13,17 +13,17 @@ button, use `<Button asChild>` with an `<a>`.
 
 ## Props
 
-| Prop          | Type                    | Default | Notes                                                                                                               |
-| ------------- | ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| `href`        | `string`                |         | http(s) URLs on another host are external and get `target="_blank"`                                                 |
-| `ownOrigin`   | `string`                |         | Origin of the product, e.g. `"https://example.com"`. Without it, every absolute http(s) URL is external             |
-| `newTabLabel` | `string`                |         | Screen reader hint in the page language. Required when the link opens a new tab; reported in development if missing |
-| `target`      | `string`                |         | Wins over the detection: `_self` keeps an external link in the tab, `_blank` opens any link in a new one            |
-| `rel`         | `string`                |         | Added to `noopener noreferrer` for links that open a new tab                                                        |
-| `icon`        | `boolean`               | `false` | Arrow after the text: `arrowRight` for internal, `arrowUpRight` for external targets                                |
-| `tone`        | `string` (HSL channels) |         | Sets `--ds-tone` on the element                                                                                     |
-| `asChild`     | `boolean`               | `false` | Render the child (e.g. a router link) with link styles                                                              |
-| `className`   | `string`                |         | Merged with `ds-link`                                                                                               |
+| Prop          | Type      | Default | Notes                                                                                                               |
+| ------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `href`        | `string`  |         | http(s) URLs on another host are external and get `target="_blank"`                                                 |
+| `ownOrigin`   | `string`  |         | Origin of the product, e.g. `"https://example.com"`. Without it, every absolute http(s) URL is external             |
+| `newTabLabel` | `string`  |         | Screen reader hint in the page language. Required when the link opens a new tab; reported in development if missing |
+| `target`      | `string`  |         | Wins over the detection: `_self` keeps an external link in the tab, `_blank` opens any link in a new one            |
+| `rel`         | `string`  |         | Added to `noopener noreferrer` for links that open a new tab                                                        |
+| `icon`        | `boolean` | `false` | Arrow after the text: `arrowRight` for internal, `arrowUpRight` for external targets                                |
+| `color`       | `string`  |         | Role or colour for the text, e.g. `primary`. Without it, the colour of the text around it                           |
+| `asChild`     | `boolean` | `false` | Render the child (e.g. a router link) with link styles                                                              |
+| `className`   | `string`  |         | Merged with `ds-link`                                                                                               |
 
 All other `<a>` props and `ref` are passed through. With `asChild`, the detection reads the `href` of
 `Link`, not the one of the child.
@@ -59,10 +59,17 @@ const ownOrigin = 'https://example.com';
 - The design system styles only `.ds-link`, never plain `<a>` elements. Product rules such as
   `a:hover { … }` have a higher specificity than `.ds-link` and override it.
 
-## Accent interface
+## Colours
 
-`--ds-tone` colours the underline on hover and press. Default neutral (`--foreground`). The text keeps
-the colour of its surroundings.
+Without `color` a link has the colour of the text around it. With `color` the text takes that colour in a shade that can
+be read on the surface, see [Colours](../colors.md). A link has no material. Without React set both attributes;
+`transparent` keeps the surface around the link:
+
+```html
+<a class="ds-link" data-ds-color="primary" data-ds-material="transparent" href="/work">Work</a>
+```
+
+On the material `origin` only black or white can be read for sure, so there every link has the colour of the text.
 
 ## Accessibility
 
@@ -70,7 +77,7 @@ the colour of its surroundings.
 - The new-tab hint is part of the accessible name, e.g. "Source (opens in a new tab)".
 - The arrow is decorative (`aria-hidden`) and follows the reading direction. It shows the destination
   (internal or external), not the tab. Replace it via `IconProvider` (see [Icon](icon.md)).
-- Hover and press change the underline's thickness as well as its colour.
+- Hover and press make the underline thicker.
 - Focus shows the design system's focus ring.
 
 ## Example

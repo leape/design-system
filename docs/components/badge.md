@@ -4,21 +4,20 @@
 
 Short static label: a status, a category or a numbered step.
 
-Only read? Badge. Press? [Chip](chip.md). Both come in the same three looks. Which one a product uses for what is
-its own decision; the two are easier to tell apart if they do not share a look there.
+Only read? Badge. Press? [Chip](chip.md). Both are `outlined` by default. Which material a product uses for what is
+its own decision; the two are easier to tell apart if they do not share one there.
 See [decision 0003](../decisions/0003-badge-and-chip.md).
 
 ## Props
 
-| Prop             | Type                             | Default  | Notes                                                                     |
-| ---------------- | -------------------------------- | -------- | ------------------------------------------------------------------------- |
-| `children`       | `ReactNode`                      |          | Text, optionally with an [Icon](icon.md) before it                        |
-| `number`         | `number \| string`               |          | In a circle at the start. Without `children` the badge is only the circle |
-| `appearance`     | `'outline' \| 'soft' \| 'solid'` | `'soft'` | Border, tinted surface or filled with the accent                          |
-| `size`           | `'xs' \| 'sm' \| 'md'`           | `'xs'`   | 28, 36 or 44 px high, see [Sizes](../sizes.md)                            |
-| `tone`           | `string` (HSL channels)          |          | Sets `--ds-tone`. Without it the badge is grey, or black and white        |
-| `toneForeground` | `string` (HSL channels)          |          | Sets `--ds-tone-foreground` (text on the accent surface)                  |
-| `className`      | `string`                         |          | Merged with `ds-badge ds-badge--<appearance> ds-badge--<size>`            |
+| Prop        | Type                                    | Default      | Notes                                                                                     |
+| ----------- | --------------------------------------- | ------------ | ----------------------------------------------------------------------------------------- |
+| `children`  | `ReactNode`                             |              | Text, optionally with an [Icon](icon.md) before it                                        |
+| `number`    | `number \| string`                      |              | In a circle at the start. Without `children` the badge is only the circle                 |
+| `color`     | `string`                                |              | Role or colour, e.g. `primary` or `turquoise`. Without it, the colour of the surroundings |
+| `material`  | see [Materials](../colors.md#materials) | `'outlined'` | Surface of the badge                                                                      |
+| `size`      | `'xs' \| 'sm' \| 'md'`                  | `'xs'`       | 28, 36 or 44 px high, see [Sizes](../sizes.md)                                            |
+| `className` | `string`                                |              | Merged with `ds-badge ds-badge--<size>`                                                   |
 
 All other `<span>` props and `ref` are passed through.
 
@@ -29,39 +28,20 @@ Parts: `ds-badge-number`, `ds-badge-text`. Usage tokens on `.ds-badge`: `--ds-ba
 ## CSS only
 
 ```html
-<span class="ds-badge ds-badge--soft ds-badge--xs">
+<span class="ds-badge ds-badge--xs" data-ds-color="primary" data-ds-material="outlined">
   <span class="ds-badge-number">1</span>
   <span class="ds-badge-text">Discovery</span>
 </span>
 ```
 
-## Accent interface
+Always set `data-ds-material`, `data-ds-color` only if needed.
 
-Yes: `--ds-tone` and `--ds-tone-foreground`, per badge with the props or for a whole
-subtree with a product class, as described for [Chip](chip.md#accent-interface).
+## Colours
 
-### Contrast of `soft`
-
-`soft` writes the text in the accent on a 12 % tint of it, so the text has less contrast than the accent itself. To
-reach 4.5:1 on the page background, the accent needs this contrast with `--background`. Choosing it is the product's
-job:
-
-| Theme | Accent to `--background` |
-| ----- | ------------------------ |
-| light | at least 5.6:1           |
-| dark  | at least 5.1:1           |
-
-The tint is transparent. On a coloured surface, for example a tinted section, the colour below shows through and the
-contrast drops further. There, give the badge an opaque and lighter tint:
-
-```css
-.my-section .ds-badge {
-  --ds-badge-background: color-mix(in srgb, hsl(var(--ds-tone)) 8%, hsl(var(--background)));
-}
-```
-
-Set it on the badge, not on the section, as `.ds-badge` declares the token itself. It follows light and dark, and
-the accent then needs 5.2:1 (light) or 4.8:1 (dark). Check the contrast with your own colours.
+`color` and `material` set `data-ds-color` and `data-ds-material` on the badge. They change only colours, and the contrast
+is right for every colour on every surface, see [Colours](../colors.md). In an area with a colour of its own a badge takes
+that colour, unless it has another one. The number has the strongest tone of the colour, and with `semi-transparent` the
+text has it too.
 
 ## Accessibility
 
@@ -77,5 +57,6 @@ the accent then needs 5.2:1 (light) or 4.8:1 (dark). Check the contrast with you
 import { Badge } from '@leape/design-system/ui/badge';
 
 <Badge>Draft</Badge>
-<Badge tone="222 62% 36%" number={1}>Discovery</Badge>
+<Badge color="primary" number={1}>Discovery</Badge>
+<Badge color="success" material="semi-transparent">Done</Badge>
 ```
