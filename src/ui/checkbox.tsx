@@ -13,12 +13,12 @@ export type CheckboxProps = Omit<
   'asChild'
 > & {
   /** Marks the value as invalid: sets `aria-invalid` and the destructive border. */
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 };
 
 export type CheckboxGroupProps = ComponentPropsWithRef<'div'> & {
   /** Gives all checkboxes the destructive border. */
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 };
 
 /**

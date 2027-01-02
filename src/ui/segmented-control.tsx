@@ -5,7 +5,7 @@ import { cx } from '../lib/cx.js';
 export type SegmentedControlItem = {
   value: string;
   label: ReactNode;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 };
 
 export type SegmentedControlProps = Omit<
@@ -15,14 +15,14 @@ export type SegmentedControlProps = Omit<
   /** Segments, all of equal width. */
   items: SegmentedControlItem[];
   /** Selected value (controlled). */
-  value?: string;
+  value?: string | undefined;
   /** Initially selected value (uncontrolled). */
-  defaultValue?: string;
+  defaultValue?: string | undefined;
   /** Called with the newly selected value. A selected segment cannot be deselected. */
-  onValueChange?: (value: string) => void;
+  onValueChange?: ((value: string) => void) | undefined;
   /** Accessible name of the group. */
   'aria-label': string;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 };
 
 /**

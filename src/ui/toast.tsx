@@ -11,7 +11,7 @@ export type ToastProviderProps = ToastPrimitive.ToastProviderProps;
 export type ToastViewportProps = ComponentPropsWithRef<typeof ToastPrimitive.Viewport>;
 export type ToastProps = ComponentPropsWithRef<typeof ToastPrimitive.Root> & {
   /** Visual style. Default `default`. */
-  variant?: ToastVariant;
+  variant?: ToastVariant | undefined;
 };
 export type ToastTitleProps = ComponentPropsWithRef<typeof ToastPrimitive.Title>;
 export type ToastDescriptionProps = ComponentPropsWithRef<typeof ToastPrimitive.Description>;
@@ -21,7 +21,7 @@ export type ToastActionProps = Omit<ButtonProps, 'asChild'> & {
 };
 export type ToastCloseProps = Omit<IconButtonProps, 'label' | 'asChild'> & {
   /** Accessible name. Default `Close`. */
-  label?: string;
+  label?: string | undefined;
 };
 
 /**

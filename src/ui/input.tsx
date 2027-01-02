@@ -4,7 +4,7 @@ import { useFieldControl } from '../lib/field.js';
 
 export type InputProps = ComponentPropsWithRef<'input'> & {
   /** Marks the value as invalid: sets `aria-invalid` and the destructive border. */
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 };
 
 /** Single-line text field (native `<input>`). */

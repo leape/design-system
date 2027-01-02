@@ -4,9 +4,9 @@ import { devError } from './dev.js';
 export type FieldContextValue = {
   controlId: string;
   /** Set when the field shows a label */
-  labelId?: string;
+  labelId?: string | undefined;
   /** Ids of the hint and the error that are shown */
-  describedBy?: string;
+  describedBy?: string | undefined;
   invalid: boolean;
 };
 
@@ -14,9 +14,9 @@ export type FieldContextValue = {
 export const FieldContext = createContext<FieldContextValue | null>(null);
 
 type ControlProps = {
-  id?: string;
-  invalid?: boolean;
-  'aria-describedby'?: string;
+  id?: string | undefined;
+  invalid?: boolean | undefined;
+  'aria-describedby'?: string | undefined;
 };
 
 /** Merges a control's own props with those of the Field around it. */
@@ -37,7 +37,10 @@ export function useFieldControl({
   };
 }
 
-type GroupProps = ControlProps & { 'aria-label'?: string; 'aria-labelledby'?: string };
+type GroupProps = ControlProps & {
+  'aria-label'?: string | undefined;
+  'aria-labelledby'?: string | undefined;
+};
 
 /** Like `useFieldControl`, for groups: a `<label for>` cannot name them, `aria-labelledby` can. */
 export function useFieldGroup({

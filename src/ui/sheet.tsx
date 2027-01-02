@@ -9,7 +9,7 @@ export type SheetProps = ModalRootProps;
 export type SheetTriggerProps = ComponentPropsWithRef<typeof DialogPrimitive.Trigger>;
 export type SheetContentProps = ComponentPropsWithRef<typeof DialogPrimitive.Content> & {
   /** Screen edge the sheet comes from. v0.1 supports `bottom` only. */
-  side?: SheetSide;
+  side?: SheetSide | undefined;
 };
 export type SheetHeaderProps = ComponentPropsWithRef<'div'>;
 export type SheetFooterProps = ComponentPropsWithRef<'div'>;

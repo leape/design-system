@@ -5,7 +5,7 @@ import { useFieldGroup } from '../lib/field.js';
 
 export type RadioGroupProps = ComponentPropsWithRef<typeof RadioGroupPrimitive.Root> & {
   /** Marks the choice as invalid: sets `aria-invalid` and the destructive border. */
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 };
 
 export type RadioGroupItemProps = ComponentPropsWithRef<typeof RadioGroupPrimitive.Item>;

@@ -21,7 +21,7 @@ export type PopoverProps = Omit<PopoverPrimitive.PopoverProps, 'modal'> & {
    * Also opens while the mouse is over the trigger. A click keeps it open, the next click closes
    * it. Touch and keyboard still press the trigger.
    */
-  openOnHover?: boolean;
+  openOnHover?: boolean | undefined;
 };
 export type PopoverTriggerProps = ComponentPropsWithRef<typeof PopoverPrimitive.Trigger>;
 export type PopoverAnchorProps = ComponentPropsWithRef<typeof PopoverPrimitive.Anchor>;

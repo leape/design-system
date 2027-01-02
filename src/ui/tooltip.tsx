@@ -9,7 +9,7 @@ const DELAY_MS: Record<TooltipDelay, number> = { none: 0, fast: 300, slow: 500 }
 
 export type TooltipProps = Omit<TooltipPrimitive.TooltipProps, 'delayDuration'> & {
   /** Wait before opening on hover: `none` (0 ms), `fast` (300 ms), `slow` (500 ms). Default `none`. */
-  delay?: TooltipDelay;
+  delay?: TooltipDelay | undefined;
 };
 export type TooltipTriggerProps = ComponentPropsWithRef<typeof TooltipPrimitive.Trigger>;
 export type TooltipContentProps = ComponentPropsWithRef<typeof TooltipPrimitive.Content>;

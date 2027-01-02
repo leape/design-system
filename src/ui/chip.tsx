@@ -11,22 +11,22 @@ export type ChipSize = 'xs' | 'sm' | 'md';
 
 export type ChipProps = ComponentPropsWithRef<'button'> & {
   /** Selected (controlled). With one of the three `pressed` props the chip can be selected. */
-  pressed?: boolean;
+  pressed?: boolean | undefined;
   /** Initially selected (uncontrolled). */
-  defaultPressed?: boolean;
-  onPressedChange?: (pressed: boolean) => void;
+  defaultPressed?: boolean | undefined;
+  onPressedChange?: ((pressed: boolean) => void) | undefined;
   /** `outline`: border. `soft`: tinted surface. `solid`: filled. Default `outline`. */
-  appearance?: ChipAppearance;
+  appearance?: ChipAppearance | undefined;
   /** Shows a check mark while selected. `solid` always does, as its fill does not change. */
-  check?: boolean;
+  check?: boolean | undefined;
   /** Height on the shared scale. Default `sm`. */
-  size?: ChipSize;
+  size?: ChipSize | undefined;
   /** Accent colour as HSL channels (`"200 80% 40%"`); sets `--ds-tone` only. */
-  tone?: string;
+  tone?: string | undefined;
   /** Text colour on the accent surface as HSL channels; sets `--ds-tone-foreground` only. */
-  toneForeground?: string;
+  toneForeground?: string | undefined;
   /** Render the single child element (a link) as the chip. Not selectable. */
-  asChild?: boolean;
+  asChild?: boolean | undefined;
 };
 
 /**

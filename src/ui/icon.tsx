@@ -41,18 +41,21 @@ export function useIcon(name: IconName): IconComponent {
 }
 
 type IconSource =
-  | { /** A named design-system icon (overridable via IconProvider). */ name: IconName; as?: never }
+  | {
+      /** A named design-system icon (overridable via IconProvider). */ name: IconName;
+      as?: undefined;
+    }
   | {
       /** Any icon component, e.g. from `@leape/design-system/icons`. */ as: IconComponent;
-      name?: never;
+      name?: undefined;
     };
 
 export type IconProps = IconSource &
   Omit<SVGProps<SVGSVGElement>, 'ref'> & {
     /** Fixed size from tokens. Without it the icon takes the size its container sets (default 1em). */
-    size?: IconSize;
+    size?: IconSize | undefined;
     /** Accessible name. Without it the icon is decorative and hidden from assistive technology. */
-    label?: string;
+    label?: string | undefined;
   };
 
 /** Renders an icon with design-system size and stroke tokens and correct accessibility attributes. */

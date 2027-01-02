@@ -4,7 +4,7 @@ import { cx } from '../lib/cx.js';
 
 type SlottableProps<E extends 'div' | 'h3' | 'p'> = ComponentPropsWithRef<E> & {
   /** Render the single child element with this part's styles instead of the default element. */
-  asChild?: boolean;
+  asChild?: boolean | undefined;
 };
 
 export type CardProps = SlottableProps<'div'>;

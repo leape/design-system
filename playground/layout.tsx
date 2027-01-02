@@ -21,9 +21,9 @@ const CodeContext = createContext<PageCode>({});
 
 type PageSectionProps = {
   page: PlaygroundPage;
-  code?: PageCode;
+  code?: PageCode | undefined;
   /** Rendered component docs (HTML from docs/components) */
-  docs?: string;
+  docs?: string | undefined;
 };
 
 /** One registry page as a labelled section. */

@@ -8,15 +8,15 @@ import { Icon } from './icon.js';
 
 export type LinkProps = ComponentPropsWithRef<'a'> & {
   /** Origin of the product (`"https://example.com"`); absolute URLs on this host stay in the same tab. */
-  ownOrigin?: string;
+  ownOrigin?: string | undefined;
   /** Screen reader hint for links that open a new tab, in the page language (`"opens in a new tab"`). */
-  newTabLabel?: string;
+  newTabLabel?: string | undefined;
   /** Arrow after the text: right for internal, up-right for external targets. Default `false`. */
-  icon?: boolean;
+  icon?: boolean | undefined;
   /** Underline colour on hover as HSL channels (`"200 80% 40%"`); sets `--ds-tone` only. */
-  tone?: string;
+  tone?: string | undefined;
   /** Render the single child element (e.g. a router link) with link styles instead of an `<a>`. */
-  asChild?: boolean;
+  asChild?: boolean | undefined;
 };
 
 /**

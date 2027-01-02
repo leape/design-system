@@ -11,7 +11,7 @@ const TRIGGER = 'button[popovertarget][data-popover-hover]';
 type Timer = ReturnType<typeof setTimeout>;
 interface HoverState {
   trigger: HTMLButtonElement;
-  closing?: Timer;
+  closing?: Timer | undefined;
 }
 
 function popoverOf(trigger: HTMLButtonElement): HTMLElement | null {

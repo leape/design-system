@@ -173,7 +173,8 @@ does not require touching unrelated modules.
 
 A component `<name>` (kebab-case) consists of:
 
-- [ ] `src/ui/<name>.tsx`: the React component(s) and their prop types
+- [ ] `src/ui/<name>.tsx`: the React component(s) and their prop types; optional props accept `undefined`
+      (add the types to `tests/types/optional-props.test.ts`)
 - [ ] `styles/components/<name>.css`: its styles, starting with its usage tokens
 - [ ] `tests/ui/<name>.test.tsx`: unit tests (roles, states, keyboard)
 - [ ] `tests/e2e/<name>.spec.ts`: what only a real browser shows (layout, focus, motion), if needed

@@ -5,9 +5,9 @@ import { Icon } from './icon.js';
 
 export type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'multiple' | 'size'> & {
   /** Shown while nothing is chosen; cannot be chosen itself. The value is then `''`. */
-  placeholder?: string;
+  placeholder?: string | undefined;
   /** Marks the value as invalid: sets `aria-invalid` and the destructive border. */
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 };
 
 /**

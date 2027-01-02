@@ -20,10 +20,10 @@ const ModalOpenContext = createContext(false);
 
 export type ModalRootProps = {
   /** Controlled open state */
-  open?: boolean;
+  open?: boolean | undefined;
   /** Initial open state when uncontrolled. Default `false`. */
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  defaultOpen?: boolean | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
   children?: ReactNode;
 };
 

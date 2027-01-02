@@ -4,7 +4,7 @@ import { useFieldControl } from '../lib/field.js';
 
 export type TextareaProps = ComponentPropsWithRef<'textarea'> & {
   /** Marks the value as invalid: sets `aria-invalid` and the destructive border. */
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 };
 
 /** Multi-line text field (native `<textarea>`); grows with its content where supported. */

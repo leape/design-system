@@ -9,20 +9,20 @@ type LoaderText =
   | {
       /** Visible text next to the indicator. */
       children?: ReactNode;
-      label?: never;
+      label?: undefined;
     }
   | {
       /** What is loading, for screen readers only (`role="status"`). */
-      label?: string;
-      children?: never;
+      label?: string | undefined;
+      children?: undefined;
     };
 
 export type LoaderProps = LoaderText &
   Omit<ComponentPropsWithRef<'span'>, 'children'> & {
     /** `spinner` for loading content, `dots` for an answer being written. Default `spinner`. */
-    variant?: LoaderVariant;
+    variant?: LoaderVariant | undefined;
     /** Fixed size from the icon tokens. Without it the indicator follows the font size (`1em`). */
-    size?: LoaderSize;
+    size?: LoaderSize | undefined;
   };
 
 /**

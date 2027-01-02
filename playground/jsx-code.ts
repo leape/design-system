@@ -13,7 +13,7 @@ export type JsxNode = {
   from?: string;
   /** `undefined` and `false` are left out */
   props?: Record<string, string | boolean | Reference | Item[] | undefined>;
-  children?: (JsxNode | string)[];
+  children?: (JsxNode | string)[] | undefined;
 };
 
 /** An object in a list prop, e.g. an entry of `items`. */
