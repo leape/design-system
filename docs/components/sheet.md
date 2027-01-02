@@ -64,7 +64,7 @@ import {
 
 <Sheet>
   <SheetTrigger asChild>
-    <Button variant="outline">Sort</Button>
+    <Button>Sort</Button>
   </SheetTrigger>
   <SheetContent>
     <SheetHeader>
@@ -74,7 +74,7 @@ import {
     {/* options */}
     <SheetFooter>
       <SheetClose asChild>
-        <Button>Done</Button>
+        <Button variant="primary">Done</Button>
       </SheetClose>
     </SheetFooter>
   </SheetContent>

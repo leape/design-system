@@ -13,7 +13,7 @@ Short, non-blocking notification at the bottom edge, optionally with one action 
 | `Toast`            | `li`                        | `ds-toast ds-toast--<variant>`              |
 | `ToastTitle`       | `div`                       | `ds-toast-title`                            |
 | `ToastDescription` | `div`                       | `ds-toast-description`                      |
-| `ToastAction`      | DS `Button` (outline, sm)   | `ds-button … ds-toast-action`               |
+| `ToastAction`      | DS `Button` (sm)            | `ds-button … ds-toast-action`               |
 | `ToastClose`       | DS `IconButton` (ghost, sm) | `ds-button … ds-icon-button ds-toast-close` |
 
 ## Props
@@ -42,10 +42,11 @@ Usage tokens: on `.ds-toast-viewport` `--ds-toast-viewport-width` (26rem),
 `--ds-toast-background`, `--ds-toast-foreground`, `--ds-toast-border-color`,
 `--ds-toast-muted-foreground`, `--ds-toast-hover-background`.
 
-## Accent interface
+## Colours
 
-None. `default` uses `--popover`, `destructive` uses `--destructive` /
-`--destructive-foreground`.
+`default` uses `--popover`. `destructive` has the colour `critical` and the material `origin`, and its buttons adapt to
+it, see [Colours](../colors.md). `ToastAction` takes the variants of [Button](button.md#variants), `ToastClose` is always
+`ghost`.
 
 ## Accessibility
 

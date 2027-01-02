@@ -24,14 +24,21 @@
   --ds-color-14: #ffffff;
   --ds-color-origin: #18181b;
   --ds-color-origin-hover: #28282b;
+  --ds-color-origin-hover-2: #3a3a3c;
   --ds-color-on-origin: #ffffff;
+  --ds-color-on-origin-line: #ffffff3d;
   --ds-color-inverse: #000000;
   --ds-color-origin-dark: #fafafa;
   --ds-color-origin-hover-dark: #e3e3e3;
+  --ds-color-origin-hover-2-dark: #cdcdcd;
   --ds-color-on-origin-dark: #000000;
+  --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
+  --ds-is-primary: ;
+  --ds-is-critical: ;
   --ds-color-vibrant: #9d9da4;
   --ds-color-vibrant-hover: #888890;
+  --ds-color-vibrant-hover-2: #76767f;
 }
 
 [data-ds-color='yellow'] {
@@ -52,14 +59,21 @@
   --ds-color-14: #fcf9ee;
   --ds-color-origin: #ffd400;
   --ds-color-origin-hover: #e5be00;
+  --ds-color-origin-hover-2: #cba900;
   --ds-color-on-origin: #000000;
+  --ds-color-on-origin-line: #00000029;
   --ds-color-inverse: #ffffff;
   --ds-color-origin-dark: #ffd400;
   --ds-color-origin-hover-dark: #e5be00;
+  --ds-color-origin-hover-2-dark: #cba900;
   --ds-color-on-origin-dark: #000000;
+  --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
+  --ds-is-primary: ;
+  --ds-is-critical: ;
   --ds-color-vibrant: #fbd100;
   --ds-color-vibrant-hover: #e1bb00;
+  --ds-color-vibrant-hover-2: #cba800;
 }
 
 [data-ds-color='orange'],
@@ -81,14 +95,21 @@
   --ds-color-14: #fef8f6;
   --ds-color-origin: #f57c00;
   --ds-color-origin-hover: #ff9963;
+  --ds-color-origin-hover-2: #ffb89d;
   --ds-color-on-origin: #000000;
+  --ds-color-on-origin-line: #00000029;
   --ds-color-inverse: #ffffff;
   --ds-color-origin-dark: #f57c00;
   --ds-color-origin-hover-dark: #ff9963;
+  --ds-color-origin-hover-2-dark: #ffb89d;
   --ds-color-on-origin-dark: #000000;
+  --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
+  --ds-is-primary: ;
+  --ds-is-critical: ;
   --ds-color-vibrant: #fe8100;
   --ds-color-vibrant-hover: #de7000;
+  --ds-color-vibrant-hover-2: #c36100;
 }
 
 [data-ds-color='red'],
@@ -110,14 +131,21 @@
   --ds-color-14: #fef8f8;
   --ds-color-origin: #d92632;
   --ds-color-origin-hover: #bd0018;
+  --ds-color-origin-hover-2: #990012;
   --ds-color-on-origin: #ffffff;
+  --ds-color-on-origin-line: #ffffff3d;
   --ds-color-inverse: #000000;
   --ds-color-origin-dark: #d92632;
   --ds-color-origin-hover-dark: #bd0018;
+  --ds-color-origin-hover-2-dark: #990012;
   --ds-color-on-origin-dark: #ffffff;
+  --ds-color-on-origin-line-dark: #ffffff3d;
   --ds-color-inverse-dark: #000000;
+  --ds-is-primary: ;
+  --ds-is-critical: initial;
   --ds-color-vibrant: #f6777b;
   --ds-color-vibrant-hover: #f54b52;
+  --ds-color-vibrant-hover-2: #e52935;
 }
 
 [data-ds-color='pink'] {
@@ -138,14 +166,21 @@
   --ds-color-14: #fef8fa;
   --ds-color-origin: #e0408f;
   --ds-color-origin-hover: #f75aa4;
+  --ds-color-origin-hover-2: #ff80b6;
   --ds-color-on-origin: #000000;
+  --ds-color-on-origin-line: #00000029;
   --ds-color-inverse: #ffffff;
   --ds-color-origin-dark: #e0408f;
   --ds-color-origin-hover-dark: #f75aa4;
+  --ds-color-origin-hover-2-dark: #ff80b6;
   --ds-color-on-origin-dark: #000000;
+  --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
+  --ds-is-primary: ;
+  --ds-is-critical: ;
   --ds-color-vibrant: #ed77a9;
   --ds-color-vibrant-hover: #ea4c98;
+  --ds-color-vibrant-hover-2: #d13b85;
 }
 
 [data-ds-color='violet'],
@@ -167,14 +202,21 @@
   --ds-color-14: #faf9fe;
   --ds-color-origin: #7c3aed;
   --ds-color-origin-hover: #6c00e2;
+  --ds-color-origin-hover-2: #5500b4;
   --ds-color-on-origin: #ffffff;
+  --ds-color-on-origin-line: #ffffff3d;
   --ds-color-inverse: #000000;
   --ds-color-origin-dark: #7c3aed;
   --ds-color-origin-hover-dark: #6c00e2;
+  --ds-color-origin-hover-2-dark: #5500b4;
   --ds-color-on-origin-dark: #ffffff;
+  --ds-color-on-origin-line-dark: #ffffff3d;
   --ds-color-inverse-dark: #000000;
+  --ds-is-primary: initial;
+  --ds-is-critical: ;
   --ds-color-vibrant: #a98df6;
   --ds-color-vibrant-hover: #9771f3;
+  --ds-color-vibrant-hover-2: #8957f0;
 }
 
 [data-ds-color='blue'],
@@ -196,14 +238,21 @@
   --ds-color-14: #f8f9fe;
   --ds-color-origin: #2563eb;
   --ds-color-origin-hover: #0050cd;
+  --ds-color-origin-hover-2: #003fa5;
   --ds-color-on-origin: #ffffff;
+  --ds-color-on-origin-line: #ffffff3d;
   --ds-color-inverse: #000000;
   --ds-color-origin-dark: #2563eb;
   --ds-color-origin-hover-dark: #0050cd;
+  --ds-color-origin-hover-2-dark: #003fa5;
   --ds-color-on-origin-dark: #ffffff;
+  --ds-color-on-origin-line-dark: #ffffff3d;
   --ds-color-inverse-dark: #000000;
+  --ds-is-primary: ;
+  --ds-is-critical: ;
   --ds-color-vibrant: #8298f8;
   --ds-color-vibrant-hover: #5f81f6;
+  --ds-color-vibrant-hover-2: #396df4;
 }
 
 [data-ds-color='turquoise'] {
@@ -224,14 +273,21 @@
   --ds-color-14: #effcfa;
   --ds-color-origin: #0d9488;
   --ds-color-origin-hover: #3ca99d;
+  --ds-color-origin-hover-2: #59beb2;
   --ds-color-on-origin: #000000;
+  --ds-color-on-origin-line: #00000029;
   --ds-color-inverse: #ffffff;
   --ds-color-origin-dark: #0d9488;
   --ds-color-origin-hover-dark: #3ca99d;
+  --ds-color-origin-hover-2-dark: #59beb2;
   --ds-color-on-origin-dark: #000000;
+  --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
+  --ds-is-primary: ;
+  --ds-is-critical: ;
   --ds-color-vibrant: #1ceddb;
   --ds-color-vibrant-hover: #18d5c4;
+  --ds-color-vibrant-hover-2: #14bfb0;
 }
 
 [data-ds-color='green'],
@@ -253,14 +309,21 @@
   --ds-color-14: #f3fcf2;
   --ds-color-origin: #4d9f3a;
   --ds-color-origin-hover: #64b454;
+  --ds-color-origin-hover-2: #7bca6d;
   --ds-color-on-origin: #000000;
+  --ds-color-on-origin-line: #00000029;
   --ds-color-inverse: #ffffff;
   --ds-color-origin-dark: #4d9f3a;
   --ds-color-origin-hover-dark: #64b454;
+  --ds-color-origin-hover-2-dark: #7bca6d;
   --ds-color-on-origin-dark: #000000;
+  --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
+  --ds-is-primary: ;
+  --ds-is-critical: ;
   --ds-color-vibrant: #77ee5b;
   --ds-color-vibrant-hover: #6ad651;
+  --ds-color-vibrant-hover-2: #5fc048;
 }
 
 /* Materials: switches only, so a change of colour further down keeps the material */
@@ -356,8 +419,26 @@
 [data-ds-color]:where(:not([data-ds-material])) {
   --ds-surface-on: var(--ds-color-on-origin);
   --ds-surface-on-dark: var(--ds-color-on-origin-dark);
+  --ds-surface-on-line: var(--ds-color-on-origin-line);
+  --ds-surface-on-line-dark: var(--ds-color-on-origin-line-dark);
   --ds-surface-inverse: var(--ds-color-inverse);
   --ds-surface-inverse-dark: var(--ds-color-inverse-dark);
+}
+
+/*
+ * Takes away the see-through line of a Button in the colour of the surface around it (button.css).
+ * The button itself is left out. "* 0" and not "- 100%",
+ * which minifiers break by removing the space.
+ */
+:root,
+[data-ds-material='filled-1']:where(:not(.ds-button)),
+[data-ds-material='filled-2']:where(:not(.ds-button)),
+[data-ds-material='inverted']:where(:not(.ds-button)),
+[data-ds-material='vibrant']:where(:not(.ds-button)),
+[data-ds-material='origin']:where(:not(.ds-button)),
+[data-ds-color]:where(:not([data-ds-material])):where(:not(.ds-button)) {
+  --ds-around-primary: var(--ds-on-origin, var(--ds-is-primary, * 0));
+  --ds-around-critical: var(--ds-on-origin, var(--ds-is-critical, * 0));
 }
 
 /*
@@ -416,6 +497,24 @@
     var(--ds-on-inverted, light-dark(var(--ds-color-0), var(--ds-color-14)))
     var(--ds-on-vibrant, var(--ds-color-14))
     var(--ds-on-origin, light-dark(var(--ds-surface-inverse), var(--ds-surface-inverse-dark)));
+  --ds-color-raised: var(--ds-on-filled-1, light-dark(var(--ds-color-13), var(--ds-color-1)))
+    var(--ds-on-filled-2, light-dark(var(--ds-color-11), var(--ds-color-3)))
+    var(--ds-on-inverted, light-dark(var(--ds-color-2), var(--ds-color-13)))
+    var(--ds-on-vibrant, var(--ds-color-vibrant-hover))
+    var(--ds-on-origin, light-dark(var(--ds-color-origin-hover), var(--ds-color-origin-hover-dark)));
+  --ds-color-raised-hover: var(--ds-on-filled-1, light-dark(var(--ds-color-11), var(--ds-color-3)))
+    var(--ds-on-filled-2, light-dark(var(--ds-color-10), var(--ds-color-4)))
+    var(--ds-on-inverted, light-dark(var(--ds-color-4), var(--ds-color-11)))
+    var(--ds-on-vibrant, var(--ds-color-vibrant-hover-2))
+    var(
+      --ds-on-origin,
+      light-dark(var(--ds-color-origin-hover-2), var(--ds-color-origin-hover-2-dark))
+    );
+  --ds-color-on-raised: var(--ds-on-filled-1, light-dark(var(--ds-color-1), var(--ds-color-12)))
+    var(--ds-on-filled-2, light-dark(var(--ds-color-1), var(--ds-color-12)))
+    var(--ds-on-inverted, light-dark(var(--ds-color-14), var(--ds-color-3)))
+    var(--ds-on-vibrant, #000)
+    var(--ds-on-origin, light-dark(var(--ds-color-on-origin), var(--ds-color-on-origin-dark)));
   --ds-color-icon: var(--ds-on-filled-1, var(--ds-color-7)) var(--ds-on-filled-2, var(--ds-color-7))
     var(--ds-on-inverted, var(--ds-color-7)) var(--ds-on-vibrant, var(--ds-color-3))
     var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
@@ -428,25 +527,25 @@
       --ds-on-filled-1,
       light-dark(
         color-mix(in srgb, var(--ds-color-1) 16%, transparent),
-        color-mix(in srgb, var(--ds-color-13) 24%, transparent)
+        color-mix(in srgb, var(--ds-color-12) 24%, transparent)
       )
     )
     var(
       --ds-on-filled-2,
       light-dark(
         color-mix(in srgb, var(--ds-color-1) 16%, transparent),
-        color-mix(in srgb, var(--ds-color-13) 24%, transparent)
+        color-mix(in srgb, var(--ds-color-12) 24%, transparent)
       )
     )
-    var(--ds-on-inverted, light-dark(var(--ds-color-4), var(--ds-color-11)))
-    var(--ds-on-vibrant, var(--ds-color-6))
     var(
-      --ds-on-origin,
+      --ds-on-inverted,
       light-dark(
-        color-mix(in srgb, var(--ds-surface-on) 16%, transparent),
-        color-mix(in srgb, var(--ds-surface-on-dark) 16%, transparent)
+        color-mix(in srgb, var(--ds-color-14) 24%, transparent),
+        color-mix(in srgb, var(--ds-color-3) 16%, transparent)
       )
-    );
+    )
+    var(--ds-on-vibrant, color-mix(in srgb, #000 16%, transparent))
+    var(--ds-on-origin, light-dark(var(--ds-surface-on-line), var(--ds-surface-on-line-dark)));
   --ds-color-bg: var(
       --ds-over-none,
       var(--ds-on-filled-1, light-dark(var(--ds-color-14), var(--ds-color-0)))

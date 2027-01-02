@@ -55,11 +55,11 @@
   outline-offset: var(--ds-focus-ring-offset);
 }
 .ds-toast:where(.ds-toast--destructive) {
-  --ds-toast-background: hsl(var(--destructive));
-  --ds-toast-foreground: hsl(var(--destructive-foreground));
-  --ds-toast-border-color: hsl(var(--destructive));
-  --ds-toast-muted-foreground: hsl(var(--destructive-foreground));
-  --ds-toast-hover-background: hsl(var(--destructive-foreground) / 0.15);
+  --ds-toast-background: var(--ds-color-bg);
+  --ds-toast-foreground: var(--ds-color-text);
+  --ds-toast-border-color: var(--ds-color-line);
+  --ds-toast-muted-foreground: var(--ds-color-text);
+  --ds-toast-hover-background: var(--ds-color-bg-hover);
 }
 /* Enter and exit: one animation per state (Radix Presence unmounts on animationend) */
 .ds-toast:where([data-state='open']) {

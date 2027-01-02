@@ -21,7 +21,7 @@ The values live in `styles/tokens/semantic.css`, the steps of a component in its
 
 ```tsx
 // Same height: sm exists in all three
-<Button size="sm">Save</Button>
+<Button variant="primary" size="sm">Save</Button>
 <Chip size="sm" onClick={addTag}>Add tag</Chip>
 <Badge size="sm">Draft</Badge>
 ```

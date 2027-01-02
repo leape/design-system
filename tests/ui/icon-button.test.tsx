@@ -30,12 +30,12 @@ describe('IconButton', () => {
   it('merges className, passes variant and forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>();
     render(
-      <IconButton label="Add" variant="outline" className="product" ref={ref}>
+      <IconButton label="Add" variant="primary" className="product" ref={ref}>
         {icon}
       </IconButton>,
     );
     const button = screen.getByRole('button', { name: 'Add' });
-    expect(button).toHaveClass('ds-button--outline', 'product');
+    expect(button).toHaveClass('ds-button--primary', 'product');
     expect(ref.current).toBe(button);
   });
 

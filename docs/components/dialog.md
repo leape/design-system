@@ -64,7 +64,7 @@ import {
 
 <Dialog>
   <DialogTrigger asChild>
-    <Button variant="outline">Delete</Button>
+    <Button>Delete</Button>
   </DialogTrigger>
   <DialogContent>
     <DialogHeader>
@@ -73,7 +73,7 @@ import {
     </DialogHeader>
     <DialogFooter>
       <DialogClose asChild>
-        <Button variant="outline">Cancel</Button>
+        <Button>Cancel</Button>
       </DialogClose>
       <Button variant="destructive" onClick={remove}>
         Delete

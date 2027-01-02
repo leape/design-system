@@ -114,17 +114,37 @@ const SHARED_CHROMA = LIGHTNESS.map((l) =>
 );
 
 /** What `origin` needs: the colour itself, its hover and the text on it. */
-type Origin = { base: string; hover: string; on: string; inverse: string };
+type Origin = {
+  base: string;
+  hover: string;
+  hover2: string;
+  on: string;
+  onLine: string;
+  inverse: string;
+};
 
 export type ColorScale = {
   /** Steps 0 (dark) to 14 (light) */
   steps: string[];
   origin: { light: Origin; dark: Origin };
-  vibrant: { base: string; hover: string };
+  vibrant: { base: string; hover: string; hover2: string };
 };
 
 /** One colour, or one per theme. `scale` is the colour the steps come from, `light` by default. */
 export type ColorInput = string | { light: string; dark: string; scale?: string | undefined };
+
+/*
+ * Lines are the text colour, see-through. Thin lines look weaker on a dark background, so they get
+ * more contrast there. That depends only on the background, not on theme, colour or material.
+ */
+const LINE_ON_LIGHT = 0.16;
+const LINE_ON_DARK = 0.24;
+
+const translucent = (hex: string, opacity: number) =>
+  hex +
+  Math.round(opacity * 255)
+    .toString(16)
+    .padStart(2, '0');
 
 /** Text is black or white, whichever has more contrast. Hover moves away from the text. */
 function originOf(base: string): Origin {
@@ -132,11 +152,18 @@ function originOf(base: string): Origin {
   const whiteText = contrast('#ffffff', base) >= contrast('#000000', base);
   // Nearly black and nearly white have no room left in that direction
   const darker = whiteText ? l > 16 : l > 86;
-  const hoverL = l + (darker ? -8 : 8);
+  const moved = (by: number) => {
+    const to = l + (darker ? -by : by);
+    return lchToHex(to, Math.min(c, maxChroma(to, h)), h);
+  };
   return {
     base,
-    hover: lchToHex(hoverL, Math.min(c, maxChroma(hoverL, h)), h),
+    hover: moved(8),
+    hover2: moved(16),
     on: whiteText ? '#ffffff' : '#000000',
+    onLine: whiteText
+      ? translucent('#ffffff', LINE_ON_DARK)
+      : translucent('#000000', LINE_ON_LIGHT),
     inverse: whiteText ? '#000000' : '#ffffff',
   };
 }
@@ -184,7 +211,11 @@ export function colorScale(input: ColorInput): ColorScale {
   return {
     steps: lightness.map((l, step) => lchToHex(l, chroma[step]!, hueAt(l))),
     origin: { light: originOf(light), dark: originOf(dark) },
-    vibrant: { base: vibrantAt(vibrantL), hover: vibrantAt(vibrantL - 8) },
+    vibrant: {
+      base: vibrantAt(vibrantL),
+      hover: vibrantAt(vibrantL - 8),
+      hover2: vibrantAt(vibrantL - 15),
+    },
   };
 }
 
@@ -195,11 +226,14 @@ export type ColorRef =
   | number
   | 'origin'
   | 'originHover'
+  | 'originHover2'
   | 'onOrigin'
   | 'on'
+  | 'onLine'
   | 'inverse'
   | 'vibrant'
   | 'vibrantHover'
+  | 'vibrantHover2'
   | 'black'
   | 'white';
 /** Opaque, or `[colour, opacity]`. */
@@ -220,6 +254,10 @@ export type Surface = {
   strong: Pair<ColorRef>;
   strongHover: Pair<ColorRef>;
   onStrong: Pair<ColorRef>;
+  /** Background one step away from the surface, e.g. for a `filled` Button, and the text on it */
+  raised: Pair<ColorRef>;
+  raisedHover: Pair<ColorRef>;
+  onRaised: Pair<ColorRef>;
   /** Icons and field borders */
   icon: Pair<ColorRef>;
   line: Pair;
@@ -235,19 +273,19 @@ const filled = {
   strong: ['origin', 'origin'],
   strongHover: ['originHover', 'originHover'],
   onStrong: ['onOrigin', 'onOrigin'],
+  onRaised: [1, 12],
   icon: [7, 7],
-  // Thin lines look weaker on a dark background, so they get more contrast there
   line: [
-    [1, 0.16],
-    [13, 0.24],
+    [1, LINE_ON_LIGHT],
+    [12, LINE_ON_DARK],
   ],
   tint: [6, 9],
 } satisfies Partial<Surface>;
 
 /** Materials with a background of their own. They set every colour. */
 export const surfaces = {
-  'filled-1': { bg: [14, 0], bgHover: [12, 2], ...filled },
-  'filled-2': { bg: [13, 1], bgHover: [11, 3], ...filled },
+  'filled-1': { bg: [14, 0], bgHover: [12, 2], raised: [13, 1], raisedHover: [11, 3], ...filled },
+  'filled-2': { bg: [13, 1], bgHover: [11, 3], raised: [11, 3], raisedHover: [10, 4], ...filled },
   inverted: {
     bg: [0, 14],
     bgHover: [2, 12],
@@ -258,8 +296,14 @@ export const surfaces = {
     strong: [8, 6],
     strongHover: [10, 4],
     onStrong: [0, 14],
+    raised: [2, 13],
+    raisedHover: [4, 11],
+    onRaised: [14, 3],
     icon: [7, 7],
-    line: [4, 11],
+    line: [
+      [14, LINE_ON_DARK],
+      [3, LINE_ON_LIGHT],
+    ],
     tint: [9, 6],
   },
   vibrant: {
@@ -272,8 +316,14 @@ export const surfaces = {
     strong: [3, 3],
     strongHover: [1, 1],
     onStrong: [14, 14],
+    raised: ['vibrantHover', 'vibrantHover'],
+    raisedHover: ['vibrantHover2', 'vibrantHover2'],
+    onRaised: ['black', 'black'],
     icon: [3, 3],
-    line: [6, 6],
+    line: [
+      ['black', LINE_ON_LIGHT],
+      ['black', LINE_ON_LIGHT],
+    ],
     tint: ['white', 'white'],
   },
   origin: {
@@ -286,11 +336,11 @@ export const surfaces = {
     strong: ['on', 'on'],
     strongHover: ['on', 'on'],
     onStrong: ['inverse', 'inverse'],
+    raised: ['originHover', 'originHover'],
+    raisedHover: ['originHover2', 'originHover2'],
+    onRaised: ['onOrigin', 'onOrigin'],
     icon: ['on', 'on'],
-    line: [
-      ['on', 0.16],
-      ['on', 0.16],
-    ],
+    line: ['onLine', 'onLine'],
     tint: ['inverse', 'inverse'],
   },
 } satisfies Record<string, Surface>;
@@ -360,11 +410,14 @@ export const defaultTheme: ColorTheme = {
 const refVar: Record<Exclude<ColorRef, number>, Pair<string>> = {
   origin: ['var(--ds-color-origin)', 'var(--ds-color-origin-dark)'],
   originHover: ['var(--ds-color-origin-hover)', 'var(--ds-color-origin-hover-dark)'],
+  originHover2: ['var(--ds-color-origin-hover-2)', 'var(--ds-color-origin-hover-2-dark)'],
   onOrigin: ['var(--ds-color-on-origin)', 'var(--ds-color-on-origin-dark)'],
   on: ['var(--ds-surface-on)', 'var(--ds-surface-on-dark)'],
+  onLine: ['var(--ds-surface-on-line)', 'var(--ds-surface-on-line-dark)'],
   inverse: ['var(--ds-surface-inverse)', 'var(--ds-surface-inverse-dark)'],
   vibrant: ['var(--ds-color-vibrant)', 'var(--ds-color-vibrant)'],
   vibrantHover: ['var(--ds-color-vibrant-hover)', 'var(--ds-color-vibrant-hover)'],
+  vibrantHover2: ['var(--ds-color-vibrant-hover-2)', 'var(--ds-color-vibrant-hover-2)'],
   black: ['#000', '#000'],
   white: ['#fff', '#fff'],
 };
@@ -428,6 +481,9 @@ function checkTheme({ colors, roles }: ColorTheme): void {
   }
 }
 
+/** Roles with a button of their own (button.css). On a surface in the same colour it gets a strong line. */
+const BUTTON_ROLES = ['primary', 'critical'] as const;
+
 /** One rule per colour, for the colour and the roles that use it. */
 function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)): string {
   return names
@@ -440,16 +496,20 @@ function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)):
         ...steps.map((hex, step) => `--ds-color-${step}: ${hex};`),
         ...(['light', 'dark'] as const).flatMap((theme) => {
           const suffix = theme === 'dark' ? '-dark' : '';
-          const { base, hover, on, inverse } = origin[theme];
+          const { base, hover, hover2, on, onLine, inverse } = origin[theme];
           return [
             `--ds-color-origin${suffix}: ${base};`,
             `--ds-color-origin-hover${suffix}: ${hover};`,
+            `--ds-color-origin-hover-2${suffix}: ${hover2};`,
             `--ds-color-on-origin${suffix}: ${on};`,
+            `--ds-color-on-origin-line${suffix}: ${onLine};`,
             `--ds-color-inverse${suffix}: ${inverse};`,
           ];
         }),
+        ...BUTTON_ROLES.map((role) => `--ds-is-${role}: ${own.includes(role) ? 'initial' : ''};`),
         `--ds-color-vibrant: ${vibrant.base};`,
         `--ds-color-vibrant-hover: ${vibrant.hover};`,
+        `--ds-color-vibrant-hover-2: ${vibrant.hover2};`,
       ];
       const selectors = [...root, ...[name, ...own].map(colorSelector)];
       return `${selectors.join(',\n')} {\n${declarations.map((line) => `  ${line}`).join('\n')}\n}`;
@@ -482,7 +542,12 @@ export function productCss(product: ProductColors): string {
   const names = Object.keys(theme.colors).filter(
     (name) =>
       Object.hasOwn(product.colors ?? {}, name) ||
-      roleNames.some((role) => theme.roles[role] === name && defaultTheme.roles[role] !== name),
+      // The colour a role gets, and the one it had before
+      roleNames.some(
+        (role) =>
+          theme.roles[role] !== defaultTheme.roles[role] &&
+          [theme.roles[role], defaultTheme.roles[role]].includes(name),
+      ),
   );
   return `/* Generated by ds-colors. Do not edit, change the colour file instead. */\n${colorRules(theme, names)}\n`;
 }
@@ -513,8 +578,25 @@ ${overlayNames.map((name) => `${materialSelector(name)} { ${switches('over', ['n
 :root, ${surfaceNames.map(materialSelector).join(', ')}, [data-ds-color]:where(:not([data-ds-material])) {
   --ds-surface-on: var(--ds-color-on-origin);
   --ds-surface-on-dark: var(--ds-color-on-origin-dark);
+  --ds-surface-on-line: var(--ds-color-on-origin-line);
+  --ds-surface-on-line-dark: var(--ds-color-on-origin-line-dark);
   --ds-surface-inverse: var(--ds-color-inverse);
   --ds-surface-inverse-dark: var(--ds-color-inverse-dark);
+}
+
+/*
+ * Takes away the see-through line of a Button in the colour of the surface around it (button.css).
+ * The button itself is left out. "* 0" and not "- 100%",
+ * which minifiers break by removing the space.
+ */
+${[
+  ':root',
+  ...surfaceNames.map(materialSelector),
+  '[data-ds-color]:where(:not([data-ds-material]))',
+]
+  .map((selector) => (selector === ':root' ? selector : `${selector}:where(:not(.ds-button))`))
+  .join(', ')} {
+${BUTTON_ROLES.map((role) => `  --ds-around-${role}: var(--ds-on-origin, var(--ds-is-${role}, * 0));`).join('\n')}
 }
 
 /*
@@ -529,6 +611,9 @@ ${overlayNames.map((name) => `${materialSelector(name)} { ${switches('over', ['n
   --ds-color-strong: ${bySurface('strong')};
   --ds-color-strong-hover: ${bySurface('strongHover')};
   --ds-color-on-strong: ${bySurface('onStrong')};
+  --ds-color-raised: ${bySurface('raised')};
+  --ds-color-raised-hover: ${bySurface('raisedHover')};
+  --ds-color-on-raised: ${bySurface('onRaised')};
   --ds-color-icon: ${bySurface('icon')};
   --ds-surface-tint: ${bySurface('tint')};
   --ds-surface-line: ${bySurface('line')};

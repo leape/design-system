@@ -20,7 +20,7 @@ export default function SheetPage() {
       <Demo title="Bottom sheet">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline">Open sheet</Button>
+            <Button>Open sheet</Button>
           </SheetTrigger>
           <SheetContent>
             <SheetHeader>
@@ -33,7 +33,7 @@ export default function SheetPage() {
             </RadioGroup>
             <SheetFooter>
               <SheetClose asChild>
-                <Button>Done</Button>
+                <Button variant="primary">Done</Button>
               </SheetClose>
             </SheetFooter>
           </SheetContent>
@@ -42,7 +42,7 @@ export default function SheetPage() {
       <Demo title="Long content (scrolls inside, at most 85dvh)">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline">Open long sheet</Button>
+            <Button>Open long sheet</Button>
           </SheetTrigger>
           <SheetContent>
             <SheetHeader>
@@ -56,7 +56,7 @@ export default function SheetPage() {
             ))}
             <SheetFooter>
               <SheetClose asChild>
-                <Button>Close</Button>
+                <Button variant="primary">Close</Button>
               </SheetClose>
             </SheetFooter>
           </SheetContent>

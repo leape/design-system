@@ -54,7 +54,8 @@ over the anchor (after the delay) and at once when the trigger has keyboard focu
 <span class="ds-tooltip-anchor" data-delay="fast">
   <button
     type="button"
-    class="ds-button ds-button--ghost ds-button--icon ds-icon-button"
+    class="ds-button ds-button--icon ds-icon-button"
+    data-ds-material="transparent"
     aria-label="Copy link"
     aria-describedby="copy-tip"
   >

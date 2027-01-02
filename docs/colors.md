@@ -2,7 +2,8 @@
 
 How to colour an area so that text, lines and surfaces fit together and can be read, in light and dark.
 
-Badge, Chip and Link use these tokens through `color` and `material`. The other components follow.
+Button, IconButton, Badge, Chip and Link use these tokens through `color` and `material`. The other components follow.
+Until then, do not put a Card, field or menu in an area with the materials `inverted`, `vibrant` or `origin`.
 
 ## Use
 
@@ -38,6 +39,8 @@ attribute the colour is `neutral` and the material `filled-1`.
 | `--ds-color-on-accent`                         | Text on `--ds-color-accent` as a background             | 4.5:1    |
 | `--ds-color-strong`, `--ds-color-strong-hover` | Background that stands out, e.g. for something selected |          |
 | `--ds-color-on-strong`                         | Text on `--ds-color-strong`, also on hover              | 4.5:1    |
+| `--ds-color-raised`, `--ds-color-raised-hover` | Background one step away from the surface               |          |
+| `--ds-color-on-raised`                         | Text on `--ds-color-raised`, also on hover              | 4.5:1    |
 | `--ds-color-icon`                              | Icons and field borders, not on hover                   | 3:1      |
 | `--ds-color-line`                              | Decorative lines and borders                            | none     |
 
@@ -58,6 +61,9 @@ Materials belong to components with a surface. Plain text and icons, such as Lin
 component takes the colour of the area it is in.
 
 ## Roles
+
+Only the theme decides which colour a role has. Variants that stand for a role, such as a `primary` or `destructive`
+Button, therefore do not take a `color`.
 
 | Role       | Default | Use                                                   |
 | ---------- | ------- | ----------------------------------------------------- |
@@ -129,10 +135,14 @@ calculated, so there is nothing to check by hand.
 | `semi-transparent` | Slightly tinted               |
 | `transparent`      | Nothing, tinted only on hover |
 
+Lines are the text colour, see-through: 16 % on light and 24 % on dark backgrounds, as thin lines look weaker there.
+
 An overlay has no surface of its own. It keeps the text, icon and line colours of the surface below.
 
 ## Limits
 
+- Something inside a selected chip or a `filled` button, such as a Badge, does not know that fill. Use plain text and
+  icons there.
 - On `origin`, an element inside an overlay that changes only the colour gets the wrong text colour. Set a material on it
   as well.
 - Overlays inside overlays add up their tint. The contrast is tested for one overlay on a surface.

@@ -39,7 +39,7 @@ function Example({ inner = false }: { inner?: boolean }) {
         )}
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button>Cancel</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

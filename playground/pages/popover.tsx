@@ -43,7 +43,7 @@ export default function PopoverPage() {
       <Demo title="Also on hover">
         <Popover openOnHover>
           <PopoverTrigger asChild>
-            <Button variant="outline">How we count</Button>
+            <Button>How we count</Button>
           </PopoverTrigger>
           <PopoverContent aria-label="How we count">
             Every entry counts once, also if it was edited later.
@@ -53,7 +53,7 @@ export default function PopoverPage() {
       <Demo title="With controls">
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline">
+            <Button>
               <Icon as={SlidersHorizontal} />
               View options
             </Button>
@@ -66,7 +66,9 @@ export default function PopoverPage() {
                 <span aria-hidden="true">Show weekends</span>
               </div>
               <PopoverClose asChild>
-                <Button size="sm">Done</Button>
+                <Button variant="primary" size="sm">
+                  Done
+                </Button>
               </PopoverClose>
             </div>
           </PopoverContent>
@@ -76,7 +78,7 @@ export default function PopoverPage() {
         {SIDES.map((side) => (
           <Popover key={side}>
             <PopoverTrigger asChild>
-              <Button variant="outline">Popover {side}</Button>
+              <Button>Popover {side}</Button>
             </PopoverTrigger>
             <PopoverContent side={side} aria-label={`Placed ${side}`}>
               {`Placed ${side}`}
@@ -89,7 +91,8 @@ export default function PopoverPage() {
           <span key={side}>
             <button
               type="button"
-              className="ds-button ds-button--outline ds-button--md"
+              className="ds-button ds-button--md"
+              data-ds-material="outlined"
               popoverTarget={`native-popover-${side}`}
             >
               Native {side}
@@ -110,7 +113,8 @@ export default function PopoverPage() {
         <span>
           <button
             type="button"
-            className="ds-button ds-button--outline ds-button--md"
+            className="ds-button ds-button--md"
+            data-ds-material="outlined"
             popoverTarget="native-popover-hover"
             data-popover-hover=""
           >
@@ -132,18 +136,20 @@ export default function PopoverPage() {
       <Demo title="Inside a dialog">
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline">Dialog with popover</Button>
+            <Button>Dialog with popover</Button>
           </DialogTrigger>
           <DialogContent aria-describedby={undefined}>
             <DialogTitle>Share list</DialogTitle>
             <Popover>
               <PopoverTrigger asChild>
-                <Button variant="outline">Who can see this?</Button>
+                <Button>Who can see this?</Button>
               </PopoverTrigger>
               <PopoverContent aria-label="Visibility">
                 <div className="pg-stack">
                   Only people with the link.
-                  <Button size="sm">Copy link</Button>
+                  <Button variant="primary" size="sm">
+                    Copy link
+                  </Button>
                 </div>
               </PopoverContent>
             </Popover>

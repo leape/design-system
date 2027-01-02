@@ -1,13 +1,15 @@
+import type { Material } from '../../src/colors.js';
 import { Button, type ButtonSize, type ButtonVariant } from '../../src/ui/button.js';
 import { Comparison, Demo } from '../layout.js';
 
-const variants: ButtonVariant[] = [
-  'default',
-  'secondary',
-  'outline',
-  'ghost',
-  'destructive',
-  'link',
+const variants: ButtonVariant[] = ['default', 'filled', 'primary', 'destructive', 'ghost', 'link'];
+const materials: Material[] = [
+  'outlined',
+  'semi-transparent',
+  'filled-1',
+  'inverted',
+  'vibrant',
+  'origin',
 ];
 const sizes: ButtonSize[] = ['sm', 'md', 'lg'];
 
@@ -25,6 +27,17 @@ export default function ButtonPage() {
           </div>
         ))}
       </Comparison>
+      <Comparison title="Materials, with and without a colour">
+        {[undefined, 'turquoise'].map((color) => (
+          <div key={color ?? 'none'} className="pg-row">
+            {materials.map((material) => (
+              <Button key={material} color={color} material={material}>
+                {material}
+              </Button>
+            ))}
+          </div>
+        ))}
+      </Comparison>
       <Comparison title="All sizes">
         <div className="pg-row">
           {sizes.map((size) => (
@@ -35,7 +48,7 @@ export default function ButtonPage() {
         </div>
       </Comparison>
       <Demo title="asChild (link)">
-        <Button asChild variant="outline">
+        <Button asChild>
           <a href="#button">Link styled as button</a>
         </Button>
       </Demo>

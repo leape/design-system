@@ -15,17 +15,30 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   semantic tokens have not changed.
 - `ds-colors`: command that turns a product's own colours and roles into CSS with the same steps and contrast. Types and
   functions are in `@leape/design-system/colors`. See "Own colours" in `docs/colors.md`.
-- `color` and `material` on Badge and Chip, `color` on Link. Every colour can be read on every surface.
+- `color` and `material` on Button, IconButton, Badge and Chip, `color` on Link. Every colour can be read on every surface.
 
 ### Changed
 
 - **Breaking:** the accent interface is gone: `--ds-tone`, `--ds-tone-foreground` and the props `tone` and
   `toneForeground`. Define the colours of the product with `ds-colors` and use `color`.
+- **Breaking:** Button and IconButton have new variants:
+
+  | Before                 | Now                    |
+  | ---------------------- | ---------------------- |
+  | no variant (`default`) | `primary`              |
+  | `outline`              | no variant (`default`) |
+  | `secondary`            | `filled`               |
+
+  `primary` has the colour `primary`, violet unless the product sets another one. `primary` and `destructive` take neither
+  `color` nor `material`. Markup without React also needs `data-ds-material` and `data-ds-color`.
+
+- **Breaking:** ToastClose has no `variant`, it is always `ghost`. ToastAction takes the new Button variants.
 - **Breaking:** Badge and Chip: `material` replaces `appearance`. `outline` is now `outlined`, `soft` is `semi-transparent`
   and `solid` is `origin`. The classes `--outline`, `--soft` and `--solid` are gone; markup without React sets
   `data-ds-material`.
 - **Breaking:** Badge is `outlined` by default instead of `soft`. For the previous look set `material="semi-transparent"`.
-- Badge and Chip: the outline is a light line instead of the full text colour.
+- Button, Badge and Chip: the outline is a light line.
+- Toast: `destructive` uses the role `critical`.
 - Chip: a selected chip stands out on coloured surfaces too.
 - Link: the underline keeps the colour of the text on hover. For another one set `--ds-link-hover-underline-color`.
 - Chip: regular weight (400) instead of medium (500), as chips can hold whole sentences. Set `--ds-chip-font-weight` for

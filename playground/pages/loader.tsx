@@ -11,16 +11,14 @@ export default function LoaderPage() {
         <Loader>Loading entries …</Loader>
       </Demo>
       <Demo title="In a button">
-        <Button aria-disabled="true">
+        <Button variant="primary" aria-disabled="true">
           <Loader />
           Saving …
         </Button>
       </Demo>
       <Demo title="Announced when loading starts and ends">
         <div className="pg-row">
-          <Button variant="outline" onClick={() => setSaving(!saving)}>
-            {saving ? 'Finish' : 'Start'}
-          </Button>
+          <Button onClick={() => setSaving(!saving)}>{saving ? 'Finish' : 'Start'}</Button>
           <div role="status">{saving ? <Loader variant="dots">Saving …</Loader> : 'Saved'}</div>
         </div>
       </Demo>

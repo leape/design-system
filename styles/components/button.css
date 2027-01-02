@@ -1,14 +1,14 @@
-/* Button: variants via .ds-button--<variant>, sizes via .ds-button--<size> (D6: one-class specificity) */
+/* Button: colour and material via data-ds-color and data-ds-material (docs/colors.md), variants via .ds-button--<variant>, sizes via .ds-button--<size> (D6: one-class specificity) */
 .ds-button {
   --ds-button-height: var(--ds-control-md);
   --ds-button-padding-inline: var(--ds-space-4);
   --ds-button-font-size: var(--ds-text-label-md);
   --ds-button-icon-size: 1rem;
   --ds-button-radius: var(--ds-radius-md);
-  --ds-button-background: hsl(var(--primary));
-  --ds-button-foreground: hsl(var(--primary-foreground));
-  --ds-button-border-color: transparent;
-  --ds-button-hover-background: hsl(var(--primary) / 0.9);
+  --ds-button-background: var(--ds-color-bg);
+  --ds-button-foreground: var(--ds-color-text);
+  --ds-button-border-color: var(--ds-color-line);
+  --ds-button-hover-background: var(--ds-color-bg-hover);
   --ds-button-hover-foreground: var(--ds-button-foreground);
 
   position: relative;
@@ -75,39 +75,46 @@
   cursor: not-allowed;
 }
 
-/* Variants */
-.ds-button:where(.ds-button--secondary) {
-  --ds-button-background: hsl(var(--secondary));
-  --ds-button-foreground: hsl(var(--secondary-foreground));
-  --ds-button-hover-background: hsl(var(--secondary) / 0.8);
+/* A tint shows its own colour, like Badge and Chip */
+.ds-button:where([data-ds-material='semi-transparent']) {
+  --ds-button-foreground: var(--ds-color-accent);
+  --ds-button-hover-foreground: var(--ds-color-accent-hover);
 }
 
-.ds-button:where(.ds-button--outline) {
-  --ds-button-background: hsl(var(--background));
-  --ds-button-foreground: hsl(var(--foreground));
-  --ds-button-border-color: hsl(var(--input));
-  --ds-button-hover-background: hsl(var(--accent));
-  --ds-button-hover-foreground: hsl(var(--accent-foreground));
+/* Roles keep their colour. On a surface in the same colour, where only the line shows the shape,
+   the line is as strong as the text. */
+.ds-button:where(.ds-button--primary) {
+  --ds-button-border-color: color-mix(
+    in srgb,
+    var(--ds-color-line) calc(100% var(--ds-around-primary)),
+    var(--ds-color-text)
+  );
 }
-
-.ds-button:where(.ds-button--ghost) {
-  --ds-button-background: transparent;
-  --ds-button-foreground: hsl(var(--foreground));
-  --ds-button-hover-background: hsl(var(--accent));
-  --ds-button-hover-foreground: hsl(var(--accent-foreground));
-}
-
 .ds-button:where(.ds-button--destructive) {
-  --ds-button-background: hsl(var(--destructive));
-  --ds-button-foreground: hsl(var(--destructive-foreground));
-  --ds-button-hover-background: hsl(var(--destructive) / 0.9);
+  --ds-button-border-color: color-mix(
+    in srgb,
+    var(--ds-color-line) calc(100% var(--ds-around-critical)),
+    var(--ds-color-text)
+  );
+}
+
+/* One step away from the surface */
+.ds-button:where(.ds-button--filled) {
+  --ds-button-background: var(--ds-color-raised);
+  --ds-button-foreground: var(--ds-color-on-raised);
+  --ds-button-hover-background: var(--ds-color-raised-hover);
 }
 
 .ds-button:where(.ds-button--link) {
   --ds-button-background: transparent;
-  --ds-button-foreground: hsl(var(--primary));
+  --ds-button-border-color: transparent;
   --ds-button-hover-background: transparent;
   text-underline-offset: 0.25em;
+}
+
+.ds-button:where(.ds-button--link[data-ds-color]) {
+  --ds-button-foreground: var(--ds-color-accent);
+  --ds-button-hover-foreground: var(--ds-color-accent-hover);
 }
 
 @media (hover: hover) {

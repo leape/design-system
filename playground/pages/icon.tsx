@@ -31,7 +31,7 @@ export default function IconPage() {
         <Icon as={Heart} label="Heart" />
       </Demo>
       <Demo title="Container sets the size (IconButton)">
-        <IconButton label="Favourite" variant="outline">
+        <IconButton label="Favourite">
           <Icon as={Heart} />
         </IconButton>
       </Demo>

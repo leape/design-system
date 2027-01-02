@@ -18,15 +18,18 @@ const expected = Object.fromEntries(
   Object.entries(defaultTheme.colors).flatMap(([color, input]) => {
     const scale = colorScale(input);
     return (['light', 'dark'] as const).flatMap((theme, index) => {
-      const { base, hover, on, inverse } = scale.origin[theme];
+      const { base, hover, hover2, on, onLine, inverse } = scale.origin[theme];
       const named = {
         origin: base,
         originHover: hover,
+        originHover2: hover2,
         onOrigin: on,
+        onLine,
         on,
         inverse,
         vibrant: scale.vibrant.base,
         vibrantHover: scale.vibrant.hover,
+        vibrantHover2: scale.vibrant.hover2,
         black: '#000000',
         white: '#ffffff',
       };
@@ -43,6 +46,9 @@ const expected = Object.fromEntries(
           s.strong,
           s.strongHover,
           s.onStrong,
+          s.raised,
+          s.raisedHover,
+          s.onRaised,
           s.icon,
         ].map((pair) => hex(pair[index]!)),
       ]);
@@ -64,6 +70,9 @@ test('colour and material are inherited separately', async ({ page }) => {
         'strong',
         'strong-hover',
         'on-strong',
+        'raised',
+        'raised-hover',
+        'on-raised',
         'icon',
         'line',
       ];
@@ -138,7 +147,12 @@ test('colour and material are inherited separately', async ({ page }) => {
             element = add(element, nextColor, nextMaterial);
             checked++;
             const source = overlay && surface === 'origin' ? owner : color;
-            if (read(element).join() !== plain[`${source} ${surface} ${overlay}`]) {
+            // A raised background has the colour of the element, not of the surface
+            const other = plain[`${color} ${surface} ${overlay}`]!.split(/,(?=rgb|color)/);
+            const wanted = plain[`${source} ${surface} ${overlay}`]!.split(/,(?=rgb|color)/).map(
+              (value, index) => (tokens[index]!.includes('raised') ? other[index] : value),
+            );
+            if (read(element).join() !== wanted.join()) {
               errors.push(`${theme} nested: ${color} ${surface} ${overlay}`);
             }
           }

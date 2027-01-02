@@ -14,7 +14,7 @@ function Example(props: TooltipContentProps & { defaultOpen?: boolean }) {
   return (
     <Tooltip defaultOpen={defaultOpen}>
       <TooltipTrigger asChild>
-        <Button variant="outline">Share</Button>
+        <Button>Share</Button>
       </TooltipTrigger>
       <TooltipContent {...contentProps}>Copies the link</TooltipContent>
     </Tooltip>

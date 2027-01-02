@@ -4,7 +4,7 @@ import { Icon } from '../../src/ui/icon.js';
 import { IconButton, type IconButtonSize } from '../../src/ui/icon-button.js';
 import { Comparison } from '../layout.js';
 
-const variants: ButtonVariant[] = ['default', 'secondary', 'outline', 'ghost', 'destructive'];
+const variants: ButtonVariant[] = ['default', 'filled', 'primary', 'destructive', 'ghost'];
 const sizes: IconButtonSize[] = ['sm', 'md', 'lg'];
 
 export default function IconButtonPage() {
@@ -29,7 +29,7 @@ export default function IconButtonPage() {
       <Comparison title="All sizes">
         <div className="pg-row">
           {sizes.map((size) => (
-            <IconButton key={size} size={size} variant="outline" label={`Add (${size})`}>
+            <IconButton key={size} size={size} label={`Add (${size})`}>
               <Icon as={Plus} />
             </IconButton>
           ))}

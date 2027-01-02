@@ -1,15 +1,17 @@
 import { cx } from '../lib/cx.js';
 import { devError } from '../lib/dev.js';
-import { Button, type ButtonProps, type ButtonSize } from './button.js';
+import { Button, type ButtonBaseProps, type ButtonLook, type ButtonSize } from './button.js';
 
 export type IconButtonSize = Exclude<ButtonSize, 'icon'>;
 
-export type IconButtonProps = Omit<ButtonProps, 'size' | 'aria-label'> & {
+type IconButtonBaseProps = Omit<ButtonBaseProps, 'size' | 'aria-label'> & {
   /** Accessible name, rendered as `aria-label`. Required because the button shows only an icon. */
   label: string;
   /** Height and width on the shared scale. Default `md`. */
   size?: IconButtonSize | undefined;
 };
+
+export type IconButtonProps = IconButtonBaseProps & ButtonLook;
 
 /** Square button that shows only an icon. The icon itself should be `aria-hidden`. */
 export function IconButton({ label, size = 'md', className, ...props }: IconButtonProps) {

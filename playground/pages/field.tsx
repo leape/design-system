@@ -25,7 +25,9 @@ export default function FieldPage() {
           <Field label="Name" hint="Shown to everyone in the list." error={error}>
             <Input name="name" />
           </Field>
-          <Button type="submit">Save</Button>
+          <Button variant="primary" type="submit">
+            Save
+          </Button>
         </form>
       </Demo>
       <Demo title="With a select">

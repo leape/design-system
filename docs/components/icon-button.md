@@ -9,16 +9,16 @@ A square Button that shows only an icon, e.g. close or add.
 | Prop        | Type                   | Default     | Notes                                                                    |
 | ----------- | ---------------------- | ----------- | ------------------------------------------------------------------------ |
 | `label`     | `string`               | required    | Accessible name, rendered as `aria-label`                                |
-| `variant`   | Button variants        | `'default'` | See [Button](button.md)                                                  |
+| `variant`   | Button variants        | `'default'` | See [Button](button.md#variants), also for `color` and `material`        |
 | `size`      | `'sm' \| 'md' \| 'lg'` | `'md'`      | 36, 44 or 52 px, see [Sizes](../sizes.md)                                |
 | `asChild`   | `boolean`              | `false`     | As for Button                                                            |
 | `className` | `string`               |             | Merged with `ds-button ds-button--icon ds-button--<size> ds-icon-button` |
 
 All other Button props except `aria-label`, plus `ref`, are passed through.
 
-## Accent interface
+## Colours
 
-None.
+As for [Button](button.md#colours).
 
 ## Accessibility
 

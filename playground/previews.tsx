@@ -27,8 +27,8 @@ import { Textarea } from '../src/ui/textarea.js';
 export const previews: Record<string, ReactNode> = {
   button: (
     <>
-      <Button>Save</Button>
-      <Button variant="outline">Cancel</Button>
+      <Button variant="primary">Save</Button>
+      <Button>Cancel</Button>
     </>
   ),
   link: (
@@ -45,10 +45,10 @@ export const previews: Record<string, ReactNode> = {
   ),
   'icon-button': (
     <>
-      <IconButton label="Add">
+      <IconButton variant="primary" label="Add">
         <Icon as={Plus} />
       </IconButton>
-      <IconButton label="Settings" variant="outline">
+      <IconButton label="Settings">
         <Icon as={Settings} />
       </IconButton>
     </>
@@ -150,9 +150,7 @@ export const previews: Record<string, ReactNode> = {
     <div className="ds-dialog pg-static">
       <div className="ds-dialog-title">Delete entry?</div>
       <div className="ds-dialog-footer">
-        <Button size="sm" variant="outline">
-          Cancel
-        </Button>
+        <Button size="sm">Cancel</Button>
         <Button size="sm" variant="destructive">
           Delete
         </Button>
@@ -162,7 +160,9 @@ export const previews: Record<string, ReactNode> = {
   sheet: (
     <div className="ds-sheet pg-static pg-static--bottom">
       <div className="ds-sheet-title">Sort entries</div>
-      <Button size="sm">Done</Button>
+      <Button variant="primary" size="sm">
+        Done
+      </Button>
     </div>
   ),
   toast: (
@@ -179,7 +179,7 @@ export const previews: Record<string, ReactNode> = {
   ),
   popover: (
     <div className="pg-tile-column">
-      <IconButton label="Info" variant="outline">
+      <IconButton label="Info">
         <Icon as={Info} />
       </IconButton>
       <div className="ds-popover pg-static">Estimated from twelve interviews.</div>
@@ -188,7 +188,7 @@ export const previews: Record<string, ReactNode> = {
   tooltip: (
     <div className="pg-tile-column">
       <div className="ds-tooltip pg-static">Copies the link</div>
-      <Button variant="outline">Share</Button>
+      <Button>Share</Button>
     </div>
   ),
   colors: (

@@ -50,7 +50,7 @@ export default function SelectPage() {
       <Demo title="Inside a dialog">
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline">Dialog with select</Button>
+            <Button>Dialog with select</Button>
           </DialogTrigger>
           <DialogContent aria-describedby={undefined}>
             <DialogTitle>Move entry</DialogTitle>

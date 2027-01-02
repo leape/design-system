@@ -31,6 +31,66 @@ describe('Button', () => {
     );
   });
 
+  it.each([
+    ['default', 'outlined', null],
+    ['filled', 'outlined', null],
+    ['ghost', 'transparent', null],
+    ['link', 'transparent', null],
+    ['primary', 'origin', 'primary'],
+    ['destructive', 'origin', 'critical'],
+  ] as const)('%s has the material %s and the colour %s', (variant, material, color) => {
+    render(<Button variant={variant}>Go</Button>);
+    const button = screen.getByRole('button');
+    expect(button.getAttribute('data-ds-material')).toBe(material);
+    expect(button.getAttribute('data-ds-color')).toBe(color);
+  });
+
+  it('takes a colour where the variant has none, and a material only as default', () => {
+    render(
+      <>
+        <Button color="turquoise" material="semi-transparent">
+          Default
+        </Button>
+        <Button variant="filled" color="turquoise">
+          Filled
+        </Button>
+      </>,
+    );
+    const button = screen.getByRole('button', { name: 'Default' });
+    expect(button).toHaveAttribute('data-ds-color', 'turquoise');
+    expect(button).toHaveAttribute('data-ds-material', 'semi-transparent');
+    expect(screen.getByRole('button', { name: 'Filled' })).toHaveAttribute(
+      'data-ds-color',
+      'turquoise',
+    );
+  });
+
+  it('keeps the colour of a role, in types and at runtime', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <>
+        {/* @ts-expect-error a role has its own colour */}
+        <Button variant="primary" color="green">
+          Save
+        </Button>
+        {/* @ts-expect-error only `default` takes a material */}
+        <Button variant="destructive" material="vibrant">
+          Delete
+        </Button>
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute(
+      'data-ds-color',
+      'primary',
+    );
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveAttribute(
+      'data-ds-material',
+      'origin',
+    );
+    expect(error).toHaveBeenCalledTimes(2);
+    error.mockRestore();
+  });
+
   it('forwards the ref', () => {
     const ref = createRef<HTMLButtonElement>();
     render(<Button ref={ref}>Ref</Button>);

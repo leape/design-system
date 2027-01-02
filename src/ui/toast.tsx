@@ -1,7 +1,7 @@
 import * as ToastPrimitive from '@radix-ui/react-toast';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../lib/cx.js';
-import { Button, type ButtonProps } from './button.js';
+import { Button, type ButtonBaseProps, type ButtonLook } from './button.js';
 import { Icon } from './icon.js';
 import { IconButton, type IconButtonProps } from './icon-button.js';
 
@@ -15,11 +15,15 @@ export type ToastProps = ComponentPropsWithRef<typeof ToastPrimitive.Root> & {
 };
 export type ToastTitleProps = ComponentPropsWithRef<typeof ToastPrimitive.Title>;
 export type ToastDescriptionProps = ComponentPropsWithRef<typeof ToastPrimitive.Description>;
-export type ToastActionProps = Omit<ButtonProps, 'asChild'> & {
-  /** Describes how to perform the action without the toast, for screen readers. Required. */
-  altText: string;
-};
-export type ToastCloseProps = Omit<IconButtonProps, 'label' | 'asChild'> & {
+export type ToastActionProps = Omit<ButtonBaseProps, 'asChild'> &
+  ButtonLook & {
+    /** Describes how to perform the action without the toast, for screen readers. Required. */
+    altText: string;
+  };
+export type ToastCloseProps = Omit<
+  IconButtonProps,
+  'label' | 'asChild' | 'variant' | 'color' | 'material'
+> & {
   /** Accessible name. Default `Close`. */
   label?: string | undefined;
 };
@@ -47,7 +51,12 @@ export function ToastViewport({ className, ...props }: ToastViewportProps) {
 /** One notification. Controlled via `open`/`onOpenChange` or uncontrolled. */
 export function Toast({ variant = 'default', className, ...props }: ToastProps) {
   return (
-    <ToastPrimitive.Root className={cx('ds-toast', `ds-toast--${variant}`, className)} {...props} />
+    <ToastPrimitive.Root
+      className={cx('ds-toast', `ds-toast--${variant}`, className)}
+      data-ds-color={variant === 'destructive' ? 'critical' : 'neutral'}
+      data-ds-material={variant === 'destructive' ? 'origin' : 'filled-1'}
+      {...props}
+    />
   );
 }
 
@@ -61,22 +70,11 @@ export function ToastDescription({ className, ...props }: ToastDescriptionProps)
   );
 }
 
-/** Action button inside a toast (outline Button, size `sm`). */
-export function ToastAction({
-  altText,
-  className,
-  variant = 'outline',
-  size = 'sm',
-  ...props
-}: ToastActionProps) {
+/** Action button inside a toast (Button, size `sm`). */
+export function ToastAction({ altText, className, size = 'sm', ...props }: ToastActionProps) {
   return (
     <ToastPrimitive.Action altText={altText} asChild>
-      <Button
-        variant={variant}
-        size={size}
-        className={cx('ds-toast-action', className)}
-        {...props}
-      />
+      <Button size={size} className={cx('ds-toast-action', className)} {...props} />
     </ToastPrimitive.Action>
   );
 }
@@ -84,7 +82,6 @@ export function ToastAction({
 /** Close button (ghost IconButton, size `sm`). Uses the named `close` icon; pass children to replace it here. */
 export function ToastClose({
   label = 'Close',
-  variant = 'ghost',
   size = 'sm',
   className,
   children,
@@ -94,7 +91,7 @@ export function ToastClose({
     <ToastPrimitive.Close asChild>
       <IconButton
         label={label}
-        variant={variant}
+        variant="ghost"
         size={size}
         className={cx('ds-toast-close', className)}
         {...props}

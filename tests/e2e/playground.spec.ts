@@ -55,14 +55,14 @@ test('the configurator changes preview and code together', async ({ page, contex
   const code = config.locator('pre');
   await expect(code).toContainText('return <Button>New entry</Button>;');
 
-  await config.getByLabel('variant').selectOption('outline');
+  await config.getByLabel('variant').selectOption('ghost');
   await config.getByRole('radio', { name: 'sm' }).click();
   await config.getByRole('switch', { name: 'disabled' }).click();
   await config.getByLabel('Text').fill('Save');
-  await expect(button).toHaveClass(/ds-button--outline ds-button--sm/);
+  await expect(button).toHaveClass(/ds-button--ghost ds-button--sm/);
   await expect(button).toBeDisabled();
   await expect(button).toHaveText('Save');
-  await expect(code).toContainText('<Button variant="outline" size="sm" disabled>');
+  await expect(code).toContainText('<Button variant="ghost" size="sm" disabled>');
 
   await config.getByRole('button', { name: 'Copy code: Button' }).click();
   await expect(config.getByRole('status')).toHaveText('Copied');

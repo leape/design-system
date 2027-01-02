@@ -70,7 +70,7 @@ describe('playground examples', () => {
   it('write out loops, one example per variant', async () => {
     const popover = await demoSources(readFileSync(join(pagesDir, 'popover.tsx'), 'utf8'));
     const top = popover.Placement!.find(({ label }) => label === 'top')!;
-    expect(top.source).toContain('<Button variant="outline">Popover top</Button>');
+    expect(top.source).toContain('<Button>Popover top</Button>');
     expect(top.source).toContain('<PopoverContent side="top" aria-label="Placed top">');
     expect(top.source).not.toMatch(/SIDES|\.map|key=/);
   });
@@ -82,13 +82,22 @@ describe('playground examples', () => {
   });
 });
 
+/** Names of colours and materials differ only in length for the printed code. */
+function sample(name: string, options: readonly string[]): readonly string[] {
+  if (name !== 'color' && name !== 'material') return options;
+  const byLength = options.slice(1).sort((a, b) => a.length - b.length);
+  return [...new Set([options[0]!, byLength[0]!, byLength.at(-1)!, 'outlined'])].filter((option) =>
+    options.includes(option),
+  );
+}
+
 /** Every combination of choices and switches, with a short and a long text. */
 function combinations(config: Config): Values[] {
   return Object.entries(config.controls).reduce<Values[]>(
     (all, [name, control]) => {
       const options =
         control.type === 'choice'
-          ? control.options
+          ? sample(name, control.options)
           : control.type === 'switch'
             ? [false, true]
             : [
@@ -106,9 +115,9 @@ function combinations(config: Config): Values[] {
 }
 
 describe.each(Object.entries(configs))('configurator: %s', (id, config) => {
-  const sources = combinations(config).map((values) =>
-    codeText(printExample(config.build(values))),
-  );
+  const sources = [
+    ...new Set(combinations(config).map((values) => codeText(printExample(config.build(values))))),
+  ];
 
   it('prints every combination the way Prettier does', async () => {
     const formatted = await Promise.all(

@@ -7,7 +7,7 @@ import { Demo } from '../layout.js';
 export default function VisuallyHiddenPage() {
   return (
     <Demo title="Screen-reader text inside an icon-only button">
-      <Button variant="outline" size="icon">
+      <Button size="icon">
         <Icon as={X} />
         <VisuallyHidden>Dismiss hint</VisuallyHidden>
       </Button>

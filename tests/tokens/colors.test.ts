@@ -47,16 +47,19 @@ type Theme = (typeof THEMES)[number];
 /** `surfaceScale` owns the text on `origin`, also when an overlay there has another colour. */
 function hexOf(ref: ColorRef, scale: ColorScale, surfaceScale: ColorScale, theme: Theme): string {
   if (typeof ref === 'number') return scale.steps[ref]!;
-  const { base, hover, on: onOrigin } = scale.origin[theme];
-  const { on, inverse } = surfaceScale.origin[theme];
+  const { base, hover, hover2, on: onOrigin } = scale.origin[theme];
+  const { on, onLine, inverse } = surfaceScale.origin[theme];
   return {
     origin: base,
     originHover: hover,
+    originHover2: hover2,
     onOrigin,
+    onLine,
     on,
     inverse,
     vibrant: scale.vibrant.base,
     vibrantHover: scale.vibrant.hover,
+    vibrantHover2: scale.vibrant.hover2,
     black: '#000000',
     white: '#ffffff',
   }[ref];
@@ -91,6 +94,8 @@ function lowest(scales: Map<string, ColorScale>, grounds: Map<string, ColorScale
           note('text', fg(surface.onAccent[index]!), fg(surface.accent[index]!), where);
           note('text', fg(surface.onStrong[index]!), fg(surface.strong[index]!), where);
           note('text', fg(surface.onStrong[index]!), fg(surface.strongHover[index]!), where);
+          note('text', fg(surface.onRaised[index]!), fg(surface.raised[index]!), where);
+          note('text', fg(surface.onRaised[index]!), fg(surface.raisedHover[index]!), where);
           note('icon', fg(surface.icon[index]!), bg, where);
         };
         check(
@@ -131,6 +136,25 @@ describe('contrast', () => {
     },
     60_000,
   );
+});
+
+describe('lines', () => {
+  it('are the text colour, 24 % of it on dark and 16 % on light backgrounds', () => {
+    THEMES.forEach((theme, index) => {
+      for (const [name, surface] of Object.entries(surfaces) as [SurfaceName, Surface][]) {
+        for (const [color, scale] of samples) {
+          const hex = (ref: ColorRef) => hexOf(ref, scale, scale, theme);
+          const line = surface.line[index]!;
+          const [ref, opacity] = Array.isArray(line) ? line : [line, 1];
+          const text = hex(surface.text[index]!);
+          const lightText = toLch(text).l > 50;
+          const alpha = Array.isArray(line) ? opacity : parseInt(hex(ref).slice(7), 16) / 255;
+          expect(hex(ref).slice(0, 7), `${name} ${theme} ${color}`).toBe(text);
+          expect(alpha, `${name} ${theme} ${color}`).toBeCloseTo(lightText ? 0.24 : 0.16, 2);
+        }
+      }
+    });
+  });
 });
 
 describe('steps', () => {
@@ -190,14 +214,15 @@ describe('colours of a product', () => {
   const selectors = (css: string) =>
     [...css.matchAll(/^(.+) \{$|^(.+),$/gm)].map((match) => match[1] ?? match[2]);
 
-  it('contain only what the product changes', () => {
+  it('contain only what the product changes, and the colour a role had before', () => {
     expect(selectors(productCss({ colors: { ocean: '#0a6e8a' } }))).toEqual([
       "[data-ds-color='ocean']",
     ]);
     expect(
       selectors(productCss({ colors: { ocean: '#0a6e8a' }, roles: { primary: 'ocean' } })),
-    ).toEqual(["[data-ds-color='ocean']", "[data-ds-color='primary']"]);
+    ).toEqual(["[data-ds-color='violet']", "[data-ds-color='ocean']", "[data-ds-color='primary']"]);
     expect(selectors(productCss({ roles: { primary: 'blue' } }))).toEqual([
+      "[data-ds-color='violet']",
       "[data-ds-color='blue']",
       "[data-ds-color='primary']",
       "[data-ds-color='info']",

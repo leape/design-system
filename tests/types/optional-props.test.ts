@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { BadgeProps } from '../../src/ui/badge.js';
-import type { ButtonProps } from '../../src/ui/button.js';
+import type { ButtonBaseProps, ButtonProps } from '../../src/ui/button.js';
 import type {
   CardContentProps,
   CardDescriptionProps,
@@ -95,6 +95,7 @@ type Strict<P> = P extends unknown
 
 type Checked = [
   BadgeProps,
+  ButtonBaseProps,
   ButtonProps,
   CardContentProps,
   CardDescriptionProps,

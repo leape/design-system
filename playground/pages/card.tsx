@@ -20,7 +20,7 @@ export default function CardPage() {
           </CardHeader>
           <CardContent>Cards group related content on a surface with a fine border.</CardContent>
           <CardFooter>
-            <Button>Start</Button>
+            <Button variant="primary">Start</Button>
             <Button variant="ghost">Later</Button>
           </CardFooter>
         </Card>

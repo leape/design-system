@@ -71,7 +71,8 @@ The browser opens, closes and places the popover. This works without any script:
 ```html
 <button
   type="button"
-  class="ds-button ds-button--ghost ds-button--icon ds-icon-button"
+  class="ds-button ds-button--icon ds-icon-button"
+  data-ds-material="transparent"
   aria-label="About this figure"
   popovertarget="figure-info"
 >

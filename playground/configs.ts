@@ -64,6 +64,16 @@ const material = {
   initial: 'outlined',
 } as const;
 
+/** Leaves out what a variant does not take: roles have their colour, only `default` a material. */
+const buttonColors = (
+  variant: unknown,
+  color: string | boolean | undefined,
+  material: string | boolean | undefined,
+) => ({
+  color: variant === 'primary' || variant === 'destructive' ? undefined : unless(color, 'none'),
+  material: variant === 'default' ? unless(material, 'outlined') : undefined,
+});
+
 const icon = (value: IconComponent, name: string): JsxNode => ({
   component: Icon,
   name: 'Icon',
@@ -102,18 +112,25 @@ export const configs: Record<string, Config> = {
       variant: {
         type: 'choice',
         label: 'variant',
-        options: ['default', 'secondary', 'outline', 'ghost', 'destructive', 'link'],
+        options: ['default', 'filled', 'primary', 'destructive', 'ghost', 'link'],
       },
+      color,
+      material,
       size: { type: 'choice', label: 'size', options: ['sm', 'md', 'lg'], initial: 'md' },
       icon: { type: 'switch', label: 'Icon' },
       disabled: { type: 'switch', label: 'disabled' },
       text: { type: 'text', label: 'Text', initial: 'New entry' },
     },
-    build: ({ variant, size, icon: hasIcon, disabled, text }) => ({
+    build: ({ variant, color, material, size, icon: hasIcon, disabled, text }) => ({
       component: Button,
       name: 'Button',
       from: 'ui/button',
-      props: { variant: unless(variant, 'default'), size: unless(size, 'md'), disabled },
+      props: {
+        variant: unless(variant, 'default'),
+        ...buttonColors(variant, color, material),
+        size: unless(size, 'md'),
+        disabled,
+      },
       children: [...(hasIcon ? [icon(Plus, 'Plus')] : []), String(text)],
     }),
   },
@@ -207,17 +224,25 @@ export const configs: Record<string, Config> = {
       variant: {
         type: 'choice',
         label: 'variant',
-        options: ['default', 'secondary', 'outline', 'ghost', 'destructive'],
+        options: ['default', 'filled', 'primary', 'destructive', 'ghost'],
       },
+      color,
+      material,
       size: { type: 'choice', label: 'size', options: ['sm', 'md', 'lg'], initial: 'md' },
       disabled: { type: 'switch', label: 'disabled' },
       label: { type: 'text', label: 'label', initial: 'Add' },
     },
-    build: ({ variant, size, disabled, label }) => ({
+    build: ({ variant, color, material, size, disabled, label }) => ({
       component: IconButton,
       name: 'IconButton',
       from: 'ui/icon-button',
-      props: { variant: unless(variant, 'default'), size: unless(size, 'md'), label, disabled },
+      props: {
+        variant: unless(variant, 'default'),
+        ...buttonColors(variant, color, material),
+        size: unless(size, 'md'),
+        label,
+        disabled,
+      },
       children: [icon(Plus, 'Plus')],
     }),
   },

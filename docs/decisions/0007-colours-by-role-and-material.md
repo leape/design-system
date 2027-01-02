@@ -26,6 +26,11 @@ and Chips have the same problem, because they do not know what is behind them.
 - **Two surface levels,** `filled-1` and `filled-2`.
 - **What stands out** (`--ds-color-strong`) depends on the surface: the colour itself on plain surfaces, a light or dark
   tone on coloured ones. Otherwise a selected chip in an area of its own colour could not be told apart.
+- **Roles are set only in the theme.** A variant that stands for a role (`primary`, `destructive`) takes neither `color` nor
+  `material`, otherwise its meaning could not be relied on. Variants without a role take the colour of the surroundings.
+- **Lines follow the background:** the text colour at 16 % on light and 24 % on dark backgrounds, in every theme, colour and
+  material. The one stronger line is that of a `primary` or `destructive` Button on a surface in its own colour. The button
+  keeps its colour there, and nothing else would show its shape.
 - **No colours of a single product** in the design system. A product gives its areas colours in its own file.
 - The CSS is calculated in advance, not in the browser.
 - The attributes have a prefix (`data-ds-color`), as products already use `data-color` for themselves.
@@ -46,5 +51,5 @@ The idea of steps with equal contrast and of adaptive materials comes from the
 - Products get tested contrast for any colour they enter.
 - `light-dark()` and `color-mix()` are needed: Chrome 123, Safari 17.5, Firefox 120 or newer. Build tools may replace
   `light-dark()` for older browsers.
-- `--ds-tone`, `tone` and `toneForeground` are gone. Badge, Chip and Link use `color` and `material`, the other components
+- `--ds-tone`, `tone` and `toneForeground` are gone. Button, Badge, Chip and Link use `color` and `material`, the other components
   follow step by step. Until then the semantic tokens stay as they are.

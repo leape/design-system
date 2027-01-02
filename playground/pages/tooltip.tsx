@@ -16,7 +16,7 @@ export default function TooltipPage() {
       <Demo title="Icon button and long text">
         <Tooltip>
           <TooltipTrigger asChild>
-            <IconButton label="Copy link" variant="outline">
+            <IconButton label="Copy link">
               <Icon as={Link} />
             </IconButton>
           </TooltipTrigger>
@@ -24,7 +24,7 @@ export default function TooltipPage() {
         </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button variant="outline">Long text</Button>
+            <Button>Long text</Button>
           </TooltipTrigger>
           <TooltipContent>
             Longer descriptions wrap at the maximum width of 20rem, so the tooltip never grows wider
@@ -37,7 +37,8 @@ export default function TooltipPage() {
           <span key={side} className="ds-tooltip-anchor">
             <button
               type="button"
-              className="ds-button ds-button--outline ds-button--md"
+              className="ds-button ds-button--md"
+              data-ds-material="outlined"
               aria-describedby={`css-tooltip-${side}`}
             >
               CSS {side}
@@ -50,7 +51,8 @@ export default function TooltipPage() {
         <span className="ds-tooltip-anchor" data-delay="fast">
           <button
             type="button"
-            className="ds-button ds-button--outline ds-button--md"
+            className="ds-button ds-button--md"
+            data-ds-material="outlined"
             aria-describedby="css-tooltip-end"
           >
             CSS end, fast

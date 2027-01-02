@@ -26,7 +26,7 @@ in which colour and in which layout.
 - **Products can override tokens** globally (`:root { --radius: 0.75rem; }`) or for a subtree
   (`.my-module { --radius: 0; }`).
 - **Colours and materials** as tokens: `data-ds-color` and `data-ds-material` colour an area and everything in it that
-  reads `--ds-color-*`, with tested contrast. See [docs/colors.md](docs/colors.md). Badge, Chip and Link use them, the other components follow.
+  reads `--ds-color-*`, with tested contrast. See [docs/colors.md](docs/colors.md). Button, IconButton, Badge, Chip and Link use them, the other components follow.
 - **Product CSS wins.** Every design system rule has the specificity of exactly one class
   (`.ds-button`, with variants and states inside `:where()`). A product rule with one class loaded
   after the design system CSS overrides it; element resets such as `button { … }` do not.
@@ -68,7 +68,7 @@ Each component has its own entry point:
 import { Button } from '@leape/design-system/ui/button';
 import { Chip } from '@leape/design-system/ui/chip';
 
-<Button variant="outline">Save</Button>
+<Button>Save</Button>
 <Chip color="turquoise" defaultPressed>Food</Chip>
 ```
 

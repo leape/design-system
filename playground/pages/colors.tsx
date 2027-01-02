@@ -1,4 +1,5 @@
 import { Badge } from '../../src/ui/badge.js';
+import { Button } from '../../src/ui/button.js';
 import { Chip } from '../../src/ui/chip.js';
 import { Link } from '../../src/ui/link.js';
 import { Comparison, Demo } from '../layout.js';
@@ -97,6 +98,14 @@ export default function ColorsPage() {
               <Chip check defaultPressed>
                 Selected
               </Chip>
+            </div>
+            <div className="pg-row">
+              <Button>Default</Button>
+              <Button variant="filled">Filled</Button>
+              <Button variant="primary">Primary</Button>
+              <Button variant="destructive">Destructive</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="link">Link</Button>
             </div>
           </div>
         ))}

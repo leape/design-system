@@ -26,12 +26,8 @@ export default function ToastPage() {
   return (
     <ToastProvider>
       <Demo title="Variants">
-        <Button variant="outline" onClick={() => show('default')}>
-          Show toast
-        </Button>
-        <Button variant="outline" onClick={() => show('destructive')}>
-          Show destructive toast
-        </Button>
+        <Button onClick={() => show('default')}>Show toast</Button>
+        <Button onClick={() => show('destructive')}>Show destructive toast</Button>
       </Demo>
       {toasts.map(({ id, variant }) =>
         variant === 'destructive' ? (
