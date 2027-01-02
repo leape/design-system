@@ -28,7 +28,7 @@
 }
 
 .ds-textarea::placeholder {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   opacity: 1;
 }
 
@@ -39,7 +39,7 @@
 
 @media (hover: hover) {
   .ds-textarea:where(:hover:not(:disabled, :focus-visible, [aria-invalid='true'])) {
-    --ds-textarea-border-color: var(--ds-color-accent);
+    --ds-textarea-border-color: var(--ds-color-text-soft);
   }
 }
 .ds-textarea:where([aria-invalid='true']) {

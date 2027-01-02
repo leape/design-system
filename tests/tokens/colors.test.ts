@@ -96,9 +96,9 @@ function lowest(scales: Map<string, ColorScale>, grounds: Map<string, ColorScale
           const where = () => `${name} ${theme} ${label}`;
           note('text', fg(surface.text[index]!), bg, where);
           note('text', fg(surface.text[index]!), bgHover, where);
-          note('text', fg(surface.accent[index]!), bg, where);
-          note('text', fg(surface.accentHover[index]!), bgHover, where);
-          note('text', fg(surface.onAccent[index]!), fg(surface.accent[index]!), where);
+          note('text', fg(surface.textSoft[index]!), bg, where);
+          note('text', fg(surface.textSoftHover[index]!), bgHover, where);
+          note('text', fg(surface.onTextSoft[index]!), fg(surface.textSoft[index]!), where);
           note('text', fg(surface.onStrong[index]!), fg(surface.strong[index]!), where);
           note('text', fg(surface.onStrong[index]!), fg(surface.strongHover[index]!), where);
           note('text', fg(surface.onRaised[index]!), fg(surface.raised[index]!), where);
@@ -204,7 +204,7 @@ describe('themeCss', () => {
       roles: { ...defaultTheme.roles, primary: 'ocean' },
     });
     expect(css).toContain("[data-ds-color='ocean'],\n[data-ds-color='primary'] {");
-    expect(css).toContain("[data-ds-color='violet'] {");
+    expect(css).toContain("[data-ds-color='brand'] {");
   });
 
   it.each<[string, Partial<ColorTheme>, RegExp]>([
@@ -214,6 +214,7 @@ describe('themeCss', () => {
       /"critical" uses "ruby"/,
     ],
     ['a colour named like a role', { colors: { primary: '#123456' } }, /"primary" is a role/],
+    ['a colour named like the accent', { colors: { accent: '#123456' } }, /set roles\.accent/],
     ['a value that is not a colour', { colors: { ...defaultTheme.colors, ocean: 'blue' } }, /blue/],
     ['a name CSS cannot use', { colors: { 'my color': '#123456' } }, /my color/],
   ])('refuses %s', (_label, change, message) => {
@@ -221,19 +222,42 @@ describe('themeCss', () => {
   });
 });
 
+describe('the strong line of a button', () => {
+  const on = (css: string) =>
+    [...css.matchAll(/--ds-near-([\w-]+): \* 0;/g)].map((match) => match[1]);
+
+  it('is for every colour that looks nearly like the button, whatever its name', () => {
+    // Almost the blue of the design system, and a clearly different one
+    const near = productCss({ colors: { sky: '#2864e8' }, roles: { primary: 'blue' } });
+    expect(near).toMatch(/\[data-ds-color='sky'\][^{]*\{\s*--ds-near-primary-origin: \* 0;/);
+    const far = productCss({ colors: { ocean: '#0a6e8a' }, roles: { primary: 'blue' } });
+    expect(far).not.toMatch(/\[data-ds-color='ocean'\][^{]*\{[^}]*primary-origin: \* 0;/);
+  });
+
+  it('is left out of the CSS of a product that changes nothing about it', () => {
+    expect(productCss({ roles: { accent: 'blue' } })).not.toContain('--ds-near-primary');
+    expect(on(productCss({}))).toEqual([]);
+  });
+});
+
 describe('colours of a product', () => {
   const selectors = (css: string) =>
     [...css.matchAll(/^(.+) \{$|^(.+),$/gm)].map((match) => match[1] ?? match[2]);
+  /** Without the switches for the line of a button, which a changed `primary` needs for every colour */
+  const colorsOf = (css: string) =>
+    selectors(css).filter(
+      (selector) => !selector!.startsWith(':where([') && !selector!.includes(':not('),
+    );
 
   it('contain only what the product changes, and the colour a role had before', () => {
-    expect(selectors(productCss({ colors: { ocean: '#0a6e8a' } }))).toEqual([
+    expect(colorsOf(productCss({ colors: { ocean: '#0a6e8a' } }))).toEqual([
       "[data-ds-color='ocean']",
     ]);
     expect(
-      selectors(productCss({ colors: { ocean: '#0a6e8a' }, roles: { primary: 'ocean' } })),
-    ).toEqual(["[data-ds-color='violet']", "[data-ds-color='ocean']", "[data-ds-color='primary']"]);
-    expect(selectors(productCss({ roles: { primary: 'blue' } }))).toEqual([
-      "[data-ds-color='violet']",
+      colorsOf(productCss({ colors: { ocean: '#0a6e8a' }, roles: { primary: 'ocean' } })),
+    ).toEqual(["[data-ds-color='brand']", "[data-ds-color='ocean']", "[data-ds-color='primary']"]);
+    expect(colorsOf(productCss({ roles: { primary: 'blue' } }))).toEqual([
+      "[data-ds-color='brand']",
       "[data-ds-color='blue']",
       "[data-ds-color='primary']",
       "[data-ds-color='info']",
@@ -242,7 +266,7 @@ describe('colours of a product', () => {
   });
 
   it('take the roles along when a colour of the design system gets another value', () => {
-    expect(selectors(productCss({ colors: { gray: '#70757a' } }))).toEqual([
+    expect(colorsOf(productCss({ colors: { gray: '#70757a' } }))).toEqual([
       ':where(:root)',
       "[data-ds-color='gray']",
       "[data-ds-color='neutral']",

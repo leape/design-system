@@ -12,7 +12,7 @@ import { Select } from '../../src/ui/select.js';
 import { Switch } from '../../src/ui/switch.js';
 import { Comparison, Demo } from '../layout.js';
 
-const ROLES = ['neutral', 'primary', 'info', 'success', 'warning', 'critical'];
+const ROLES = ['neutral', 'primary', 'accent', 'info', 'success', 'warning', 'critical'];
 const MATERIALS = [
   'filled-1',
   'filled-2',
@@ -57,7 +57,7 @@ export default function ColorsPage() {
             data-ds-material={material}
           >
             {material}
-            <span className="pg-tone-accent">Text in the colour</span>
+            <span className="pg-tone-soft">Text in the colour</span>
           </div>
         ))}
       </Demo>
@@ -93,8 +93,8 @@ export default function ColorsPage() {
           >
             <p>
               {color}, {material}: <Link href="#link">a link</Link> and{' '}
-              <Link href="#link" color="primary">
-                one in primary
+              <Link href="#link" color="accent">
+                one in accent
               </Link>
             </p>
             <div className="pg-row">

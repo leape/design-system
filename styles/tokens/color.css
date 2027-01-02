@@ -36,14 +36,49 @@
   --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
   --ds-color-edge-dark: #fafafa;
-  --ds-is-primary: ;
-  --ds-is-critical: ;
   --ds-color-vibrant: #9d9da4;
   --ds-color-vibrant-hover: #888890;
   --ds-color-vibrant-hover-2: #76767f;
 }
 
-[data-ds-color='yellow'] {
+[data-ds-color='brand'],
+[data-ds-color='primary'] {
+  --ds-color-0: #0e0e0e;
+  --ds-color-1: #181818;
+  --ds-color-2: #242424;
+  --ds-color-3: #303030;
+  --ds-color-4: #3e3e3e;
+  --ds-color-5: #4b4b4b;
+  --ds-color-6: #5e5e5e;
+  --ds-color-7: #767676;
+  --ds-color-8: #919191;
+  --ds-color-9: #ababab;
+  --ds-color-10: #c6c6c6;
+  --ds-color-11: #e2e2e2;
+  --ds-color-12: #eeeeee;
+  --ds-color-13: #f1f1f1;
+  --ds-color-14: #ffffff;
+  --ds-color-origin: #000000;
+  --ds-color-origin-hover: #181818;
+  --ds-color-origin-hover-2: #282828;
+  --ds-color-on-origin: #ffffff;
+  --ds-color-on-origin-line: #ffffff3d;
+  --ds-color-inverse: #000000;
+  --ds-color-edge: #000000;
+  --ds-color-origin-dark: #ffffff;
+  --ds-color-origin-hover-dark: #e8e8e8;
+  --ds-color-origin-hover-2-dark: #d1d1d1;
+  --ds-color-on-origin-dark: #000000;
+  --ds-color-on-origin-line-dark: #00000029;
+  --ds-color-inverse-dark: #ffffff;
+  --ds-color-edge-dark: #ffffff;
+  --ds-color-vibrant: #9e9e9e;
+  --ds-color-vibrant-hover: #898989;
+  --ds-color-vibrant-hover-2: #777777;
+}
+
+[data-ds-color='yellow'],
+[data-ds-color='warning'] {
   --ds-color-0: #130e00;
   --ds-color-1: #1e1700;
   --ds-color-2: #2c2300;
@@ -73,15 +108,12 @@
   --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
   --ds-color-edge-dark: #ffd400;
-  --ds-is-primary: ;
-  --ds-is-critical: ;
   --ds-color-vibrant: #fbd100;
   --ds-color-vibrant-hover: #e1bb00;
   --ds-color-vibrant-hover-2: #cba800;
 }
 
-[data-ds-color='orange'],
-[data-ds-color='warning'] {
+[data-ds-color='orange'] {
   --ds-color-0: #1d0900;
   --ds-color-1: #2b1000;
   --ds-color-2: #3d1a00;
@@ -111,8 +143,6 @@
   --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
   --ds-color-edge-dark: #f57c00;
-  --ds-is-primary: ;
-  --ds-is-critical: ;
   --ds-color-vibrant: #fe8100;
   --ds-color-vibrant-hover: #de7000;
   --ds-color-vibrant-hover-2: #c36100;
@@ -149,8 +179,6 @@
   --ds-color-on-origin-line-dark: #ffffff3d;
   --ds-color-inverse-dark: #000000;
   --ds-color-edge-dark: #e22835;
-  --ds-is-primary: ;
-  --ds-is-critical: initial;
   --ds-color-vibrant: #f6777b;
   --ds-color-vibrant-hover: #f54b52;
   --ds-color-vibrant-hover-2: #e52935;
@@ -192,15 +220,13 @@
   --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
   --ds-color-edge-dark: #e0408f;
-  --ds-is-primary: ;
-  --ds-is-critical: ;
   --ds-color-vibrant: #ed77a9;
   --ds-color-vibrant-hover: #ea4c98;
   --ds-color-vibrant-hover-2: #d13b85;
 }
 
 [data-ds-color='violet'],
-[data-ds-color='primary'] {
+[data-ds-color='accent'] {
   --ds-color-0: #140333;
   --ds-color-1: #200548;
   --ds-color-2: #2e0b64;
@@ -230,8 +256,6 @@
   --ds-color-on-origin-line-dark: #ffffff3d;
   --ds-color-inverse-dark: #000000;
   --ds-color-edge-dark: #8855f0;
-  --ds-is-primary: initial;
-  --ds-is-critical: ;
   --ds-color-vibrant: #a98df6;
   --ds-color-vibrant-hover: #9771f3;
   --ds-color-vibrant-hover-2: #8957f0;
@@ -268,8 +292,6 @@
   --ds-color-on-origin-line-dark: #ffffff3d;
   --ds-color-inverse-dark: #000000;
   --ds-color-edge-dark: #356cf4;
-  --ds-is-primary: ;
-  --ds-is-critical: ;
   --ds-color-vibrant: #8298f8;
   --ds-color-vibrant-hover: #5f81f6;
   --ds-color-vibrant-hover-2: #396df4;
@@ -305,8 +327,6 @@
   --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
   --ds-color-edge-dark: #0d9488;
-  --ds-is-primary: ;
-  --ds-is-critical: ;
   --ds-color-vibrant: #1ceddb;
   --ds-color-vibrant-hover: #18d5c4;
   --ds-color-vibrant-hover-2: #14bfb0;
@@ -343,11 +363,74 @@
   --ds-color-on-origin-line-dark: #00000029;
   --ds-color-inverse-dark: #ffffff;
   --ds-color-edge-dark: #4d9f3a;
-  --ds-is-primary: ;
-  --ds-is-critical: ;
   --ds-color-vibrant: #77ee5b;
   --ds-color-vibrant-hover: #6ad651;
   --ds-color-vibrant-hover-2: #5fc048;
+}
+
+/*
+ * Where a primary or destructive Button hardly differs from the surface around it. One switch per
+ * role, material and theme: empty, or "* 0" to take away the see-through line (button.css).
+ * "* 0" and not "- 100%", which minifiers break by removing the space.
+ */
+:where(:root, [data-ds-color]) {
+  --ds-near-primary-filled-1: ;
+  --ds-near-primary-filled-1-dark: ;
+  --ds-near-primary-filled-2: ;
+  --ds-near-primary-filled-2-dark: ;
+  --ds-near-primary-inverted: ;
+  --ds-near-primary-inverted-dark: ;
+  --ds-near-primary-vibrant: ;
+  --ds-near-primary-vibrant-dark: ;
+  --ds-near-primary-origin: ;
+  --ds-near-primary-origin-dark: ;
+  --ds-near-critical-filled-1: ;
+  --ds-near-critical-filled-1-dark: ;
+  --ds-near-critical-filled-2: ;
+  --ds-near-critical-filled-2-dark: ;
+  --ds-near-critical-inverted: ;
+  --ds-near-critical-inverted-dark: ;
+  --ds-near-critical-vibrant: ;
+  --ds-near-critical-vibrant-dark: ;
+  --ds-near-critical-origin: ;
+  --ds-near-critical-origin-dark: ;
+}
+
+:where(
+  :root:not([data-ds-color]),
+  [data-ds-color='gray'],
+  [data-ds-color='brand'],
+  [data-ds-color='neutral'],
+  [data-ds-color='primary']
+) {
+  --ds-near-primary-inverted: * 0;
+  --ds-near-primary-inverted-dark: * 0;
+  --ds-near-primary-origin: * 0;
+  --ds-near-primary-origin-dark: * 0;
+}
+
+:where(
+  [data-ds-color='yellow'],
+  [data-ds-color='orange'],
+  [data-ds-color='pink'],
+  [data-ds-color='violet'],
+  [data-ds-color='blue'],
+  [data-ds-color='turquoise'],
+  [data-ds-color='green'],
+  [data-ds-color='accent'],
+  [data-ds-color='info'],
+  [data-ds-color='success'],
+  [data-ds-color='warning']
+) {
+  --ds-near-primary-inverted: * 0;
+  --ds-near-primary-inverted-dark: * 0;
+}
+
+:where([data-ds-color='red'], [data-ds-color='critical']) {
+  --ds-near-primary-inverted: * 0;
+  --ds-near-primary-inverted-dark: * 0;
+  --ds-near-critical-origin: * 0;
+  --ds-near-critical-origin-dark: * 0;
 }
 
 /* Materials: switches only, so a change of colour further down keeps the material */
@@ -454,8 +537,7 @@
 /*
  * What a Button or Chip has to know about the surface around it. They are left out, as they can be
  * a surface themselves.
- * --ds-around-*: takes away the see-through line of a Button in the colour of the surface
- * (button.css). "* 0" and not "- 100%", which minifiers break by removing the space.
+ * --ds-around-*: the switch from above for the material that applies here.
  */
 :root,
 .light:where(:not(.ds-button, .ds-chip)),
@@ -466,8 +548,26 @@
 [data-ds-material='vibrant']:where(:not(.ds-button, .ds-chip)),
 [data-ds-material='origin']:where(:not(.ds-button, .ds-chip)),
 [data-ds-color]:where(:not([data-ds-material])):where(:not(.ds-button, .ds-chip)) {
-  --ds-around-primary: var(--ds-on-origin, var(--ds-is-primary, * 0));
-  --ds-around-critical: var(--ds-on-origin, var(--ds-is-critical, * 0));
+  --ds-around-primary: var(--ds-on-filled-1, var(--ds-near-primary-filled-1))
+    var(--ds-on-filled-2, var(--ds-near-primary-filled-2))
+    var(--ds-on-inverted, var(--ds-near-primary-inverted))
+    var(--ds-on-vibrant, var(--ds-near-primary-vibrant))
+    var(--ds-on-origin, var(--ds-near-primary-origin));
+  --ds-around-primary-dark: var(--ds-on-filled-1, var(--ds-near-primary-filled-1-dark))
+    var(--ds-on-filled-2, var(--ds-near-primary-filled-2-dark))
+    var(--ds-on-inverted, var(--ds-near-primary-inverted-dark))
+    var(--ds-on-vibrant, var(--ds-near-primary-vibrant-dark))
+    var(--ds-on-origin, var(--ds-near-primary-origin-dark));
+  --ds-around-critical: var(--ds-on-filled-1, var(--ds-near-critical-filled-1))
+    var(--ds-on-filled-2, var(--ds-near-critical-filled-2))
+    var(--ds-on-inverted, var(--ds-near-critical-inverted))
+    var(--ds-on-vibrant, var(--ds-near-critical-vibrant))
+    var(--ds-on-origin, var(--ds-near-critical-origin));
+  --ds-around-critical-dark: var(--ds-on-filled-1, var(--ds-near-critical-filled-1-dark))
+    var(--ds-on-filled-2, var(--ds-near-critical-filled-2-dark))
+    var(--ds-on-inverted, var(--ds-near-critical-inverted-dark))
+    var(--ds-on-vibrant, var(--ds-near-critical-vibrant-dark))
+    var(--ds-on-origin, var(--ds-near-critical-origin-dark));
   --ds-focus-color: var(--ds-on-filled-1, light-dark(var(--ds-color-1), var(--ds-color-12)))
     var(--ds-on-filled-2, light-dark(var(--ds-color-1), var(--ds-color-12)))
     var(--ds-on-inverted, light-dark(var(--ds-color-14), var(--ds-color-3)))
@@ -490,17 +590,20 @@
     var(--ds-on-inverted, light-dark(var(--ds-color-14), var(--ds-color-3)))
     var(--ds-on-vibrant, #000)
     var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
-  --ds-color-accent: var(--ds-on-filled-1, light-dark(var(--ds-color-6), var(--ds-color-8)))
+  --ds-color-text-soft: var(--ds-on-filled-1, light-dark(var(--ds-color-6), var(--ds-color-8)))
     var(--ds-on-filled-2, light-dark(var(--ds-color-6), var(--ds-color-8)))
     var(--ds-on-inverted, light-dark(var(--ds-color-8), var(--ds-color-6)))
     var(--ds-on-vibrant, var(--ds-color-3))
     var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
-  --ds-color-accent-hover: var(--ds-on-filled-1, light-dark(var(--ds-color-4), var(--ds-color-10)))
+  --ds-color-text-soft-hover: var(
+      --ds-on-filled-1,
+      light-dark(var(--ds-color-4), var(--ds-color-10))
+    )
     var(--ds-on-filled-2, light-dark(var(--ds-color-4), var(--ds-color-10)))
     var(--ds-on-inverted, light-dark(var(--ds-color-10), var(--ds-color-4)))
     var(--ds-on-vibrant, var(--ds-color-1))
     var(--ds-on-origin, light-dark(var(--ds-surface-on), var(--ds-surface-on-dark)));
-  --ds-color-on-accent: var(--ds-on-filled-1, light-dark(var(--ds-color-14), var(--ds-color-0)))
+  --ds-color-on-text-soft: var(--ds-on-filled-1, light-dark(var(--ds-color-14), var(--ds-color-0)))
     var(--ds-on-filled-2, light-dark(var(--ds-color-14), var(--ds-color-0)))
     var(--ds-on-inverted, light-dark(var(--ds-color-0), var(--ds-color-14)))
     var(--ds-on-vibrant, var(--ds-color-14))

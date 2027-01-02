@@ -77,24 +77,38 @@
 
 /* A tint shows its own colour, like Badge and Chip */
 .ds-button:where([data-ds-material='semi-transparent']) {
-  --ds-button-foreground: var(--ds-color-accent);
-  --ds-button-hover-foreground: var(--ds-color-accent-hover);
+  --ds-button-foreground: var(--ds-color-text-soft);
+  --ds-button-hover-foreground: var(--ds-color-text-soft-hover);
 }
 
-/* Roles keep their colour. On a surface in the same colour, where only the line shows the shape,
-   the line is as strong as the text. */
+/* Roles keep their colour. On a surface that looks nearly the same, where only the line shows the
+   shape, the line is as strong as the text. */
 .ds-button:where(.ds-button--primary) {
-  --ds-button-border-color: color-mix(
-    in srgb,
-    var(--ds-color-line) calc(100% var(--ds-around-primary)),
-    var(--ds-color-text)
+  --ds-button-border-color: light-dark(
+    color-mix(
+      in srgb,
+      var(--ds-color-line) calc(100% var(--ds-around-primary)),
+      var(--ds-color-text)
+    ),
+    color-mix(
+      in srgb,
+      var(--ds-color-line) calc(100% var(--ds-around-primary-dark)),
+      var(--ds-color-text)
+    )
   );
 }
 .ds-button:where(.ds-button--destructive) {
-  --ds-button-border-color: color-mix(
-    in srgb,
-    var(--ds-color-line) calc(100% var(--ds-around-critical)),
-    var(--ds-color-text)
+  --ds-button-border-color: light-dark(
+    color-mix(
+      in srgb,
+      var(--ds-color-line) calc(100% var(--ds-around-critical)),
+      var(--ds-color-text)
+    ),
+    color-mix(
+      in srgb,
+      var(--ds-color-line) calc(100% var(--ds-around-critical-dark)),
+      var(--ds-color-text)
+    )
   );
 }
 
@@ -113,8 +127,8 @@
 }
 
 .ds-button:where(.ds-button--link[data-ds-color]) {
-  --ds-button-foreground: var(--ds-color-accent);
-  --ds-button-hover-foreground: var(--ds-color-accent-hover);
+  --ds-button-foreground: var(--ds-color-text-soft);
+  --ds-button-hover-foreground: var(--ds-color-text-soft-hover);
 }
 
 @media (hover: hover) {

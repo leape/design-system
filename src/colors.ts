@@ -257,11 +257,11 @@ export type Surface = {
   bg: Pair<ColorRef>;
   bgHover: Pair<ColorRef>;
   text: Pair<ColorRef>;
-  /** Text in the colour */
-  accent: Pair<ColorRef>;
-  accentHover: Pair<ColorRef>;
-  /** Text on `accent` as a background */
-  onAccent: Pair<ColorRef>;
+  /** Softer text in the colour, grey in a neutral area */
+  textSoft: Pair<ColorRef>;
+  textSoftHover: Pair<ColorRef>;
+  /** Text on `textSoft` as a background */
+  onTextSoft: Pair<ColorRef>;
   /** Background that stands out from the surface, e.g. for a selected chip, and the text on it */
   strong: Pair<ColorRef>;
   strongHover: Pair<ColorRef>;
@@ -285,9 +285,9 @@ export type Surface = {
 
 const filled = {
   text: [1, 12],
-  accent: [6, 8],
-  accentHover: [4, 10],
-  onAccent: [14, 0],
+  textSoft: [6, 8],
+  textSoftHover: [4, 10],
+  onTextSoft: [14, 0],
   strong: ['origin', 'origin'],
   strongHover: ['originHover', 'originHover'],
   onStrong: ['onOrigin', 'onOrigin'],
@@ -324,9 +324,9 @@ export const surfaces = {
     bg: [0, 14],
     bgHover: [2, 12],
     text: [14, 3],
-    accent: [8, 6],
-    accentHover: [10, 4],
-    onAccent: [0, 14],
+    textSoft: [8, 6],
+    textSoftHover: [10, 4],
+    onTextSoft: [0, 14],
     strong: [8, 6],
     strongHover: [10, 4],
     onStrong: [0, 14],
@@ -347,9 +347,9 @@ export const surfaces = {
     bg: ['vibrant', 'vibrant'],
     bgHover: ['vibrantHover', 'vibrantHover'],
     text: ['black', 'black'],
-    accent: [3, 3],
-    accentHover: [1, 1],
-    onAccent: [14, 14],
+    textSoft: [3, 3],
+    textSoftHover: [1, 1],
+    onTextSoft: [14, 14],
     strong: [3, 3],
     strongHover: [1, 1],
     onStrong: [14, 14],
@@ -370,9 +370,9 @@ export const surfaces = {
     bg: ['origin', 'origin'],
     bgHover: ['originHover', 'originHover'],
     text: ['on', 'on'],
-    accent: ['on', 'on'],
-    accentHover: ['on', 'on'],
-    onAccent: ['inverse', 'inverse'],
+    textSoft: ['on', 'on'],
+    textSoftHover: ['on', 'on'],
+    onTextSoft: ['inverse', 'inverse'],
     strong: ['on', 'on'],
     strongHover: ['on', 'on'],
     onStrong: ['inverse', 'inverse'],
@@ -402,13 +402,22 @@ export type Material = SurfaceName | OverlayName;
 // --- Theme ---
 
 /** Meanings that always exist. Components use these, never the name of a colour. */
-export const roleNames = ['neutral', 'primary', 'info', 'success', 'warning', 'critical'] as const;
+export const roleNames = [
+  'neutral',
+  'primary',
+  'accent',
+  'info',
+  'success',
+  'warning',
+  'critical',
+] as const;
 export type ColorRole = (typeof roleNames)[number];
 
 /** A role, a colour of the design system, or one the product has added. */
 export type ColorName =
   | ColorRole
   | 'gray'
+  | 'brand'
   | 'yellow'
   | 'orange'
   | 'red'
@@ -429,6 +438,7 @@ export type ColorTheme = {
 export const defaultTheme: ColorTheme = {
   colors: {
     gray: { light: '#18181b', dark: '#fafafa', scale: '#71717a' },
+    brand: { light: '#000000', dark: '#ffffff' },
     yellow: '#ffd400',
     orange: '#f57c00',
     red: '#d92632',
@@ -440,10 +450,11 @@ export const defaultTheme: ColorTheme = {
   },
   roles: {
     neutral: 'gray',
-    primary: 'violet',
+    primary: 'brand',
+    accent: 'violet',
     info: 'blue',
     success: 'green',
-    warning: 'orange',
+    warning: 'yellow',
     critical: 'red',
   },
 };
@@ -529,8 +540,73 @@ function checkTheme({ colors, roles }: ColorTheme): void {
   }
 }
 
-/** Roles with a button of their own (button.css). On a surface in the same colour it gets a strong line. */
+/** Roles with a button of their own (button.css). Where it hardly differs from the surface, it gets a strong line. */
 const BUTTON_ROLES = ['primary', 'critical'] as const;
+
+/** Up to this distance in CIELUV a button and the surface around it look like the same colour. */
+const NEAR = 15;
+
+/** How far apart two colours look, 0 for the same colour. */
+function distance(a: string, b: string): number {
+  const [p, q] = [toLch(a), toLch(b)];
+  const angle = ((p.h - q.h) * Math.PI) / 180;
+  return Math.hypot(p.l - q.l, Math.sqrt(p.c ** 2 + q.c ** 2 - 2 * p.c * q.c * Math.cos(angle)));
+}
+
+const themeSuffix = { light: '', dark: '-dark' } as const;
+const themeNames = ['light', 'dark'] as const;
+
+/** One switch per role, material and theme, e.g. `--ds-near-primary-inverted-dark` */
+const nearSwitch = (role: string, surface: string, theme: 'light' | 'dark') =>
+  `--ds-near-${role}-${surface}${themeSuffix[theme]}`;
+
+const nearSwitches = BUTTON_ROLES.flatMap((role) =>
+  (Object.keys(surfaces) as SurfaceName[]).flatMap((surface) =>
+    themeNames.map((theme) => ({ role, surface, theme, name: nearSwitch(role, surface, theme) })),
+  ),
+);
+
+/** For every colour and role: the switches that are on, as a button hardly differs from the surface. */
+function nearOf({ colors, roles }: ColorTheme): Map<string, Set<string>> {
+  const scales = new Map(Object.entries(colors).map(([name, input]) => [name, colorScale(input)]));
+  const near = new Map(
+    [...scales].map(([name, { steps, origin, vibrant }]) => {
+      const on = nearSwitches.filter(({ role, surface, theme }) => {
+        const ref: ColorRef = surfaces[surface].bg[theme === 'light' ? 0 : 1]!;
+        const bg =
+          typeof ref === 'number'
+            ? steps[ref]!
+            : ref === 'vibrant'
+              ? vibrant.base
+              : origin[theme].base;
+        return distance(scales.get(roles[role])!.origin[theme].base, bg) <= NEAR;
+      });
+      return [name, new Set(on.map(({ name }) => name))];
+    }),
+  );
+  for (const role of roleNames) near.set(role, near.get(roles[role])!);
+  return near;
+}
+
+/**
+ * Sets the switches that differ from `before`. Without specificity, so those of a product, which
+ * come later, win.
+ */
+function nearRules(theme: ColorTheme, before?: ColorTheme): string[] {
+  const old = before && nearOf(before);
+  const groups = new Map<string, string[]>();
+  for (const [name, on] of nearOf(theme)) {
+    const lines = nearSwitches
+      .filter((s) => on.has(s.name) !== (old?.get(name)?.has(s.name) ?? false))
+      .map((s) => `  ${s.name}: ${on.has(s.name) ? '* 0' : ''};`)
+      .join('\n');
+    if (lines) groups.set(lines, [...(groups.get(lines) ?? []), name]);
+  }
+  return [...groups].map(([lines, names]) => {
+    const root = names.includes('neutral') ? [':root:not([data-ds-color])'] : [];
+    return `:where(${[...root, ...names.map(colorSelector)].join(', ')}) {\n${lines}\n}`;
+  });
+}
 
 /** One rule per colour, for the colour and the roles that use it. */
 function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)): string {
@@ -555,7 +631,6 @@ function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)):
             `--ds-color-edge${suffix}: ${edge[theme]};`,
           ];
         }),
-        ...BUTTON_ROLES.map((role) => `--ds-is-${role}: ${own.includes(role) ? 'initial' : ''};`),
         `--ds-color-vibrant: ${vibrant.base};`,
         `--ds-color-vibrant-hover: ${vibrant.hover};`,
         `--ds-color-vibrant-hover-2: ${vibrant.hover2};`,
@@ -605,7 +680,8 @@ export function productCss(product: ProductColors): string {
           [theme.roles[role], defaultTheme.roles[role]].includes(name),
       ),
   );
-  return `/* Generated by ds-colors. Do not edit, change the colour file instead. */\n${colorRules(theme, names)}\n`;
+  const rules = [colorRules(theme, names), ...nearRules(theme, defaultTheme)].filter(Boolean);
+  return `/* Generated by ds-colors. Do not edit, change the colour file instead. */\n${rules.join('\n\n')}\n`;
 }
 
 /** The content of styles/tokens/color.css for a theme. Throws if the theme does not add up. */
@@ -619,6 +695,17 @@ export function themeCss(theme: ColorTheme): string {
 
 /* Colours: steps 0 (dark) to 14 (light), and the colour itself */
 ${colorRules(theme)}
+
+/*
+ * Where a primary or destructive Button hardly differs from the surface around it. One switch per
+ * role, material and theme: empty, or "* 0" to take away the see-through line (button.css).
+ * "* 0" and not "- 100%", which minifiers break by removing the space.
+ */
+:where(:root, [data-ds-color]) {
+${nearSwitches.map(({ name }) => `  ${name}: ;`).join('\n')}
+}
+
+${nearRules(theme).join('\n\n')}
 
 /* Materials: switches only, so a change of colour further down keeps the material */
 ${surfaceNames
@@ -645,8 +732,7 @@ ${overlayNames.map((name) => `${materialSelector(name)} { ${switches('over', ['n
 /*
  * What a Button or Chip has to know about the surface around it. They are left out, as they can be
  * a surface themselves.
- * --ds-around-*: takes away the see-through line of a Button in the colour of the surface
- * (button.css). "* 0" and not "- 100%", which minifiers break by removing the space.
+ * --ds-around-*: the switch from above for the material that applies here.
  */
 ${[
   ':root',
@@ -659,7 +745,12 @@ ${[
     selector === ':root' ? selector : `${selector}:where(:not(.ds-button, .ds-chip))`,
   )
   .join(', ')} {
-${BUTTON_ROLES.map((role) => `  --ds-around-${role}: var(--ds-on-origin, var(--ds-is-${role}, * 0));`).join('\n')}
+${BUTTON_ROLES.flatMap((role) =>
+  themeNames.map(
+    (theme) =>
+      `  --ds-around-${role}${themeSuffix[theme]}: ${surfaceNames.map((surface) => `var(--ds-on-${surface}, var(${nearSwitch(role, surface, theme)}))`).join(' ')};`,
+  ),
+).join('\n')}
   --ds-focus-color: ${bySurface('text')};
   --ds-focus-outline: var(--ds-focus-ring-width) solid var(--ds-focus-color);
 }
@@ -670,9 +761,9 @@ ${BUTTON_ROLES.map((role) => `  --ds-around-${role}: var(--ds-on-origin, var(--d
  */
 :root, .light, .dark, [data-ds-color], [data-ds-material] {
   --ds-color-text: ${bySurface('text')};
-  --ds-color-accent: ${bySurface('accent')};
-  --ds-color-accent-hover: ${bySurface('accentHover')};
-  --ds-color-on-accent: ${bySurface('onAccent')};
+  --ds-color-text-soft: ${bySurface('textSoft')};
+  --ds-color-text-soft-hover: ${bySurface('textSoftHover')};
+  --ds-color-on-text-soft: ${bySurface('onTextSoft')};
   --ds-color-strong: ${bySurface('strong')};
   --ds-color-strong-hover: ${bySurface('strongHover')};
   --ds-color-on-strong: ${bySurface('onStrong')};

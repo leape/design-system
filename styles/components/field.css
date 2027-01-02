@@ -1,7 +1,7 @@
 /* Field: label, control, help text and error message below each other */
 .ds-field {
   --ds-field-gap: var(--ds-space-2);
-  --ds-field-hint-color: var(--ds-color-accent);
+  --ds-field-hint-color: var(--ds-color-text-soft);
   --ds-field-error-color: var(--ds-color-critical);
 
   display: flex;

@@ -28,7 +28,7 @@ Parts: `ds-badge-number`, `ds-badge-text`. Usage tokens on `.ds-badge`: `--ds-ba
 ## CSS only
 
 ```html
-<span class="ds-badge ds-badge--xs" data-ds-color="primary" data-ds-material="outlined">
+<span class="ds-badge ds-badge--xs" data-ds-color="accent" data-ds-material="outlined">
   <span class="ds-badge-number">1</span>
   <span class="ds-badge-text">Discovery</span>
 </span>
@@ -57,6 +57,6 @@ text has it too.
 import { Badge } from '@leape/design-system/ui/badge';
 
 <Badge>Draft</Badge>
-<Badge color="primary" number={1}>Discovery</Badge>
+<Badge color="accent" number={1}>Discovery</Badge>
 <Badge color="success" material="semi-transparent">Done</Badge>
 ```

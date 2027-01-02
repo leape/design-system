@@ -59,8 +59,8 @@ The attributes decide the colours, the classes the rest:
 
 The text can be read in every colour on every surface, see [Colours](../colors.md). `filled` is always one step away from
 the surface around it (`--ds-color-raised`). `primary` and `destructive`
-have the material `origin` and keep their colour on every surface, also in an area of the same colour. There the button is
-recognised by its text and its line, which is as strong as the text there.
+have the material `origin` and keep their colour on every surface. Where the surface looks nearly the same, for example black on
+`inverted`, the button is recognised by its text and its line, which is as strong as the text there.
 
 ## Accessibility
 

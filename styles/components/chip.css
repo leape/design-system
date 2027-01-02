@@ -77,8 +77,8 @@
 
 /* Tinted with its own colour, so the text shows the colour too */
 .ds-chip:where([data-ds-material='semi-transparent']) {
-  --ds-chip-foreground: var(--ds-color-accent);
-  --ds-chip-hover-foreground: var(--ds-color-accent-hover);
+  --ds-chip-foreground: var(--ds-color-text-soft);
+  --ds-chip-hover-foreground: var(--ds-color-text-soft-hover);
 }
 
 /* Selected: filled, and stands out from every surface (Requirement 6.3) */

@@ -6,7 +6,7 @@ import { Icon } from '../../src/ui/icon.js';
 import { Comparison, Demo } from '../layout.js';
 
 const materials: Material[] = ['outlined', 'semi-transparent', 'filled-2', 'origin'];
-const colors = ['neutral', 'primary', 'turquoise'];
+const colors = ['neutral', 'accent', 'turquoise'];
 const sizes: ChipSize[] = ['xs', 'sm', 'md'];
 const feelings = [
   'Calm',

@@ -51,14 +51,18 @@ test('variants in areas of every colour and surface', async ({ page }) => {
       surfaces: ['filled-1', 'filled-2', 'inverted', 'vibrant', 'origin'],
     },
   );
-  expect(found).toHaveLength(540);
-  const role = (color: string) => colorScale(defaultTheme.colors[color]!).origin.light.base;
+  expect(found).toHaveLength(600);
+  const role = (name: 'primary' | 'critical', theme: string) =>
+    colorScale(defaultTheme.colors[defaultTheme.roles[name]]!).origin[theme as 'light' | 'dark']
+      .base;
   for (const { name, ground, fill, text } of found) {
     expect(contrast(text, fill), name).toBeGreaterThanOrEqual(4.5);
     // `filled` is always a step away from what is behind it
     if (name.includes('--filled')) expect(fill, name).not.toBe(ground);
     if (!/--(primary|destructive)/.test(name)) continue;
-    expect(fill, name).toBe(role(name.includes('--primary') ? 'violet' : 'red'));
+    expect(fill, name).toBe(
+      role(name.includes('--primary') ? 'primary' : 'critical', name.split(' ')[0]!),
+    );
   }
 });
 
@@ -71,7 +75,7 @@ test('buttons in a destructive toast can be read', async ({ page }) => {
   await expect(toast.locator('.ds-toast-close')).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
-test('a role has a strong line only on a surface in its own colour', async ({ page }) => {
+test('a role has a strong line only on a surface that looks nearly the same', async ({ page }) => {
   await page.goto('/#button');
   const lines = (css = '') =>
     page.evaluate((extra) => {
@@ -90,6 +94,11 @@ test('a role has a strong line only on a surface in its own colour', async ({ pa
         primary: area(at('primary'), both),
         critical: area(at('critical'), both),
         blue: area(at('blue'), both),
+        neutral: area(at('neutral'), both),
+        'neutral inverted': area(at('neutral', 'inverted'), both),
+        'neutral filled-2': area(at('neutral', 'filled-2'), both),
+        'dark page': area('class="dark"', area(at('neutral', 'filled-1'), both)),
+        'dark neutral': area('class="dark"', area(at('neutral'), both)),
         'violet vibrant': area(at('violet', 'vibrant'), both),
         'color and material apart': area(
           'data-ds-color="violet"',
@@ -110,7 +119,7 @@ test('a role has a strong line only on a surface in its own colour', async ({ pa
           // White is written as rgb() or, when mixed, as color(srgb …)
           const numbers = (value: string) => value.match(/[\d.]+/g)!.map(Number);
           const alpha = numbers(borderTopColor)[3] ?? 1;
-          if (numbers(color)[0] !== 255) throw new Error(`${name}: text ${color}`);
+          if (![0, 255].includes(numbers(color)[0]!)) throw new Error(`${name}: text ${color}`);
           return alpha > 0.99 ? 'strong' : Math.round(alpha * 100);
         });
         host.remove();
@@ -120,23 +129,46 @@ test('a role has a strong line only on a surface in its own colour', async ({ pa
       return Object.fromEntries(result) as Record<string, string>;
     }, css);
 
-  const expected = {
+  // `primary` is black in light and white in dark, so near to the neutral surfaces there
+  expect(await lines()).toEqual({
+    page: '24 24',
+    violet: '24 24',
+    primary: 'strong 24',
+    critical: '24 strong',
+    blue: '24 24',
+    neutral: 'strong 24',
+    'neutral inverted': 'strong 24',
+    'neutral filled-2': '24 24',
+    'dark page': '16 24',
+    'dark neutral': 'strong 24',
+    'violet vibrant': '24 24',
+    'color and material apart': '24 24',
+    'blue in violet': '24 24',
+    'filled in violet': '24 24',
+    'overlay in violet': '24 24',
+  });
+
+  // Products that point `primary` at another colour
+  const violet = {
     page: '24 24',
     violet: 'strong 24',
     primary: 'strong 24',
     critical: '24 strong',
     blue: '24 24',
+    neutral: '24 24',
+    'neutral inverted': '24 24',
+    'neutral filled-2': '24 24',
+    'dark page': '24 24',
+    'dark neutral': '24 24',
     'violet vibrant': '24 24',
     'color and material apart': 'strong 24',
     'blue in violet': '24 24',
     'filled in violet': '24 24',
     'overlay in violet': 'strong 24',
   };
-  expect(await lines()).toEqual(expected);
-
-  // A product that points `primary` at blue
+  expect(await lines(productCss({ roles: { primary: 'violet' } }))).toEqual(violet);
   expect(await lines(productCss({ roles: { primary: 'blue' } }))).toEqual({
-    ...expected,
+    ...violet,
     violet: '24 24',
     blue: 'strong 24',
     'color and material apart': '24 24',

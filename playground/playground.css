@@ -49,7 +49,7 @@ body {
 
 .pg-note {
   margin: 0;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   font-size: var(--ds-text-sm);
 }
 
@@ -98,7 +98,7 @@ body {
 }
 
 .pg-nav a {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   text-decoration: none;
 }
 
@@ -144,7 +144,7 @@ body {
 
 .pg-demo-title {
   margin: 0;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   font-size: var(--ds-text-sm);
   font-weight: var(--ds-weight-medium);
 }
@@ -266,7 +266,7 @@ body {
   padding: var(--ds-space-1);
   padding-inline-start: var(--ds-space-3);
   border-top: var(--ds-border-width) solid var(--ds-color-line);
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   font-size: var(--ds-text-sm);
 }
 
@@ -449,7 +449,7 @@ body {
   padding: var(--ds-space-2) var(--ds-space-3);
   border: var(--ds-border-width) dashed var(--ds-color-icon);
   border-radius: var(--ds-radius-md);
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   font-size: var(--ds-text-sm);
 }
 
@@ -495,7 +495,7 @@ body {
   gap: var(--ds-space-1);
 }
 .pg-text-role > code {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   font-size: var(--ds-text-xs);
 }
 .pg-demo [class*='ds-text-'] {
@@ -546,7 +546,7 @@ body {
 .pg-device-screen {
   min-height: 6rem;
   padding: var(--ds-space-4);
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   font-size: var(--ds-text-sm);
 }
 
@@ -568,6 +568,6 @@ body {
   margin: 0;
 }
 
-.pg-tone-accent {
-  color: var(--ds-color-accent);
+.pg-tone-soft {
+  color: var(--ds-color-text-soft);
 }

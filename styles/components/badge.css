@@ -8,8 +8,8 @@
   --ds-badge-border-color: var(--ds-color-line);
   --ds-badge-background: var(--ds-color-bg);
   --ds-badge-foreground: var(--ds-color-text);
-  --ds-badge-number-background: var(--ds-color-accent);
-  --ds-badge-number-foreground: var(--ds-color-on-accent);
+  --ds-badge-number-background: var(--ds-color-text-soft);
+  --ds-badge-number-foreground: var(--ds-color-on-text-soft);
 
   display: inline-flex;
   align-items: center;
@@ -33,7 +33,7 @@
 
 /* Tinted with its own colour, so the text shows the colour too */
 .ds-badge:where([data-ds-material='semi-transparent']) {
-  --ds-badge-foreground: var(--ds-color-accent);
+  --ds-badge-foreground: var(--ds-color-text-soft);
 }
 
 .ds-badge:where([data-ds-material='origin']) {

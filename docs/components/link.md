@@ -66,7 +66,7 @@ be read on the surface, see [Colours](../colors.md). A link has no material. Wit
 `transparent` keeps the surface around the link:
 
 ```html
-<a class="ds-link" data-ds-color="primary" data-ds-material="transparent" href="/work">Work</a>
+<a class="ds-link" data-ds-color="accent" data-ds-material="transparent" href="/work">Work</a>
 ```
 
 On the material `origin` only black or white can be read for sure, so there every link has the colour of the text.

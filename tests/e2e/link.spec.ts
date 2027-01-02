@@ -49,7 +49,7 @@ test('a link in a colour uses it for the text and stays readable on every surfac
     areas
       .locator('[data-ds-material]')
       .filter({ hasText: area })
-      .getByRole('link', { name: 'one in primary' })
+      .getByRole('link', { name: 'one in accent' })
       .evaluate((element) => getComputedStyle(element).color);
   const { steps } = colorScale(defaultTheme.colors.violet!);
   const rgb = (hex: string) =>

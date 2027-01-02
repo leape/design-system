@@ -17,7 +17,7 @@ and Chips have the same problem, because they do not know what is behind them.
   contrast is the same too.
 - **One rule for every colour.** No colour is adjusted by hand. Light steps share a limit for how colourful they are, but
   keep at least half of what their hue can show. Without that, yellow, green and turquoise turn grey.
-- **Roles:** components use six meanings, never the name of a colour. A product can point a role at another colour.
+- **Roles:** components use seven meanings, never the name of a colour. A product can point a role at another colour.
 - **Materials** say which step is the background, the text, the line and so on. They are independent of the colour.
   Components with a surface have one they start with, usually `outlined`, and `material` changes it. Text and icons have
   only a colour.
@@ -28,9 +28,15 @@ and Chips have the same problem, because they do not know what is behind them.
   tone on coloured ones. Otherwise a selected chip in an area of its own colour could not be told apart.
 - **Roles are set only in the theme.** A variant that stands for a role (`primary`, `destructive`) takes neither `color` nor
   `material`, otherwise its meaning could not be relied on. Variants without a role take the colour of the surroundings.
+- **`primary` is black and white by default, `accent` is violet.** `primary` marks the main action, `accent` highlights.
+  The design system looks neutral until a product sets its own colours, and `primary` still points at a colour of its own
+  (`brand`), not at `neutral`. The name is not `secondary`, as that would be a rank between actions.
+- **`warning` is yellow, not orange.** As an area, orange is hard to tell from red: on `filled-2` in light both are the same
+  pale tone. With red-green colour blindness a yellow area is also further from green. As text, yellow turns olive in light
+  and is no better than orange, so text needs an icon either way.
 - **Lines follow the background:** the text colour at 16 % on light and 24 % on dark backgrounds, in every theme, colour and
-  material. The one stronger line is that of a `primary` or `destructive` Button on a surface in its own colour. The button
-  keeps its colour there, and nothing else would show its shape.
+  material. The one stronger line is that of a `primary` or `destructive` Button on a surface that looks nearly the
+  same (a distance of up to 15 in CIELUV). The button keeps its colour there, and nothing else would show its shape.
 - **Fields have no colour of their own.** They take the area's, and mark what is selected like a selected Chip.
 - **Layers above the page** (Dialog, Sheet, Popover, Tooltip, Toast) are `neutral` and `filled-1`. They cover several areas, so
   they belong to none of them.

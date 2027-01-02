@@ -95,4 +95,4 @@ The text takes the colour of its surroundings.
 - Sizes are in rem and follow the text size of the browser. The growing sizes double at a browser zoom of at most
   380 % (WCAG 1.4.4).
 - `eyebrow` changes only the look. Write the text in normal case, not in capitals.
-- For muted text use `--ds-color-accent`, which has enough contrast at every size here.
+- For muted text use `--ds-color-text-soft`, which has enough contrast at every size here.

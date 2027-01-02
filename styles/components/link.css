@@ -38,15 +38,15 @@
 
 /* In a colour of its own */
 .ds-link:where([data-ds-color]) {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
 }
 @media (hover: hover) {
   .ds-link:where([data-ds-color]:hover) {
-    color: var(--ds-color-accent-hover);
+    color: var(--ds-color-text-soft-hover);
   }
 }
 .ds-link:where([data-ds-color]:active) {
-  color: var(--ds-color-accent-hover);
+  color: var(--ds-color-text-soft-hover);
 }
 
 /* Optional arrow after the text. Starts with a word joiner (U+2060), so it never wraps alone. */

@@ -31,21 +31,21 @@ attribute the colour is `neutral` and the material `filled-1`.
 
 ## Tokens
 
-| Token                                          | For                                                            | Contrast |
-| ---------------------------------------------- | -------------------------------------------------------------- | -------- |
-| `--ds-color-bg`, `--ds-color-bg-hover`         | Background                                                     |          |
-| `--ds-color-text`                              | Text, also on hover                                            | 4.5:1    |
-| `--ds-color-accent`, `--ds-color-accent-hover` | Text in the colour. Use the hover one on hover                 | 4.5:1    |
-| `--ds-color-on-accent`                         | Text on `--ds-color-accent` as a background                    | 4.5:1    |
-| `--ds-color-strong`, `--ds-color-strong-hover` | Background that stands out, e.g. for something selected        |          |
-| `--ds-color-on-strong`                         | Text on `--ds-color-strong`, also on hover                     | 4.5:1    |
-| `--ds-color-raised`, `--ds-color-raised-hover` | Background one step away from the surface                      |          |
-| `--ds-color-on-raised`                         | Text on `--ds-color-raised`, also on hover                     | 4.5:1    |
-| `--ds-color-icon`                              | Icons and field borders, not on hover                          | 3:1      |
-| `--ds-color-critical`                          | Errors, always in the colour of the role `critical`            | 4.5:1    |
-| `--ds-color-strong-line`                       | Edge of `--ds-color-strong` where nothing else shows the shape | 3:1      |
-| `--ds-color-opaque`                            | The surface itself, for something that covers content          |          |
-| `--ds-color-line`                              | Decorative lines and borders                                   | none     |
+| Token                                                | For                                                                           | Contrast |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------- | -------- |
+| `--ds-color-bg`, `--ds-color-bg-hover`               | Background                                                                    |          |
+| `--ds-color-text`                                    | Text, also on hover                                                           | 4.5:1    |
+| `--ds-color-text-soft`, `--ds-color-text-soft-hover` | Softer text in the colour, grey in a neutral area. Use the hover one on hover | 4.5:1    |
+| `--ds-color-on-text-soft`                            | Text on `--ds-color-text-soft` as a background                                | 4.5:1    |
+| `--ds-color-strong`, `--ds-color-strong-hover`       | Background that stands out, e.g. for something selected                       |          |
+| `--ds-color-on-strong`                               | Text on `--ds-color-strong`, also on hover                                    | 4.5:1    |
+| `--ds-color-raised`, `--ds-color-raised-hover`       | Background one step away from the surface                                     |          |
+| `--ds-color-on-raised`                               | Text on `--ds-color-raised`, also on hover                                    | 4.5:1    |
+| `--ds-color-icon`                                    | Icons and field borders, not on hover                                         | 3:1      |
+| `--ds-color-critical`                                | Errors, always in the colour of the role `critical`                           | 4.5:1    |
+| `--ds-color-strong-line`                             | Edge of `--ds-color-strong` where nothing else shows the shape                | 3:1      |
+| `--ds-color-opaque`                                  | The surface itself, for something that covers content                         |          |
+| `--ds-color-line`                                    | Decorative lines and borders                                                  | none     |
 
 `--ds-color-strong` is the colour itself on `filled-1` and `filled-2`. On the other surfaces that could look like the
 surface, so there it is a light or dark tone.
@@ -71,17 +71,32 @@ component takes the colour of the area it is in.
 Only the theme decides which colour a role has. Variants that stand for a role, such as a `primary` or `destructive`
 Button, therefore do not take a `color`.
 
-| Role       | Default | Use                                                   |
-| ---------- | ------- | ----------------------------------------------------- |
-| `neutral`  | gray    | Everything without a meaning of its own               |
-| `primary`  | violet  | The colour of the product, usually set by the product |
-| `info`     | blue    | Hints                                                 |
-| `success`  | green   | Done, valid                                           |
-| `warning`  | orange  | Needs attention                                       |
-| `critical` | red     | Errors, deleting                                      |
+| Role       | Default | Use                                                              |
+| ---------- | ------- | ---------------------------------------------------------------- |
+| `neutral`  | gray    | Everything without a meaning of its own                          |
+| `primary`  | brand   | The main action, e.g. a `primary` Button                         |
+| `accent`   | violet  | Highlights and character: links, badges, single areas or buttons |
+| `info`     | blue    | Hints                                                            |
+| `success`  | green   | Done, valid                                                      |
+| `warning`  | yellow  | Needs attention                                                  |
+| `critical` | red     | Errors, deleting                                                 |
 
-Use the role where there is a meaning, and the name of a colour (`gray`, `yellow`, `orange`, `red`, `pink`, `violet`,
+Use the role where there is a meaning, and the name of a colour (`gray`, `brand`, `yellow`, `orange`, `red`, `pink`, `violet`,
 `blue`, `turquoise`, `green`) where it is only about the look.
+
+`brand` is black in light and white in dark, so the design system looks neutral until a product sets its own colour. As a
+tint or as text it is grey, hardly different from `neutral`. Use `accent` where colour should show.
+
+`accent` has no Button variant, as `primary` marks the main action. For a button in that colour use
+`<Button color="accent" material="origin">`, without React `data-ds-color="accent" data-ds-material="origin"`.
+
+### Status
+
+Never show a status by colour alone. With red-green colour blindness, `critical` and `success` look almost the same, and as
+text so do all three, `warning` included.
+
+- **Areas** (notifications, Badges, Chips): the text says what it is, e.g. "Failed" and not only a name or a number.
+- **Text** (hints, messages): put an icon in front of it.
 
 ## Own colours
 
@@ -96,7 +111,7 @@ export default {
     yellow: '#ffc400', // another yellow
     night: { light: '#1b2a4a', dark: '#8fa8e0' }, // another value in the dark theme
   },
-  roles: { primary: 'ocean' },
+  roles: { accent: 'ocean' }, // `primary` stays black and white
 };
 ```
 

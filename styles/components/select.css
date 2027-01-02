@@ -43,13 +43,13 @@
   width: var(--ds-select-icon-size);
   height: var(--ds-select-icon-size);
   margin-inline-end: var(--ds-space-3);
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   /* Clicks reach the select below */
   pointer-events: none;
 }
 
 .ds-select-control:where(:has(option[data-placeholder]:checked)) {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
 }
 
 .ds-select-control:where(:focus-visible) {
@@ -59,7 +59,7 @@
 
 @media (hover: hover) {
   .ds-select-control:where(:hover:not(:disabled, :focus-visible, [aria-invalid='true'])) {
-    --ds-select-border-color: var(--ds-color-accent);
+    --ds-select-border-color: var(--ds-color-text-soft);
   }
 }
 .ds-select-control:where([aria-invalid='true']) {
@@ -137,7 +137,7 @@
       outline-offset: calc(-1 * var(--ds-focus-ring-width));
     }
     .ds-select-control :where(option:disabled) {
-      color: var(--ds-color-accent);
+      color: var(--ds-color-text-soft);
       opacity: 0.5;
       cursor: not-allowed;
     }

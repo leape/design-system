@@ -9,7 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- Colour tokens: 9 colours with 15 steps each, 6 roles (`neutral`, `primary`, `info`, `success`, `warning`, `critical`)
+- Colour tokens: 10 colours with 15 steps each, 7 roles (`neutral`, `primary`, `accent`, `info`, `success`, `warning`, `critical`)
   and 8 materials. Set `data-ds-color` and `data-ds-material` on an element and use `--ds-color-bg`, `--ds-color-text`,
   `--ds-color-line` and others in it. Colour and material are inherited separately. Docs in `docs/colors.md`.
 - `ds-colors`: command that turns a product's own colours and roles into CSS with the same steps and contrast. Types and
@@ -28,7 +28,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   | `outline`              | no variant (`default`) |
   | `secondary`            | `filled`               |
 
-  `primary` has the colour `primary`, violet unless the product sets another one. `primary` and `destructive` take neither
+  `primary` has the colour `primary`, black in light and white in dark unless the product sets another one. For
+  highlights there is the role `accent`, violet by default. `primary` and `destructive` take neither
   `color` nor `material`. Markup without React also needs `data-ds-material` and `data-ds-color`.
 
 - **Breaking:** the old colour tokens are gone, `--ds-color-*` replaces them. The new ones are complete colours, so leave out
@@ -38,7 +39,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
   | `--background`, `--card`, `--popover`                       | `--ds-color-bg`                                                         |
   | `--foreground`, `--card-foreground`, `--popover-foreground` | `--ds-color-text`                                                       |
-  | `--muted-foreground`                                        | `--ds-color-accent`                                                     |
+  | `--muted-foreground`                                        | `--ds-color-text-soft`                                                  |
   | `--muted`, `--secondary`, `--accent`                        | `--ds-color-raised`, on hover `--ds-color-raised-hover`                 |
   | `--secondary-foreground`, `--accent-foreground`             | `--ds-color-on-raised`                                                  |
   | `--primary`, `--primary-foreground`                         | `--ds-color-strong`, `--ds-color-on-strong`                             |
@@ -57,16 +58,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Breaking:** Card is `outlined` by default and has no background of its own. For one, set `material="filled-1"`.
 - **Breaking:** Popover and Tooltip without React also need `data-ds-color="neutral"` and `data-ds-material="filled-1"`; Card
   without React needs `data-ds-material`.
-- Fields, Switch, SegmentedControl, TabBar and SkipLink take the colours of the area they are in, and so does the focus
-  ring. Fields no longer have a background of their own.
-- Switch: off is a line instead of a grey fill, so it differs from on without relying on the colour.
-- Dialog and Sheet: the backdrop is darker (70 % instead of 50 %).
-- SegmentedControl: labels that are not selected have the full text colour.
 - **Breaking:** ToastClose has no `variant`, it is always `ghost`. ToastAction takes the new Button variants.
 - **Breaking:** Badge and Chip: `material` replaces `appearance`. `outline` is now `outlined`, `soft` is `semi-transparent`
   and `solid` is `origin`. The classes `--outline`, `--soft` and `--solid` are gone; markup without React sets
   `data-ds-material`.
 - **Breaking:** Badge is `outlined` by default instead of `soft`. For the previous look set `material="semi-transparent"`.
+- Fields, Switch, SegmentedControl, TabBar and SkipLink take the colours of the area they are in, and so does the focus
+  ring. Fields no longer have a background of their own.
+- Switch: off is a line instead of a grey fill, so it differs from on without relying on the colour.
+- Dialog and Sheet: the backdrop is darker (70 % instead of 50 %).
+- SegmentedControl: labels that are not selected have the full text colour.
 - Button, Badge and Chip: the outline is a light line.
 - Toast: `destructive` uses the role `critical`.
 - Chip: a selected chip stands out on coloured surfaces too.

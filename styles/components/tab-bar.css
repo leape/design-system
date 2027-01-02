@@ -44,7 +44,7 @@
   padding: var(--ds-space-2) var(--ds-space-1);
   border: 0;
   background: transparent;
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   font: inherit;
   font-size: var(--ds-text-label-sm);
   font-weight: var(--ds-weight-medium);

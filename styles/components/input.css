@@ -21,7 +21,7 @@
 }
 
 .ds-input::placeholder {
-  color: var(--ds-color-accent);
+  color: var(--ds-color-text-soft);
   opacity: 1;
 }
 
@@ -32,7 +32,7 @@
 
 @media (hover: hover) {
   .ds-input:where(:hover:not(:disabled, :focus-visible, [aria-invalid='true'])) {
-    --ds-input-border-color: var(--ds-color-accent);
+    --ds-input-border-color: var(--ds-color-text-soft);
   }
 }
 .ds-input:where([aria-invalid='true']) {

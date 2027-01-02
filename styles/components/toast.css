@@ -32,7 +32,7 @@
   --ds-toast-background: var(--ds-color-opaque);
   --ds-toast-foreground: var(--ds-color-text);
   --ds-toast-border-color: var(--ds-color-line);
-  --ds-toast-muted-foreground: var(--ds-color-accent);
+  --ds-toast-muted-foreground: var(--ds-color-text-soft);
   --ds-toast-hover-background: var(--ds-color-bg-hover);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;

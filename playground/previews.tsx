@@ -80,7 +80,7 @@ export const previews: Record<string, ReactNode> = {
   badge: (
     <>
       <Badge>Draft</Badge>
-      <Badge color="primary" material="semi-transparent" number={1}>
+      <Badge color="accent" material="semi-transparent" number={1}>
         Discovery
       </Badge>
     </>
@@ -193,7 +193,7 @@ export const previews: Record<string, ReactNode> = {
   ),
   colors: (
     <>
-      <div className="pg-tone-surface" data-ds-color="primary" data-ds-material="origin">
+      <div className="pg-tone-surface" data-ds-color="accent" data-ds-material="origin">
         Primary
       </div>
       <div className="pg-tone-surface" data-ds-color="success" data-ds-material="filled-2">

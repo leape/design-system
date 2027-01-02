@@ -19,7 +19,7 @@ test('colour, material and selection change only colours', async ({ page }) => {
     METRICS,
   );
   // Without a colour and in the 9 default ones, 8 materials, selected or not
-  expect(chips).toHaveLength(160);
+  expect(chips).toHaveLength(176);
   // Only a selected chip with the material origin is wider, as it has a check mark
   const marked = (chip: { name: string }) => chip.name.endsWith(' origin on');
   for (const group of [chips.filter(marked), chips.filter((chip) => !marked(chip))]) {
@@ -66,7 +66,7 @@ test('a selected chip stands out from every surface it may be on', async ({ page
     },
     { colors: Object.keys(defaultTheme.colors), surfaces },
   );
-  expect(found).toHaveLength(90);
+  expect(found).toHaveLength(100);
   for (const { name, area, fill, text } of found) {
     expect(contrast(text, fill), `text: ${name}`).toBeGreaterThanOrEqual(4.5);
     // Yellow as it is hardly differs from white in lightness, only in colour
