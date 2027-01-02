@@ -53,3 +53,23 @@ test('a link looks exactly like a button chip', async ({ page }) => {
     });
   expect(await look('Link styled as chip', 'link')).toEqual(await look('outline', 'button'));
 });
+
+test('text is regular, only a selected solid chip is heavier, all through one token', async ({
+  page,
+}) => {
+  await page.goto('/#chip');
+  const rows = page.locator('.pg-demo').filter({ hasText: 'All looks in every state' });
+  const weights = () =>
+    rows
+      .locator('.pg-row')
+      .evaluateAll((all) =>
+        all.map((row) =>
+          [...row.querySelectorAll('.ds-chip')].map((chip) => getComputedStyle(chip).fontWeight),
+        ),
+      );
+  const regular = ['400', '400', '400', '400'];
+  expect(await weights()).toEqual([regular, regular, ['400', '600', '400', '600']]);
+
+  await page.addStyleTag({ content: '.ds-chip { --ds-chip-font-weight: 500 }' });
+  expect((await weights()).flat()).toEqual(Array(12).fill('500'));
+});

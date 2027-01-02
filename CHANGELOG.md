@@ -16,6 +16,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `ds-colors`: command that turns a product's own colours and roles into CSS with the same steps and contrast. Types and
   functions are in `@leape/design-system/colors`. See "Own colours" in `docs/colors.md`.
 
+### Changed
+
+- Chip: regular weight (400) instead of medium (500), as chips can hold whole sentences. Set `--ds-chip-font-weight` for
+  another weight. A selected `solid` chip stays semibold.
+
+### Fixed
+
+- SkipLink: no underline in products without a CSS reset.
+
 ## [0.5.0] - 2027-01-02
 
 ### Added

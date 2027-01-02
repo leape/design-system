@@ -64,7 +64,7 @@ There is no component for it, as the roles are all it needs:
    everywhere.
 2. **Nothing is smaller than 12 px,** and 12 px is for short text only.
 3. **Controls keep their own sizes.** Button, Badge and Chip start from `label-md`; larger steps belong to the
-   [height scale](../sizes.md).
+   [height scale](../sizes.md). Chip has the regular weight (400), as it can hold whole sentences.
 
 ## Tokens
 

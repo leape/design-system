@@ -31,7 +31,7 @@ A chip that cannot be pressed at the moment stays a chip with `disabled`.
 
 All other `<button>` props and `ref` are passed through.
 
-Usage tokens on `.ds-chip`: `--ds-chip-height`, `--ds-chip-padding-inline`, `--ds-chip-font-size`,
+Usage tokens on `.ds-chip`: `--ds-chip-height`, `--ds-chip-padding-inline`, `--ds-chip-font-size`, `--ds-chip-font-weight`,
 `--ds-chip-border-width`, `--ds-chip-border-color`, `--ds-chip-background`, `--ds-chip-foreground`,
 `--ds-chip-hover-background`.
 

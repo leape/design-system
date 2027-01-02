@@ -25,6 +25,7 @@
   font-size: var(--ds-text-label-md);
   font-weight: var(--ds-weight-medium);
   line-height: var(--ds-leading-tight);
+  text-decoration: none;
 }
 
 /* Moved out instead of display: none, so it stays reachable with Tab */

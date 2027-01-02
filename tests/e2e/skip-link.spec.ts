@@ -13,6 +13,7 @@ test('is out of sight, appears with the first Tab and moves focus to the content
 
   await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
+  await expect(link).toHaveCSS('text-decoration-line', 'none');
   expect((await link.boundingBox())!).toMatchObject({ x: 8, y: 8, height: 44 });
 
   await page.keyboard.press('Enter');
