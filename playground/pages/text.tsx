@@ -37,6 +37,13 @@ export default function TextPage() {
           <p className="ds-text-caption">Updated in January 2027</p>
         </div>
       </Demo>
+      <Demo title="Key figure">
+        <div>
+          <p className="ds-text-heading-lg">12</p>
+          <p className="ds-text-body-sm">Interviews</p>
+          <p className="ds-text-caption">Own survey, December 2026</p>
+        </div>
+      </Demo>
     </>
   );
 }

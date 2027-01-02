@@ -41,6 +41,23 @@ Class: `ds-text-<role>`. Sizes on a phone (320 px wide) and on a desktop (from 1
 - If none of the roles fits, take the nearest. If that happens often, the role is missing here; do not rebuild it
   in the product.
 
+### Key figure
+
+There is no component for it, as the roles are all it needs:
+
+```html
+<div>
+  <p class="ds-text-heading-lg">12</p>
+  <p class="ds-text-body-sm">Interviews</p>
+  <p class="ds-text-caption">Own survey, December 2026</p>
+</div>
+```
+
+- Use `ds-text-heading-md` for the value if several figures stand close together.
+- Keep value and label next to each other in this order, so they are read out together. Do not use a heading element for
+  the value.
+- Say in words if a figure is an estimate, in the label or the note.
+
 ## Rules
 
 1. **Only large text grows with the window:** the display roles and `heading-lg`. Text for reading has the same size
