@@ -39,6 +39,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Fields, Switch, SegmentedControl, TabBar and SkipLink take the colours of the area they are in, and so does the focus
   ring. Fields no longer have a background of their own.
 - Switch: off is a line instead of a grey fill, so it differs from on without relying on the colour.
+- Dialog and Sheet: the backdrop is darker (70 % instead of 50 %).
 - SegmentedControl: labels that are not selected have the full text colour.
 - **Breaking:** ToastClose has no `variant`, it is always `ghost`. ToastAction takes the new Button variants.
 - **Breaking:** Badge and Chip: `material` replaces `appearance`. `outline` is now `outlined`, `soft` is `semi-transparent`
