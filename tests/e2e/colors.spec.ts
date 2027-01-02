@@ -268,20 +268,43 @@ test('layers keep their own colours, whatever area the page is', async ({ page }
 
 test('the focus ring and errors can be seen in every area', async ({ page }) => {
   await page.goto('/#colors');
+  const box = page.locator('.pg-demo').filter({ hasText: 'Cards and fields in an area' });
   for (const [area, ring, error] of [
     ['turquoise, filled-2', rgbOf('turquoise', 1), rgbOf('red', 6)],
     ['violet, inverted', rgbOf('violet', 14), rgbOf('red', 8)],
     ['yellow, vibrant', 'rgb(0, 0, 0)', rgbOf('red', 3)],
     ['blue, origin', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)'],
   ] as const) {
-    const box = page
-      .locator('.pg-tone-surface')
-      .filter({ has: page.getByText(area, { exact: true }) })
-      .filter({ has: page.getByLabel('Email') });
+    const [color, material] = area.split(', ') as [string, string];
+    await box.getByLabel('color', { exact: true }).selectOption(color);
+    await box.getByLabel('material', { exact: true }).selectOption(material);
     const email = box.getByLabel('Email');
     await expect(email, area).toHaveCSS('border-top-color', error);
     await email.focus();
     await expect(email, area).toHaveCSS('outline-color', ring);
     await expect(email, area).toHaveCSS('outline-style', 'solid');
   }
+});
+
+test('the colours page shows every step, and an area in the chosen colour and material', async ({
+  page,
+}) => {
+  await page.goto('/#colors');
+  const steps = page.locator('.pg-palette-steps');
+  await expect(steps).toHaveCount(Object.keys(defaultTheme.colors).length);
+  for (const [index, name] of Object.keys(defaultTheme.colors).entries()) {
+    const found = await steps
+      .nth(index)
+      .locator('span')
+      .evaluateAll((spans) => spans.map((span) => getComputedStyle(span).backgroundColor));
+    expect(found, name).toEqual(Array.from({ length: 15 }, (_, step) => rgbOf(name, step)));
+  }
+
+  const demo = page.locator('.pg-demo').filter({ hasText: 'text-soft, text in the colour' });
+  await demo.getByLabel('color', { exact: true }).selectOption('violet');
+  await demo.getByLabel('material', { exact: true }).selectOption('inverted');
+  const area = demo.locator('.pg-area');
+  await expect(area).toHaveCSS('background-color', rgbOf('violet', 0));
+  await expect(area.locator('.pg-tone-soft')).toHaveCSS('color', rgbOf('violet', 8));
+  await expect(area.locator('.pg-tone-icon')).toHaveCSS('color', rgbOf('violet', 7));
 });

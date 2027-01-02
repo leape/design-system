@@ -45,12 +45,14 @@ test('a link in a colour uses it for the text and stays readable on every surfac
 }) => {
   await page.goto('/#colors');
   const areas = page.locator('.pg-demo').filter({ hasText: 'Components in an area' });
-  const colorIn = (area: string) =>
-    areas
-      .locator('[data-ds-material]')
-      .filter({ hasText: area })
+  const colorIn = async (area: string) => {
+    const [color, material] = area.split(', ') as [string, string];
+    await areas.getByLabel('color', { exact: true }).selectOption(color);
+    await areas.getByLabel('material', { exact: true }).selectOption(material);
+    return areas
       .getByRole('link', { name: 'one in accent' })
       .evaluate((element) => getComputedStyle(element).color);
+  };
   const { steps } = colorScale(defaultTheme.colors.violet!);
   const rgb = (hex: string) =>
     `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
