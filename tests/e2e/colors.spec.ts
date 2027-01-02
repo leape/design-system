@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { colorScale, defaultTheme, overlays, surfaces, type ColorRef } from '../../src/colors.js';
+import {
+  colorScale,
+  defaultTheme,
+  overlays,
+  productCss,
+  surfaces,
+  type ColorRef,
+} from '../../src/colors.js';
 
 /** Colour and material are inherited separately (docs/colors.md), in the built CSS. */
 const COLORS = Object.keys(defaultTheme.colors);
@@ -142,4 +149,42 @@ test('roles use the colour they stand for, without any attribute it is neutral',
     };
   }, defaultTheme.roles);
   expect(values).toEqual({ roles: [], root: true });
+});
+
+test('the CSS of a product changes its colours and leaves the others alone', async ({ page }) => {
+  await page.goto('/#colors');
+  const read = () =>
+    page.evaluate(() => {
+      const origin = (element: Element) =>
+        getComputedStyle(element).getPropertyValue('--ds-color-origin').trim();
+      const root = document.documentElement;
+      const values: Record<string, string> = { root: origin(root) };
+      for (const color of ['neutral', 'primary', 'violet', 'critical', 'ocean']) {
+        const element = document.createElement('div');
+        element.dataset.dsColor = color;
+        document.body.append(element);
+        values[color] = origin(element);
+        element.remove();
+      }
+      // The attribute on <html> wins over the neutral default, which the product loads later
+      root.dataset.dsColor = 'yellow';
+      values.yellowRoot = origin(root);
+      delete root.dataset.dsColor;
+      return values;
+    });
+
+  const before = await read();
+  await page.addStyleTag({
+    content: productCss({
+      colors: { ocean: '#0a6e8a', gray: '#223344' },
+      roles: { primary: 'ocean' },
+    }),
+  });
+  expect(await read()).toEqual({
+    ...before,
+    root: '#223344',
+    neutral: '#223344',
+    primary: '#0a6e8a',
+    ocean: '#0a6e8a',
+  });
 });

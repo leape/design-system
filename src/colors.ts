@@ -366,53 +366,91 @@ const byLayer = (surface: string, overlay: (name: OverlayName) => string) =>
     ...overlayNames.map((name) => `var(--ds-over-${name}, ${overlay(name)})`),
   ].join(' ');
 
-/** The content of styles/tokens/color.css for a theme. Throws if the theme does not add up. */
-export function themeCss({ colors, roles }: ColorTheme): string {
+const colorSelector = (name: string) => `[data-ds-color='${name}']`;
+const materialSelector = (name: string) => `[data-ds-material='${name}']`;
+
+/** Throws if the theme does not add up. */
+function checkTheme({ colors, roles }: ColorTheme): void {
   for (const name of Object.keys(colors)) {
     if (!/^[a-z][a-z\d-]*$/.test(name)) throw new Error(`Not a valid colour name: ${name}`);
     if ((roleNames as readonly string[]).includes(name)) {
       throw new Error(`"${name}" is a role. Give the colour another name and set roles.${name}.`);
     }
   }
+  for (const role of Object.keys(roles)) {
+    if (!(roleNames as readonly string[]).includes(role)) {
+      throw new Error(`"${role}" is not a role. Roles are ${roleNames.join(', ')}.`);
+    }
+  }
   for (const role of roleNames) {
-    if (!(roles[role] in colors)) {
+    if (!Object.hasOwn(colors, roles[role])) {
       throw new Error(`Role "${role}" uses "${roles[role]}", which is not one of the colours.`);
     }
   }
+}
 
-  const color = (name: string) => `[data-ds-color='${name}']`;
-  const material = (name: string) => `[data-ds-material='${name}']`;
+/** One rule per colour, for the colour and the roles that use it. */
+function colorRules({ colors, roles }: ColorTheme, names = Object.keys(colors)): string {
+  return names
+    .map((name) => {
+      const { steps, origin, vibrant } = colorScale(colors[name]!);
+      const own = roleNames.filter((role) => roles[role] === name);
+      // Without specificity, so data-ds-color on <html> wins wherever the rule is
+      const root = own.includes('neutral') ? [':where(:root)'] : [];
+      const declarations = [
+        ...steps.map((hex, step) => `--ds-color-${step}: ${hex};`),
+        ...(['light', 'dark'] as const).flatMap((theme) => {
+          const suffix = theme === 'dark' ? '-dark' : '';
+          const { base, hover, on, inverse } = origin[theme];
+          return [
+            `--ds-color-origin${suffix}: ${base};`,
+            `--ds-color-origin-hover${suffix}: ${hover};`,
+            `--ds-color-on-origin${suffix}: ${on};`,
+            `--ds-color-inverse${suffix}: ${inverse};`,
+          ];
+        }),
+        `--ds-color-vibrant: ${vibrant.base};`,
+        `--ds-color-vibrant-hover: ${vibrant.hover};`,
+      ];
+      const selectors = [...root, ...[name, ...own].map(colorSelector)];
+      return `${selectors.join(',\n')} {\n${declarations.map((line) => `  ${line}`).join('\n')}\n}`;
+    })
+    .join('\n\n');
+}
 
-  const colorRules = Object.entries(colors).map(([name, input]) => {
-    const { steps, origin, vibrant } = colorScale(input);
-    const own = roleNames.filter((role) => roles[role] === name);
-    const selectors = [
-      ...(own.includes('neutral') ? [':root'] : []),
-      color(name),
-      ...own.map(color),
-    ];
-    const declarations = [
-      ...steps.map((hex, step) => `--ds-color-${step}: ${hex};`),
-      ...(['light', 'dark'] as const).flatMap((theme) => {
-        const suffix = theme === 'dark' ? '-dark' : '';
-        const { base, hover, on, inverse } = origin[theme];
-        return [
-          `--ds-color-origin${suffix}: ${base};`,
-          `--ds-color-origin-hover${suffix}: ${hover};`,
-          `--ds-color-on-origin${suffix}: ${on};`,
-          `--ds-color-inverse${suffix}: ${inverse};`,
-        ];
-      }),
-      `--ds-color-vibrant: ${vibrant.base};`,
-      `--ds-color-vibrant-hover: ${vibrant.hover};`,
-    ];
-    return {
-      root: own.includes('neutral'),
-      css: `${selectors.join(', ')} { ${declarations.join(' ')} }`,
-    };
-  });
-  // :root first: on <html data-ds-color> the attribute has to win
-  colorRules.sort((a, b) => Number(b.root) - Number(a.root));
+/** What a product writes: only what differs from the design system. */
+export type ProductColors = {
+  /** New colours, or another value for one of the design system */
+  colors?: Record<string, ColorInput> | undefined;
+  /** Another colour for a role */
+  roles?: { [Role in ColorRole]?: string | undefined } | undefined;
+};
+
+/** The colours of the design system with the changes of a product. */
+export function productTheme({ colors = {}, roles = {} }: ProductColors): ColorTheme {
+  const set = Object.entries(roles).filter(([, name]) => name !== undefined);
+  const theme: ColorTheme = {
+    colors: { ...defaultTheme.colors, ...colors },
+    roles: { ...defaultTheme.roles, ...Object.fromEntries(set) },
+  };
+  checkTheme(theme);
+  return theme;
+}
+
+/** CSS for a product, loaded after the design system: its colours and the roles it changes. */
+export function productCss(product: ProductColors): string {
+  const theme = productTheme(product);
+  const names = Object.keys(theme.colors).filter(
+    (name) =>
+      Object.hasOwn(product.colors ?? {}, name) ||
+      roleNames.some((role) => theme.roles[role] === name && defaultTheme.roles[role] !== name),
+  );
+  return `/* Generated by ds-colors. Do not edit, change the colour file instead. */\n${colorRules(theme, names)}\n`;
+}
+
+/** The content of styles/tokens/color.css for a theme. Throws if the theme does not add up. */
+export function themeCss(theme: ColorTheme): string {
+  checkTheme(theme);
 
   return `/*
  * Colour steps, roles and materials (docs/colors.md).
@@ -420,20 +458,20 @@ export function themeCss({ colors, roles }: ColorTheme): string {
  */
 
 /* Colours: steps 0 (dark) to 14 (light), and the colour itself */
-${colorRules.map((rule) => rule.css).join('\n\n')}
+${colorRules(theme)}
 
 /* Materials: switches only, so a change of colour further down keeps the material */
 ${surfaceNames
   .map(
     (name, index) =>
-      `${index === 0 ? ':root, ' : ''}${material(name)} { ${switches('on', surfaceNames, name)} ${switches('over', ['none', ...overlayNames], 'none')} }`,
+      `${index === 0 ? ':root, ' : ''}${materialSelector(name)} { ${switches('on', surfaceNames, name)} ${switches('over', ['none', ...overlayNames], 'none')} }`,
   )
   .join('\n\n')}
 
-${overlayNames.map((name) => `${material(name)} { ${switches('over', ['none', ...overlayNames], name)} }`).join('\n\n')}
+${overlayNames.map((name) => `${materialSelector(name)} { ${switches('over', ['none', ...overlayNames], name)} }`).join('\n\n')}
 
 /* Text on the colour itself belongs to the surface. Overlays keep it, also with another colour. */
-:root, ${surfaceNames.map(material).join(', ')}, [data-ds-color]:where(:not([data-ds-material])) {
+:root, ${surfaceNames.map(materialSelector).join(', ')}, [data-ds-color]:where(:not([data-ds-material])) {
   --ds-surface-on: var(--ds-color-on-origin);
   --ds-surface-on-dark: var(--ds-color-on-origin-dark);
   --ds-surface-inverse: var(--ds-color-inverse);

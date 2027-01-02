@@ -12,6 +12,8 @@ import {
   defaultTheme,
   LIGHTNESS,
   overlays,
+  productCss,
+  productTheme,
   surfaces,
   themeCss,
   toLch,
@@ -162,7 +164,7 @@ describe('themeCss', () => {
       colors: { ...defaultTheme.colors, ocean: '#0a6e8a' },
       roles: { ...defaultTheme.roles, primary: 'ocean' },
     });
-    expect(css).toContain("[data-ds-color='ocean'], [data-ds-color='primary'] {");
+    expect(css).toContain("[data-ds-color='ocean'],\n[data-ds-color='primary'] {");
     expect(css).toContain("[data-ds-color='violet'] {");
   });
 
@@ -177,5 +179,45 @@ describe('themeCss', () => {
     ['a name CSS cannot use', { colors: { 'my color': '#123456' } }, /my color/],
   ])('refuses %s', (_label, change, message) => {
     expect(() => themeCss({ ...defaultTheme, ...change })).toThrow(message);
+  });
+});
+
+describe('colours of a product', () => {
+  const selectors = (css: string) =>
+    [...css.matchAll(/^(.+) \{$|^(.+),$/gm)].map((match) => match[1] ?? match[2]);
+
+  it('contain only what the product changes', () => {
+    expect(selectors(productCss({ colors: { ocean: '#0a6e8a' } }))).toEqual([
+      "[data-ds-color='ocean']",
+    ]);
+    expect(
+      selectors(productCss({ colors: { ocean: '#0a6e8a' }, roles: { primary: 'ocean' } })),
+    ).toEqual(["[data-ds-color='ocean']", "[data-ds-color='primary']"]);
+    expect(selectors(productCss({ roles: { primary: 'blue' } }))).toEqual([
+      "[data-ds-color='blue']",
+      "[data-ds-color='primary']",
+      "[data-ds-color='info']",
+    ]);
+    expect(selectors(productCss({}))).toEqual([]);
+  });
+
+  it('take the roles along when a colour of the design system gets another value', () => {
+    expect(selectors(productCss({ colors: { gray: '#70757a' } }))).toEqual([
+      ':where(:root)',
+      "[data-ds-color='gray']",
+      "[data-ds-color='neutral']",
+    ]);
+  });
+
+  it('keep the other roles of the design system', () => {
+    expect(productTheme({ roles: { primary: 'blue', info: undefined } }).roles).toEqual({
+      ...defaultTheme.roles,
+      primary: 'blue',
+    });
+  });
+
+  it('refuse unknown roles', () => {
+    const roles = { brand: 'blue' } as object;
+    expect(() => productCss({ roles })).toThrow(/"brand" is not a role/);
   });
 });

@@ -43,17 +43,59 @@ there for special cases. They do not change between light and dark.
 
 ## Roles
 
-| Role       | Default | Use                                     |
-| ---------- | ------- | --------------------------------------- |
-| `neutral`  | gray    | Everything without a meaning of its own |
-| `primary`  | violet  | The colour of the product               |
-| `info`     | blue    | Hints                                   |
-| `success`  | green   | Done, valid                             |
-| `warning`  | orange  | Needs attention                         |
-| `critical` | red     | Errors, deleting                        |
+| Role       | Default | Use                                                   |
+| ---------- | ------- | ----------------------------------------------------- |
+| `neutral`  | gray    | Everything without a meaning of its own               |
+| `primary`  | violet  | The colour of the product, usually set by the product |
+| `info`     | blue    | Hints                                                 |
+| `success`  | green   | Done, valid                                           |
+| `warning`  | orange  | Needs attention                                       |
+| `critical` | red     | Errors, deleting                                      |
 
 Use the role where there is a meaning, and the name of a colour (`gray`, `yellow`, `orange`, `red`, `pink`, `violet`,
 `blue`, `turquoise`, `green`) where it is only about the look.
+
+## Own colours
+
+A product defines its own colours and points roles at them in one file, for example `colors.config.js`. Only what differs
+from the design system goes in:
+
+```js
+/** @type {import('@leape/design-system/colors').ProductColors} */
+export default {
+  colors: {
+    ocean: '#0a6e8a', // new colour
+    yellow: '#ffc400', // another yellow
+    night: { light: '#1b2a4a', dark: '#8fa8e0' }, // another value in the dark theme
+  },
+  roles: { primary: 'ocean' },
+};
+```
+
+`ds-colors` turns it into CSS. Run it before the build, for example in `package.json`:
+
+```json
+{
+  "scripts": {
+    "colors": "ds-colors colors.config.js src/styles/colors.css"
+  }
+}
+```
+
+Load the file after the design system:
+
+```ts
+import '@leape/design-system/styles/components.css';
+import './styles/colors.css';
+```
+
+After that `data-ds-color="ocean"` works like every other colour. All steps, the hover and the text on the colour are
+calculated, so there is nothing to check by hand.
+
+- All roles have to exist, but each has a default. The command stops if a role points at a colour that is missing.
+- A colour cannot have the name of a role. Names of colours are lower case, with digits and hyphens.
+- Name a colour after what it is. If green becomes blue, add a new colour instead of changing `green`.
+- The command says so if a colour hardly stands out from the page.
 
 ## Materials
 

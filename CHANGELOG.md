@@ -13,6 +13,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and 8 materials. Set `data-ds-color` and `data-ds-material` on an element and use `--ds-color-bg`, `--ds-color-text`,
   `--ds-color-line` and others in it. Colour and material are inherited separately. Docs in `docs/colors.md`. The
   components and the existing tokens have not changed.
+- `ds-colors`: command that turns a product's own colours and roles into CSS with the same steps and contrast. Types and
+  functions are in `@leape/design-system/colors`. See "Own colours" in `docs/colors.md`.
 
 ## [0.5.0] - 2027-01-02
 

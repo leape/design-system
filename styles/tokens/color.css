@@ -4,7 +4,7 @@
  */
 
 /* Colours: steps 0 (dark) to 14 (light), and the colour itself */
-:root,
+:where(:root),
 [data-ds-color='gray'],
 [data-ds-color='neutral'] {
   --ds-color-0: #0e0e11;

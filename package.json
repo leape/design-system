@@ -16,6 +16,9 @@
     "README.md",
     "CHANGELOG.md"
   ],
+  "bin": {
+    "ds-colors": "./dist/bin/ds-colors.js"
+  },
   "exports": {
     "./ui/*": {
       "types": "./dist/ui/*.d.ts",
@@ -32,6 +35,10 @@
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js"
+    },
+    "./colors": {
+      "types": "./dist/colors.d.ts",
+      "import": "./dist/colors.js"
     },
     "./styles/tokens.css": "./styles/tokens.css",
     "./styles/components.css": "./styles/components.css"
