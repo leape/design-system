@@ -47,6 +47,8 @@ Erster Konsument ist [Tides](https://github.com/leape/tides). Anforderungen von 
 
 #### Acceptance Criteria
 
+> Überholt: Für die Farben (1, 2, 4 und 6) gilt `docs/decisions/0007-colours-by-role-and-material.md`.
+
 1. THE DS SHALL semantische Farb-Tokens nach der shadcn-Konvention bereitstellen: `background`, `foreground`, `card`, `card-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`, `secondary`, `secondary-foreground`, `muted`, `muted-foreground`, `accent`, `accent-foreground`, `destructive`, `destructive-foreground`, `border`, `input`, `ring`
 2. THE DS SHALL Farb-Tokens als HSL-Kanäle (`H S% L%`) ablegen, damit Komponenten und Produkte Transparenz über `hsl(var(--x) / α)` nutzen können
 3. THE DS SHALL je einen Satz Werte für Hell und Dunkel liefern; Dunkel greift bei `prefers-color-scheme: dark`, außer `data-theme`/Klasse erzwingt ein Theme

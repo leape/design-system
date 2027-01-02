@@ -266,6 +266,8 @@ Bei Planung und Umsetzung von v0.1 getroffene Entscheidungen. Wo sie vom Text ob
 
 D5, D18, D19 und D20 stehen ausführlich und auf Englisch in `docs/decisions/` (0001 bis 0004). Neue Entscheidungen, die für Produkte oder spätere Änderungen wichtig sind, kommen nur noch dorthin.
 
+Farben: Die Farb-Tokens nach shadcn-Konvention und `--ds-tone` in diesem Dokument (u. a. D9, D10, D11) sind überholt. Es gilt `docs/decisions/0007-colours-by-role-and-material.md`.
+
 | # | Entscheidung | Grund |
 |---|---|---|
 | D1 | **Umfang (Entscheidung der Nutzerin):** Tabs, Select und Collapsible entfallen in v0.1 („kommen bei Bedarf“). v0.1 = Button, IconButton, Input, Textarea, Label, Pill, Switch, RadioGroup, SegmentedControl, TabBar, Dialog, Sheet, Toast, Card, VisuallyHidden (15). | Das DS bleibt schlank. Spätere Ergänzung = neue Dateien + eine `@import`-Zeile, sonst nichts. |

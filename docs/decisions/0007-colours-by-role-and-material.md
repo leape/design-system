@@ -54,5 +54,6 @@ The idea of steps with equal contrast and of adaptive materials comes from the
 - Products get tested contrast for any colour they enter.
 - `light-dark()` and `color-mix()` are needed: Chrome 123, Safari 17.5, Firefox 120 or newer. Build tools may replace
   `light-dark()` for older browsers.
-- `--ds-tone`, `tone` and `toneForeground` are gone. All components use the new tokens. The semantic tokens stay for products
-  that use them, but no longer change the components.
+- `--ds-tone`, `tone` and `toneForeground` are gone, and so are the colour tokens with shadcn names (`--background`,
+  `--primary` and so on) and the grey and red scales behind them. Two systems side by side would drift apart. The changelog
+  lists the replacement of each token.

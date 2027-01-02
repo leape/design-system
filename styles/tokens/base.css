@@ -1,27 +1,7 @@
 /*
- * Base tokens: raw values without meaning.
- * Colours are HSL channels ("H S% L%") so they can be used as hsl(var(--x)) or hsl(var(--x) / α).
- * Components never use these directly; they use the semantic tokens in semantic.css.
+ * Base tokens: raw values without meaning, for type, space and corners. Colours are in color.css.
  */
 :root {
-  /* Neutral, cool zinc scale (shadcn zinc) */
-  --ds-gray-50: 0 0% 98%;
-  --ds-gray-100: 240 4.8% 95.9%;
-  --ds-gray-200: 240 5.9% 90%;
-  --ds-gray-300: 240 4.9% 83.9%;
-  --ds-gray-400: 240 5% 64.9%;
-  --ds-gray-500: 240 3.8% 46.1%;
-  --ds-gray-600: 240 5.2% 33.9%;
-  --ds-gray-700: 240 5.3% 26.1%;
-  --ds-gray-800: 240 3.7% 15.9%;
-  --ds-gray-900: 240 5.9% 10%;
-  --ds-gray-950: 240 10% 3.9%;
-  --ds-white: 0 0% 100%;
-
-  /* Red, only for destructive meaning */
-  --ds-red-500: 0 84.2% 60.2%;
-  --ds-red-600: 0 72.2% 50.6%;
-
   /* Typography: system font only, no web fonts. Headlines can have a font of their own. */
   --ds-font-sans: ui-sans-serif, system-ui, sans-serif;
   --ds-font-display: var(--ds-font-sans);

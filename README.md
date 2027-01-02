@@ -202,10 +202,9 @@ The package exports `./ui/*` and `./dom/*` cover new components automatically.
 
 ### Token layers
 
-1. `styles/tokens/base.css`: raw colour scales (gray, red) and the type, space and radius scales.
-   Components never use the raw colour steps directly.
-2. `styles/tokens/semantic.css`: meaning (shadcn names such as `--background`, `--primary`, as HSL
-   channels), light and dark, text roles, focus, control heights, hit area, shadows, safe area, layers.
+1. `styles/tokens/base.css`: the type, space and radius scales.
+2. `styles/tokens/semantic.css`: theme (`color-scheme`), text roles, focus ring size, control heights, hit area, shadows,
+   safe area, layers.
 3. `styles/tokens/color.css`: colour steps, roles and materials, generated from `src/colors.ts` with `npm run colors`
    ([docs/colors.md](docs/colors.md)).
 4. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
@@ -239,8 +238,7 @@ a decision.
 - **New variant:** extend the variant type in `src/ui/<name>.tsx`, add a
   `.ds-<name>:where(.ds-<name>--<variant>)` rule in the component's partial, and update its test, doc
   and playground page.
-- **New token:** add a raw value to `base.css` only if no step fits, then the semantic token to
-  `semantic.css` (light and dark). Contrast-relevant pairs belong in `tests/tokens/contrast.test.ts`.
+- **New token:** add a raw value to `base.css` only if no step fits, then the semantic token to `semantic.css`.
   A token used by one component only is a usage token in that component's partial.
 - **Colours, roles, materials:** change `src/colors.ts`, run `npm run colors` and commit the new `color.css` with it.
 - **New named icon:** add the name and its Lucide default in `src/lib/icon-registry.ts`, use it via

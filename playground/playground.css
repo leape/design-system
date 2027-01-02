@@ -198,8 +198,8 @@ body {
 .pg-config-copy {
   /* Covers long lines that scroll below it */
   --ds-button-background: #262626;
-  --ds-button-foreground: hsl(var(--ds-white));
-  --ds-button-hover-foreground: hsl(var(--ds-white));
+  --ds-button-foreground: #fff;
+  --ds-button-hover-foreground: #fff;
   --ds-button-hover-background: #404040;
   position: absolute;
   top: var(--ds-space-2);

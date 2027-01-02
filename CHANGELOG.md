@@ -31,8 +31,29 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `primary` has the colour `primary`, violet unless the product sets another one. `primary` and `destructive` take neither
   `color` nor `material`. Markup without React also needs `data-ds-material` and `data-ds-color`.
 
-- **Breaking:** components no longer read the semantic tokens (`--primary`, `--input`, `--popover`, `--ring` and so on).
-  A product that changed them to colour components defines its colours with `ds-colors` instead. The tokens are still there.
+- **Breaking:** the old colour tokens are gone, `--ds-color-*` replaces them. The new ones are complete colours, so leave out
+  `hsl()`. For a see-through colour use `color-mix(in srgb, var(--ds-color-text) 40%, transparent)`.
+
+  | Before                                                      | Now                                                                     |
+  | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+  | `--background`, `--card`, `--popover`                       | `--ds-color-bg`                                                         |
+  | `--foreground`, `--card-foreground`, `--popover-foreground` | `--ds-color-text`                                                       |
+  | `--muted-foreground`                                        | `--ds-color-accent`                                                     |
+  | `--muted`, `--secondary`, `--accent`                        | `--ds-color-raised`, on hover `--ds-color-raised-hover`                 |
+  | `--secondary-foreground`, `--accent-foreground`             | `--ds-color-on-raised`                                                  |
+  | `--primary`, `--primary-foreground`                         | `--ds-color-strong`, `--ds-color-on-strong`                             |
+  | `--destructive` as text or border                           | `--ds-color-critical`                                                   |
+  | `--destructive` as background, `--destructive-foreground`   | an area with `data-ds-color="critical"` and `data-ds-material="origin"` |
+  | `--border`                                                  | `--ds-color-line` (see-through)                                         |
+  | `--input`                                                   | `--ds-color-icon`                                                       |
+  | `--ring`                                                    | `--ds-focus-color`                                                      |
+  | `--ds-gray-50` to `--ds-gray-950`                           | `--ds-color-14` to `--ds-color-0` in a `neutral` area                   |
+  | `--ds-red-500`, `--ds-red-600`                              | `--ds-color-origin` with `data-ds-color="red"`                          |
+  | `--ds-white`                                                | `#fff`                                                                  |
+
+  A product that changed the old tokens to colour components defines its colours with `ds-colors` instead.
+
+- **Breaking:** `--ds-backdrop` is a complete colour including its opacity, not HSL channels.
 - **Breaking:** Card is `outlined` by default and has no background of its own. For one, set `material="filled-1"`.
 - **Breaking:** Popover and Tooltip without React also need `data-ds-color="neutral"` and `data-ds-material="filled-1"`; Card
   without React needs `data-ds-material`.

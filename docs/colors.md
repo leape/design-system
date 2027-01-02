@@ -52,7 +52,8 @@ surface, so there it is a light or dark tone.
 
 The focus ring (`--ds-focus-outline`) has the text colour of the surface around the element.
 
-These are complete colours, so use them without `hsl()`. The steps `--ds-color-0` (dark) to `--ds-color-14` (light) are
+These are complete colours, so use them without `hsl()`. For a see-through one use
+`color-mix(in srgb, var(--ds-color-text) 40%, transparent)`. The steps `--ds-color-0` (dark) to `--ds-color-14` (light) are
 there for special cases. They do not change between light and dark.
 
 ### On components

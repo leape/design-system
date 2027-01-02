@@ -1,88 +1,27 @@
 /*
- * Semantic tokens: meaning instead of value, derived from base.css.
- * Names follow the shadcn convention. Values are HSL channels; use hsl(var(--x)).
- * Products may override any of these globally (:root) or inside a scope.
+ * Semantic tokens without colours: theme, text roles, focus, sizes, shadows, layers.
+ * Colours are in color.css.
  *
  * Theme resolution:
  *   - light: default, or forced with .light / data-theme="light"
  *   - dark: forced with .dark / data-theme="dark", or from prefers-color-scheme
  *     while the product forces nothing.
- * The dark set below and the one in the media query must stay identical
- * (checked by tests/tokens/contrast.test.ts).
- * Departures from the shadcn zinc values are listed in design.md (D10).
  */
 
 :root,
 .light,
 :root[data-theme='light'] {
   color-scheme: light;
-  --background: var(--ds-white);
-  --foreground: var(--ds-gray-950);
-  --card: var(--ds-white);
-  --card-foreground: var(--ds-gray-950);
-  --popover: var(--ds-white);
-  --popover-foreground: var(--ds-gray-950);
-  --primary: var(--ds-gray-900);
-  --primary-foreground: var(--ds-gray-50);
-  --secondary: var(--ds-gray-100);
-  --secondary-foreground: var(--ds-gray-900);
-  --muted: var(--ds-gray-100);
-  --muted-foreground: var(--ds-gray-600);
-  --accent: var(--ds-gray-100);
-  --accent-foreground: var(--ds-gray-900);
-  --destructive: var(--ds-red-600);
-  --destructive-foreground: var(--ds-gray-50);
-  --border: var(--ds-gray-200);
-  --input: var(--ds-gray-500);
-  --ring: var(--ds-gray-900);
 }
 
 .dark,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: var(--ds-gray-950);
-  --foreground: var(--ds-gray-50);
-  --card: var(--ds-gray-950);
-  --card-foreground: var(--ds-gray-50);
-  --popover: var(--ds-gray-950);
-  --popover-foreground: var(--ds-gray-50);
-  --primary: var(--ds-gray-50);
-  --primary-foreground: var(--ds-gray-900);
-  --secondary: var(--ds-gray-800);
-  --secondary-foreground: var(--ds-gray-50);
-  --muted: var(--ds-gray-800);
-  --muted-foreground: var(--ds-gray-400);
-  --accent: var(--ds-gray-800);
-  --accent-foreground: var(--ds-gray-50);
-  --destructive: var(--ds-red-500);
-  --destructive-foreground: var(--ds-gray-950);
-  --border: var(--ds-gray-800);
-  --input: var(--ds-gray-500);
-  --ring: var(--ds-gray-300);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light):not(.dark):not([data-theme]) {
     color-scheme: dark;
-    --background: var(--ds-gray-950);
-    --foreground: var(--ds-gray-50);
-    --card: var(--ds-gray-950);
-    --card-foreground: var(--ds-gray-50);
-    --popover: var(--ds-gray-950);
-    --popover-foreground: var(--ds-gray-50);
-    --primary: var(--ds-gray-50);
-    --primary-foreground: var(--ds-gray-900);
-    --secondary: var(--ds-gray-800);
-    --secondary-foreground: var(--ds-gray-50);
-    --muted: var(--ds-gray-800);
-    --muted-foreground: var(--ds-gray-400);
-    --accent: var(--ds-gray-800);
-    --accent-foreground: var(--ds-gray-50);
-    --destructive: var(--ds-red-500);
-    --destructive-foreground: var(--ds-gray-950);
-    --border: var(--ds-gray-800);
-    --input: var(--ds-gray-500);
-    --ring: var(--ds-gray-300);
   }
 }
 
@@ -94,7 +33,7 @@
 .light,
 .dark {
   /* Floating layers (dialog, sheet, toast, tooltip) */
-  --ds-shadow-float: 0 1px 2px hsl(var(--foreground) / 0.06);
+  --ds-shadow-float: 0 1px 2px color-mix(in srgb, var(--ds-color-text) 6%, transparent);
 }
 
 /* Text roles: sizes, and what differs from the base steps (docs/components/text.md) */
@@ -135,11 +74,11 @@
 
   /* Lines */
   --ds-border-width: 1px;
-  /* Backdrop behind modal layers, dark in both themes (HSL channels; use with alpha) */
-  --ds-backdrop: var(--ds-gray-950);
+  /* Backdrop behind modal layers, dark in both themes */
+  --ds-backdrop: rgb(9 9 11 / 0.7);
   /* Popovers float over content without a backdrop and need a stronger shadow. Dark in both
      themes: a light shadow glows in the dark theme. */
-  --ds-shadow-popover: 0 8px 24px hsl(var(--ds-gray-950) / 0.12);
+  --ds-shadow-popover: 0 8px 24px rgb(9 9 11 / 0.12);
   /* Stacking order of layers the DS renders at the top level (portals, toast viewport).
      Tooltips sit on top so they also show inside dialogs. Popovers share the modal level:
      the layer opened last is on top, so they work inside dialogs too. */

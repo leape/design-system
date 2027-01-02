@@ -2,10 +2,10 @@
  * @leape/design-system tokens.
  *
  * Layers, each building on the previous one:
- *   1. tokens/base.css      raw scales (zinc, red, type, space, radius)
- *   2. tokens/semantic.css  meaning: shadcn colour names light/dark, accent interface,
- *                           focus, control heights, safe area
- *   3. tokens/color.css    colour steps, roles and materials via data-ds-color and
+ *   1. tokens/base.css      raw scales (type, space, radius)
+ *   2. tokens/semantic.css  theme, text roles, focus, control heights, shadows,
+ *                           layers, safe area
+ *   3. tokens/color.css     colour steps, roles and materials via data-ds-color and
  *                           data-ds-material (generated, docs/colors.md)
  *   4. tokens/motion.css    motion tokens (from MDK) and motion levels via data-motion
  *
