@@ -21,6 +21,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - All optional props accept `undefined`, so products with `exactOptionalPropertyTypes` can pass values that may be
   missing.
+- Docs: the contrast an accent needs for `soft` Badges and Chips, `soft` on coloured surfaces, and when to set a smaller
+  `--ds-hit-area`.
 
 ## [0.4.0] - 2027-01-01
 

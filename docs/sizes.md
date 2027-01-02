@@ -100,7 +100,21 @@ distance as padding.
 
 ### Smaller hit areas
 
-A product can set `--ds-hit-area` lower for a dense area, for example `1.5rem`. WCAG 2.2, criterion 2.5.8 (AA), asks for
+Keeping the distance is the better solution. If small controls have to stand closer than that, for example icon links in
+a footer, their hit areas cover each other on touch devices. Then set `--ds-hit-area` on these controls to their visible
+height, but not below 24 px:
+
+```css
+/* Icon links of 24 px next to each other */
+.footer-links .ds-button {
+  --ds-button-height: 1.5rem;
+  --ds-hit-area: 1.5rem;
+}
+```
+
+Set it only on the controls that stand close, not for the whole page: everything else keeps the larger area.
+
+WCAG 2.2, criterion 2.5.8 (AA), asks for
 targets of at least 24 × 24 px. A smaller target is allowed if a circle of 24 px diameter around its centre touches
 no other target and no such circle of another small target. For a low, wide chip this means:
 

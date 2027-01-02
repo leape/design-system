@@ -61,8 +61,11 @@ or inside it (e.g. `<div class="dark mood">`).
   [SegmentedControl](segmented-control.md) instead.
 - `xs` and `sm` have an invisible hit area of 44 px on touch devices. Keep 8 px (`xs`) or 4 px (`sm`) to everything
   else that can be pressed.
-- `soft` writes the text in the accent on a 12 % tint of it, so the accent also needs enough contrast with the page
-  background in light and dark.
+- `soft` writes the text in the accent on a tint of it, 12 % and 18 % on hover. For 4.5:1 on hover too, the accent needs
+  at least 6.3:1 to `--background` in light and 5.5:1 in dark. That is more than for a [Badge](badge.md#contrast-of-soft).
+- On a coloured surface the tint lets the colour below show through. Use the opaque tint described for
+  [Badge](badge.md#contrast-of-soft) for `--ds-chip-background`, and the same with 12 % for
+  `--ds-chip-hover-background`. The accent then needs 5.6:1 in light and 5.1:1 in dark.
 - With `asChild` the chip is a link for screen readers and the keyboard. Use it for navigation, and a button for an
   action. A link cannot be `disabled`; leave it out instead.
 - The check mark is decorative (`aria-hidden`). It is the named icon `check`; replace it via

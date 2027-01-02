@@ -40,8 +40,28 @@ Parts: `ds-badge-number`, `ds-badge-text`. Usage tokens on `.ds-badge`: `--ds-ba
 Yes: `--ds-tone` and `--ds-tone-foreground`, per badge with the props or for a whole
 subtree with a product class, as described for [Chip](chip.md#accent-interface).
 
-`soft` writes the text in the accent on a 12 % tint of it. The accent therefore needs enough contrast with the
-page background in light and dark; that is the product's job.
+### Contrast of `soft`
+
+`soft` writes the text in the accent on a 12 % tint of it, so the text has less contrast than the accent itself. To
+reach 4.5:1 on the page background, the accent needs this contrast with `--background`. Choosing it is the product's
+job:
+
+| Theme | Accent to `--background` |
+| ----- | ------------------------ |
+| light | at least 5.6:1           |
+| dark  | at least 5.1:1           |
+
+The tint is transparent. On a coloured surface, for example a tinted section, the colour below shows through and the
+contrast drops further. There, give the badge an opaque and lighter tint:
+
+```css
+.my-section .ds-badge {
+  --ds-badge-background: color-mix(in srgb, hsl(var(--ds-tone)) 8%, hsl(var(--background)));
+}
+```
+
+Set it on the badge, not on the section, as `.ds-badge` declares the token itself. It follows light and dark, and
+the accent then needs 5.2:1 (light) or 4.8:1 (dark). Check the contrast with your own colours.
 
 ## Accessibility
 
