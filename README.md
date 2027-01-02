@@ -26,6 +26,8 @@ in which colour and in which layout.
   padding but is not `position: fixed`); only the toast viewport places itself.
 - **Products can override tokens** globally (`:root { --radius: 0.75rem; }`) or for a subtree
   (`.my-module { --ds-tone: 262 48% 42%; }`).
+- **Colours and materials** as tokens: `data-ds-color` and `data-ds-material` colour an area and everything in it that
+  reads `--ds-color-*`, with tested contrast. See [docs/colors.md](docs/colors.md). The components do not use them yet.
 - **Product CSS wins.** Every design system rule has the specificity of exactly one class
   (`.ds-button`, with variants and states inside `:where()`). A product rule with one class loaded
   after the design system CSS overrides it; element resets such as `button { … }` do not.
@@ -205,8 +207,10 @@ The package exports `./ui/*` and `./dom/*` cover new components automatically.
    Components never use the raw colour steps directly.
 2. `styles/tokens/semantic.css`: meaning (shadcn names such as `--background`, `--primary`, as HSL
    channels), light and dark, accent interface, text roles, focus, control heights, hit area, shadows, safe area, layers.
-3. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
-4. Component usage tokens (`--ds-button-height`, `--ds-chip-border-color`, …) at the top of each
+3. `styles/tokens/color.css`: colour steps, roles and materials, generated from `src/colors.ts` with `npm run colors`
+   ([docs/colors.md](docs/colors.md)).
+4. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
+5. Component usage tokens (`--ds-button-height`, `--ds-chip-border-color`, …) at the top of each
    component partial, derived from semantic and motion tokens. Products can override them per
    component.
 
@@ -245,6 +249,7 @@ a decision.
 - **New token:** add a raw value to `base.css` only if no step fits, then the semantic token to
   `semantic.css` (light and dark). Contrast-relevant pairs belong in `tests/tokens/contrast.test.ts`.
   A token used by one component only is a usage token in that component's partial.
+- **Colours, roles, materials:** change `src/colors.ts`, run `npm run colors` and commit the new `color.css` with it.
 - **New named icon:** add the name and its Lucide default in `src/lib/icon-registry.ts`, use it via
   `<Icon name="…" />`, and list it in `docs/components/icon.md`. Never import Lucide directly in a
   component.
@@ -260,6 +265,7 @@ Requires Node 24 and npm 11.
 | ---------------------------- | ----------------------------------------------------------------------- |
 | `npm run typecheck`          | TypeScript check of sources, tests and playground                       |
 | `npm run lint`               | ESLint and Prettier check                                               |
+| `npm run colors`             | Writes `styles/tokens/color.css` from `src/colors.ts`                   |
 | `npm run format`             | Format with Prettier                                                    |
 | `npm test`                   | Unit, contrast, motion and playground code tests (Vitest)               |
 | `npm run build`              | Library build to `dist/`                                                |

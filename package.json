@@ -44,6 +44,7 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "colors": "node scripts/colors.mjs",
     "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
     "playground:dev": "vite",
     "playground:build": "vite build",

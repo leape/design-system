@@ -1,0 +1,145 @@
+import { expect, test } from '@playwright/test';
+import { colorScale, defaultTheme, overlays, surfaces, type ColorRef } from '../../src/colors.js';
+
+/** Colour and material are inherited separately (docs/colors.md), in the built CSS. */
+const COLORS = Object.keys(defaultTheme.colors);
+const SURFACES = Object.keys(surfaces);
+const OVERLAYS = Object.keys(overlays);
+
+/** The colours a surface must have, straight from the calculation */
+const expected = Object.fromEntries(
+  Object.entries(defaultTheme.colors).flatMap(([color, input]) => {
+    const scale = colorScale(input);
+    return (['light', 'dark'] as const).flatMap((theme, index) => {
+      const { base, hover, on, inverse } = scale.origin[theme];
+      const named = {
+        origin: base,
+        originHover: hover,
+        on,
+        inverse,
+        vibrant: scale.vibrant.base,
+        vibrantHover: scale.vibrant.hover,
+        black: '#000000',
+        white: '#ffffff',
+      };
+      const hex = (ref: ColorRef) => (typeof ref === 'number' ? scale.steps[ref]! : named[ref]);
+      return Object.entries(surfaces).map(([name, s]) => [
+        `${theme} ${color} ${name}`,
+        [s.bg, s.bgHover, s.text, s.accent, s.accentHover, s.icon].map((pair) => hex(pair[index]!)),
+      ]);
+    });
+  }),
+) as Record<string, string[]>;
+
+test('colour and material are inherited separately', async ({ page }) => {
+  await page.goto('/#colors');
+  const result = await page.evaluate(
+    ({ colors, surfaces, overlays, expected }) => {
+      const tokens = ['bg', 'bg-hover', 'text', 'accent', 'accent-hover', 'icon', 'line'];
+      const errors: string[] = [];
+      let checked = 0;
+      const add = (parent: Element, color?: string, material?: string) => {
+        const element = document.createElement('div');
+        if (color) element.dataset.dsColor = color;
+        if (material) element.dataset.dsMaterial = material;
+        parent.append(element);
+        return element;
+      };
+      const read = (parent: Element) => {
+        const probe = document.createElement('i');
+        parent.append(probe);
+        const values = tokens.map((token) => {
+          probe.style.color = `var(--ds-color-${token})`;
+          return getComputedStyle(probe).color;
+        });
+        probe.remove();
+        return values;
+      };
+      const rgb = (hex: string) =>
+        `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+      let seed = 7;
+      const random = (max: number) => (seed = (seed * 48271) % 2147483647) % max;
+      const pick = (list: string[]) => list[random(list.length)]!;
+
+      // The other theme goes inside the first one, so a themed subtree is covered as well
+      const light = document.createElement('div');
+      light.className = 'light';
+      document.body.append(light);
+      const dark = document.createElement('div');
+      dark.className = 'dark';
+      light.append(dark);
+
+      for (const host of [light, dark]) {
+        const theme = host.className;
+        const plain: Record<string, string> = {};
+        for (const color of colors) {
+          for (const surface of surfaces) {
+            const element = add(host, color, surface);
+            const values = read(element);
+            plain[`${color} ${surface} `] = values.join();
+            const wanted = expected[`${theme} ${color} ${surface}`]!.map(rgb);
+            if (wanted.join() !== values.slice(0, wanted.length).join()) {
+              errors.push(`${theme} ${color} ${surface}: ${values.join()} not ${wanted.join()}`);
+            }
+            for (const overlay of overlays) {
+              plain[`${color} ${surface} ${overlay}`] = read(add(element, '', overlay)).join();
+            }
+          }
+        }
+        for (let i = 0; i < 250; i++) {
+          let color = pick(colors);
+          let surface = pick(surfaces);
+          let overlay = '';
+          let owner = color; // the colour of the surface
+          let element = add(host, color, surface);
+          for (let depth = 0; depth < 5; depth++) {
+            const change = random(4);
+            const nextMaterial = change & 2 ? pick([...surfaces, ...overlays]) : undefined;
+            // Known limit: a colour alone, inside an overlay on `origin` (docs/colors.md)
+            const limit = !nextMaterial && overlay && surface === 'origin';
+            const nextColor = change & 1 && !limit ? pick(colors) : undefined;
+            if (nextColor) color = nextColor;
+            if (nextMaterial && surfaces.includes(nextMaterial)) {
+              surface = nextMaterial;
+              overlay = '';
+            } else if (nextMaterial) overlay = nextMaterial;
+            if (!overlay) owner = color;
+            element = add(element, nextColor, nextMaterial);
+            checked++;
+            const source = overlay && surface === 'origin' ? owner : color;
+            if (read(element).join() !== plain[`${source} ${surface} ${overlay}`]) {
+              errors.push(`${theme} nested: ${color} ${surface} ${overlay}`);
+            }
+          }
+        }
+      }
+      light.remove();
+      return { checked, errors: errors.slice(0, 5) };
+    },
+    { colors: COLORS, surfaces: SURFACES, overlays: OVERLAYS, expected },
+  );
+  expect(result).toEqual({ checked: 2500, errors: [] });
+});
+
+test('roles use the colour they stand for, without any attribute it is neutral', async ({
+  page,
+}) => {
+  await page.goto('/#colors');
+  const values = await page.evaluate((roles) => {
+    const origin = (color: string) => {
+      const element = document.createElement('div');
+      element.dataset.dsColor = color;
+      document.body.append(element);
+      const value = getComputedStyle(element).getPropertyValue('--ds-color-origin');
+      element.remove();
+      return value;
+    };
+    return {
+      roles: Object.entries(roles).filter(([role, color]) => origin(role) !== origin(color)),
+      root:
+        getComputedStyle(document.documentElement).getPropertyValue('--ds-color-origin') ===
+        origin('neutral'),
+    };
+  }, defaultTheme.roles);
+  expect(values).toEqual({ roles: [], root: true });
+});

@@ -133,7 +133,9 @@ describe.each(Object.entries(configs))('configurator: %s', (id, config) => {
 describe('playground docs', () => {
   it('has a summary in the README for every component page', () => {
     const summaries = readSummaries(readFileSync(join(root, 'README.md'), 'utf8'));
-    const ids = pages.filter((page) => !page.hidden && page.id !== 'accent').map((page) => page.id);
+    const ids = pages
+      .filter((page) => !page.hidden && page.group !== 'Theming')
+      .map((page) => page.id);
     expect(Object.keys(summaries).sort()).toEqual(ids.sort());
   });
 

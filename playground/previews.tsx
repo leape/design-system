@@ -191,6 +191,16 @@ export const previews: Record<string, ReactNode> = {
       <Button variant="outline">Share</Button>
     </div>
   ),
+  colors: (
+    <>
+      <div className="pg-tone-surface" data-ds-color="primary" data-ds-material="origin">
+        Primary
+      </div>
+      <div className="pg-tone-surface" data-ds-color="success" data-ds-material="filled-2">
+        Success
+      </div>
+    </>
+  ),
   accent: (
     <>
       <Chip tone="222 62% 36%" toneForeground="0 0% 100%" defaultPressed>

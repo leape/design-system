@@ -1,0 +1,181 @@
+// @vitest-environment node
+/**
+ * Colour steps and materials (docs/colors.md): every colour a product may enter has to work, so
+ * the contrast is checked for colours from all over sRGB, not only for the default ones.
+ */
+import { readFileSync } from 'node:fs';
+import { format } from 'prettier';
+import { describe, expect, it } from 'vitest';
+import {
+  colorScale,
+  contrast,
+  defaultTheme,
+  LIGHTNESS,
+  overlays,
+  surfaces,
+  themeCss,
+  toLch,
+  type ColorRef,
+  type ColorScale,
+  type ColorTheme,
+  type Surface,
+  type SurfaceName,
+} from '../../src/colors.js';
+
+const byte = (v: number) =>
+  Math.min(255, Math.max(0, Math.round(v)))
+    .toString(16)
+    .padStart(2, '0');
+
+/** Every 32nd value per channel, and all greys */
+function sampleColors(): string[] {
+  const levels = Array.from({ length: 9 }, (_, i) => byte(i * 32));
+  const grid = levels.flatMap((r) => levels.flatMap((g) => levels.map((b) => `#${r}${g}${b}`)));
+  return [...new Set([...grid, ...Array.from({ length: 256 }, (_, i) => `#${byte(i).repeat(3)}`)])];
+}
+
+const samples = new Map(sampleColors().map((hex) => [hex, colorScale(hex)]));
+const defaults = new Map(
+  Object.entries(defaultTheme.colors).map(([name, input]) => [name, colorScale(input)]),
+);
+
+const THEMES = ['light', 'dark'] as const;
+type Theme = (typeof THEMES)[number];
+
+/** `surfaceScale` owns the text on `origin`, also when an overlay there has another colour. */
+function hexOf(ref: ColorRef, scale: ColorScale, surfaceScale: ColorScale, theme: Theme): string {
+  if (typeof ref === 'number') return scale.steps[ref]!;
+  const { base, hover } = scale.origin[theme];
+  const { on, inverse } = surfaceScale.origin[theme];
+  return {
+    origin: base,
+    originHover: hover,
+    on,
+    inverse,
+    vibrant: scale.vibrant.base,
+    vibrantHover: scale.vibrant.hover,
+    black: '#000000',
+    white: '#ffffff',
+  }[ref];
+}
+
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const blend = (top: string, under: string, opacity: number) =>
+  '#' +
+  channels(top)
+    .map((v, i) => byte(v * opacity + channels(under)[i]! * (1 - opacity)))
+    .join('');
+
+type Worst = { ratio: number; where: string };
+
+/** The lowest contrast of text (needs 4.5) and icons (need 3) over all given colours. */
+function lowest(scales: Map<string, ColorScale>, grounds: Map<string, ColorScale>) {
+  const worst = { text: { ratio: 21, where: '' }, icon: { ratio: 21, where: '' } };
+  const note = (kind: 'text' | 'icon', fg: string, bg: string, where: () => string) => {
+    const ratio = contrast(fg, bg);
+    if (!(ratio >= worst[kind].ratio)) worst[kind] = { ratio, where: where() } satisfies Worst;
+  };
+  THEMES.forEach((theme, index) => {
+    for (const [surfaceName, surface] of Object.entries(surfaces) as [SurfaceName, Surface][]) {
+      for (const [name, scale] of scales) {
+        const check = (ground: ColorScale, bg: string, bgHover: string, label: string) => {
+          const fg = (ref: ColorRef) => hexOf(ref, scale, ground, theme);
+          const where = () => `${name} ${theme} ${label}`;
+          note('text', fg(surface.text[index]!), bg, where);
+          note('text', fg(surface.text[index]!), bgHover, where);
+          note('text', fg(surface.accent[index]!), bg, where);
+          note('text', fg(surface.accentHover[index]!), bgHover, where);
+          note('icon', fg(surface.icon[index]!), bg, where);
+        };
+        check(
+          scale,
+          hexOf(surface.bg[index]!, scale, scale, theme),
+          hexOf(surface.bgHover[index]!, scale, scale, theme),
+          surfaceName,
+        );
+        // Overlays, on a surface of the same and of other colours
+        for (const [groundName, ground] of [[name, scale] as const, ...grounds]) {
+          const under = hexOf(surface.bg[index]!, ground, ground, theme);
+          const tint = hexOf(surface.tint[index]!, scale, ground, theme);
+          for (const [overlayName, { opacity, hoverOpacity }] of Object.entries(overlays)) {
+            check(
+              ground,
+              blend(tint, under, opacity),
+              blend(tint, under, hoverOpacity),
+              `${overlayName} on ${surfaceName} in ${groundName}`,
+            );
+          }
+        }
+      }
+    }
+  });
+  return worst;
+}
+
+describe('contrast', () => {
+  it.each([
+    ['the default colours', defaults, defaults],
+    [`${samples.size} other colours`, samples, new Map([...defaults].slice(0, 3))],
+  ])(
+    'is enough on every material for %s',
+    (_label, scales, grounds) => {
+      const { text, icon } = lowest(scales, grounds);
+      expect(text.ratio, text.where).toBeGreaterThanOrEqual(4.5);
+      expect(icon.ratio, icon.where).toBeGreaterThanOrEqual(3);
+    },
+    60_000,
+  );
+});
+
+describe('steps', () => {
+  it('are equally light in every colour', () => {
+    for (const [name, { steps }] of samples) {
+      expect(steps, name).toHaveLength(LIGHTNESS.length);
+      // The lightest step is closer to white for less colourful input
+      steps.slice(0, -1).forEach((hex, step) => {
+        expect(Math.abs(toLch(hex).l - LIGHTNESS[step]!), `${name} ${step}`).toBeLessThan(0.5);
+      });
+      expect(toLch(steps.at(-1)!).l, name).toBeGreaterThan(97.5);
+    }
+  });
+
+  it('have a hover that can be seen for every colour', () => {
+    for (const [name, { origin }] of samples) {
+      expect(contrast(origin.light.base, origin.light.hover), name).toBeGreaterThan(1.1);
+    }
+  });
+});
+
+describe('themeCss', () => {
+  it('matches styles/tokens/color.css (run `npm run colors`)', async () => {
+    const file = readFileSync(new URL('../../styles/tokens/color.css', import.meta.url), 'utf8');
+    const css = await format(themeCss(defaultTheme), {
+      parser: 'css',
+      singleQuote: true,
+      printWidth: 100,
+    });
+    expect(file).toBe(css);
+  });
+
+  it('lets a product use its own colours and roles', () => {
+    const css = themeCss({
+      colors: { ...defaultTheme.colors, ocean: '#0a6e8a' },
+      roles: { ...defaultTheme.roles, primary: 'ocean' },
+    });
+    expect(css).toContain("[data-ds-color='ocean'], [data-ds-color='primary'] {");
+    expect(css).toContain("[data-ds-color='violet'] {");
+  });
+
+  it.each<[string, Partial<ColorTheme>, RegExp]>([
+    [
+      'a role without its colour',
+      { roles: { ...defaultTheme.roles, critical: 'ruby' } },
+      /"critical" uses "ruby"/,
+    ],
+    ['a colour named like a role', { colors: { primary: '#123456' } }, /"primary" is a role/],
+    ['a value that is not a colour', { colors: { ...defaultTheme.colors, ocean: 'blue' } }, /blue/],
+    ['a name CSS cannot use', { colors: { 'my color': '#123456' } }, /my color/],
+  ])('refuses %s', (_label, change, message) => {
+    expect(() => themeCss({ ...defaultTheme, ...change })).toThrow(message);
+  });
+});

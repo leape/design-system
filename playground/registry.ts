@@ -4,6 +4,7 @@ import BadgePage from './pages/badge.js';
 import ButtonPage from './pages/button.js';
 import CardPage from './pages/card.js';
 import CheckboxPage from './pages/checkbox.js';
+import ColorsPage from './pages/colors.js';
 import DialogPage from './pages/dialog.js';
 import FieldPage from './pages/field.js';
 import FixturesPage from './pages/fixtures.js';
@@ -88,6 +89,7 @@ export const pages: PlaygroundPage[] = [
   { id: 'loader', title: 'Loader', group: 'Feedback', Component: LoaderPage },
   { id: 'popover', title: 'Popover', group: 'Overlays', Component: PopoverPage },
   { id: 'tooltip', title: 'Tooltip', group: 'Overlays', Component: TooltipPage },
+  { id: 'colors', title: 'Colours', group: 'Theming', Component: ColorsPage },
   { id: 'accent', title: 'Accent (product example)', group: 'Theming', Component: AccentPage },
   { id: 'fixtures', title: 'Fixtures', Component: FixturesPage, hidden: true },
 ];

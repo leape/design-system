@@ -1,0 +1,459 @@
+/**
+ * Colour steps, roles and materials, and the CSS made from them (docs/colors.md).
+ *
+ * `npm run colors` writes styles/tokens/color.css from `defaultTheme`. Kept free of imports, so
+ * Node can run this file without a build.
+ */
+
+// --- Colour maths: CIELUV, D65 ---
+
+type Rgb = [number, number, number];
+
+const WHITE_U = 0.1978398;
+const WHITE_V = 0.4683363;
+
+const toLinear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toGamma = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+
+function parseHex(hex: string): Rgb {
+  if (!/^#[\da-f]{6}$/i.test(hex)) throw new Error(`Not a colour in the form #rrggbb: ${hex}`);
+  const channel = (start: number) => parseInt(hex.slice(start, start + 2), 16) / 255;
+  return [channel(1), channel(3), channel(5)];
+}
+
+const toHex = (rgb: Rgb) =>
+  '#' +
+  rgb
+    .map((v) =>
+      Math.round(255 * Math.min(1, Math.max(0, v)))
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('');
+
+/** WCAG contrast of two colours, 1 to 21. */
+export function contrast(a: string, b: string): number {
+  const luminance = (hex: string) => {
+    const [r, g, b] = parseHex(hex);
+    return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  };
+  const la = luminance(a);
+  const lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function lchToLinear(l: number, c: number, h: number): Rgb {
+  if (l <= 0) return [0, 0, 0];
+  const angle = (h * Math.PI) / 180;
+  const u = (c * Math.cos(angle)) / (13 * l) + WHITE_U;
+  const v = (c * Math.sin(angle)) / (13 * l) + WHITE_V;
+  const y = l > 8 ? ((l + 16) / 116) ** 3 : l / 903.2963;
+  const x = (y * 9 * u) / (4 * v);
+  const z = (y * (12 - 3 * u - 20 * v)) / (4 * v);
+  return [
+    3.2409699 * x - 1.5373832 * y - 0.4986108 * z,
+    -0.9692436 * x + 1.8759675 * y + 0.0415551 * z,
+    0.0556301 * x - 0.203977 * y + 1.0569715 * z,
+  ];
+}
+
+function lchToHex(l: number, c: number, h: number): string {
+  const [r, g, b] = lchToLinear(l, c, h);
+  return toHex([toGamma(Math.max(0, r)), toGamma(Math.max(0, g)), toGamma(Math.max(0, b))]);
+}
+
+type Lch = { l: number; c: number; h: number };
+
+/** Lightness 0 to 100, colourfulness and hue of a colour. */
+export function toLch(hex: string): Lch {
+  const [r, g, b] = parseHex(hex).map(toLinear) as Rgb;
+  const x = 0.4123908 * r + 0.3575843 * g + 0.1804808 * b;
+  const y = 0.212639 * r + 0.7151687 * g + 0.0721923 * b;
+  const z = 0.0193308 * r + 0.1191948 * g + 0.9505322 * b;
+  const sum = x + 15 * y + 3 * z;
+  if (sum === 0) return { l: 0, c: 0, h: 0 };
+  const l = y > 0.0088565 ? 116 * Math.cbrt(y) - 16 : 903.2963 * y;
+  const u = 13 * l * ((4 * x) / sum - WHITE_U);
+  const v = 13 * l * ((9 * y) / sum - WHITE_V);
+  return { l, c: Math.hypot(u, v), h: ((Math.atan2(v, u) * 180) / Math.PI + 360) % 360 };
+}
+
+const maxChromaCache = new Map<string, number>();
+
+/** The highest colourfulness sRGB can show for a lightness and hue. */
+function maxChroma(l: number, h: number): number {
+  const key = `${l}|${h.toFixed(2)}`;
+  const cached = maxChromaCache.get(key);
+  if (cached !== undefined) return cached;
+  let low = 0;
+  let high = 220;
+  for (let i = 0; i < 22; i++) {
+    const middle = (low + high) / 2;
+    const fits = lchToLinear(l, middle, h).every((v) => v >= -1e-4 && v <= 1.0001);
+    if (fits) low = middle;
+    else high = middle;
+  }
+  maxChromaCache.set(key, low);
+  return low;
+}
+
+// --- Steps ---
+
+/** Lightness of the steps 0 (dark) to 14 (light), the same for every colour. */
+export const LIGHTNESS = [4, 8, 14, 20, 26, 32, 40, 49.5, 60, 70, 80, 90, 94, 95, 98] as const;
+
+/** The first light step. From here on colourfulness is evened out between the colours. */
+const FIRST_LIGHT_STEP = 10;
+
+/** Light steps keep at least this share of the colourfulness their hue can show. */
+const KEEP = 0.5;
+
+/** The colourfulness every hue can reach on a step. */
+const SHARED_CHROMA = LIGHTNESS.map((l) =>
+  Math.min(...Array.from({ length: 72 }, (_, i) => maxChroma(l, i * 5))),
+);
+
+/** What `origin` needs: the colour itself, its hover and the text on it. */
+type Origin = { base: string; hover: string; on: string; inverse: string };
+
+export type ColorScale = {
+  /** Steps 0 (dark) to 14 (light) */
+  steps: string[];
+  origin: { light: Origin; dark: Origin };
+  vibrant: { base: string; hover: string };
+};
+
+/** One colour, or one per theme. `scale` is the colour the steps come from, `light` by default. */
+export type ColorInput = string | { light: string; dark: string; scale?: string | undefined };
+
+/** Text is black or white, whichever has more contrast. Hover moves away from the text. */
+function originOf(base: string): Origin {
+  const { l, c, h } = toLch(base);
+  const whiteText = contrast('#ffffff', base) >= contrast('#000000', base);
+  // Nearly black and nearly white have no room left in that direction
+  const darker = whiteText ? l > 16 : l > 86;
+  const hoverL = l + (darker ? -8 : 8);
+  return {
+    base,
+    hover: lchToHex(hoverL, Math.min(c, maxChroma(hoverL, h)), h),
+    on: whiteText ? '#ffffff' : '#000000',
+    inverse: whiteText ? '#000000' : '#ffffff',
+  };
+}
+
+/** Builds all steps of a colour from one value. The same rule applies to every colour. */
+export function colorScale(input: ColorInput): ColorScale {
+  const {
+    light,
+    dark,
+    scale = light,
+  } = typeof input === 'string' ? { light: input, dark: input } : input;
+  const source = toLch(scale);
+  const room = maxChroma(source.l, source.h);
+  // Next to black and white there is no room for colour, so the hue there means nothing
+  const saturation = source.c < 0.5 || room < 0.5 ? 0 : Math.min(1, source.c / room);
+
+  // Warm yellows turn apricot when they get lighter; the light steps move them towards yellow
+  const warmth = source.h > 45 && source.h < 76 ? Math.min(1, (source.h - 45) / 15) : 0;
+  const hueAt = (l: number) =>
+    source.h + warmth * (76 - source.h) * Math.min(1, Math.max(0, (l - 70) / 20));
+
+  // The less colourful, the closer the lightest step is to white
+  const lightest = 100 - 2 * Math.min(1, Math.max(0, saturation - 0.1) / 0.2);
+  const lightness = LIGHTNESS.map((l, step) => (step === LIGHTNESS.length - 1 ? lightest : l));
+
+  const chroma = lightness.map((l, step) => {
+    const own = maxChroma(l, hueAt(l)) * saturation;
+    if (step < FIRST_LIGHT_STEP) return own;
+    return Math.min(own, Math.max(SHARED_CHROMA[step]!, Math.min(source.c, own * KEEP)));
+  });
+  // Never less colourful towards the darker steps
+  for (let step = LIGHTNESS.length - 2; step >= FIRST_LIGHT_STEP; step--) {
+    const l = lightness[step]!;
+    const own = maxChroma(l, hueAt(l)) * saturation;
+    chroma[step] = Math.min(own, Math.max(chroma[step]!, chroma[step + 1]!));
+  }
+
+  // The most colourful form that is light enough for black text
+  let vibrantL = 65;
+  for (let l = 65; l <= 85; l++) {
+    if (maxChroma(l, source.h) > maxChroma(vibrantL, source.h)) vibrantL = l;
+  }
+  const vibrantAt = (l: number) => lchToHex(l, maxChroma(l, source.h) * saturation, source.h);
+
+  return {
+    steps: lightness.map((l, step) => lchToHex(l, chroma[step]!, hueAt(l))),
+    origin: { light: originOf(light), dark: originOf(dark) },
+    vibrant: { base: vibrantAt(vibrantL), hover: vibrantAt(vibrantL - 8) },
+  };
+}
+
+// --- Materials ---
+
+/** A step, or a named colour of the scale. */
+export type ColorRef =
+  | number
+  | 'origin'
+  | 'originHover'
+  | 'on'
+  | 'inverse'
+  | 'vibrant'
+  | 'vibrantHover'
+  | 'black'
+  | 'white';
+/** Opaque, or `[colour, opacity]`. */
+export type Paint = ColorRef | [ColorRef, number];
+/** Light and dark theme. */
+export type Pair<T = Paint> = [light: T, dark: T];
+
+export type Surface = {
+  bg: Pair<ColorRef>;
+  bgHover: Pair<ColorRef>;
+  text: Pair<ColorRef>;
+  /** Text in the colour */
+  accent: Pair<ColorRef>;
+  accentHover: Pair<ColorRef>;
+  /** Icons and field borders */
+  icon: Pair<ColorRef>;
+  line: Pair;
+  /** Overlays tint the surface with this colour */
+  tint: Pair<ColorRef>;
+};
+
+const filled = {
+  text: [1, 12],
+  accent: [6, 8],
+  accentHover: [4, 10],
+  icon: [7, 7],
+  line: [
+    [1, 0.16],
+    [13, 0.16],
+  ],
+  tint: [6, 9],
+} satisfies Partial<Surface>;
+
+/** Materials with a background of their own. They set every colour. */
+export const surfaces = {
+  'filled-1': { bg: [14, 0], bgHover: [12, 2], ...filled },
+  'filled-2': { bg: [13, 1], bgHover: [11, 3], ...filled },
+  inverted: {
+    bg: [0, 14],
+    bgHover: [2, 12],
+    text: [14, 3],
+    accent: [8, 6],
+    accentHover: [10, 4],
+    icon: [7, 7],
+    line: [3, 11],
+    tint: [9, 6],
+  },
+  vibrant: {
+    bg: ['vibrant', 'vibrant'],
+    bgHover: ['vibrantHover', 'vibrantHover'],
+    text: ['black', 'black'],
+    accent: [3, 3],
+    accentHover: [1, 1],
+    icon: [3, 3],
+    line: [6, 6],
+    tint: ['white', 'white'],
+  },
+  origin: {
+    bg: ['origin', 'origin'],
+    bgHover: ['originHover', 'originHover'],
+    text: ['on', 'on'],
+    accent: ['on', 'on'],
+    accentHover: ['on', 'on'],
+    icon: ['on', 'on'],
+    line: [
+      ['on', 0.16],
+      ['on', 0.16],
+    ],
+    tint: ['inverse', 'inverse'],
+  },
+} satisfies Record<string, Surface>;
+
+/** See-through materials. They keep the text, icon and line of the surface and only tint it. */
+export const overlays = {
+  outlined: { opacity: 0, hoverOpacity: 0.16, line: true },
+  'semi-transparent': { opacity: 0.08, hoverOpacity: 0.16, line: false },
+  transparent: { opacity: 0, hoverOpacity: 0.16, line: false },
+} satisfies Record<string, { opacity: number; hoverOpacity: number; line: boolean }>;
+
+export type SurfaceName = keyof typeof surfaces;
+export type OverlayName = keyof typeof overlays;
+export type Material = SurfaceName | OverlayName;
+
+// --- Theme ---
+
+/** Meanings that always exist. Components use these, never the name of a colour. */
+export const roleNames = ['neutral', 'primary', 'info', 'success', 'warning', 'critical'] as const;
+export type ColorRole = (typeof roleNames)[number];
+
+export type ColorTheme = {
+  /** Any number of colours with any name */
+  colors: Record<string, ColorInput>;
+  /** The colour each role uses */
+  roles: Record<ColorRole, string>;
+};
+
+export const defaultTheme: ColorTheme = {
+  colors: {
+    gray: { light: '#18181b', dark: '#fafafa', scale: '#71717a' },
+    yellow: '#ffd400',
+    orange: '#f57c00',
+    red: '#d92632',
+    pink: '#e0408f',
+    violet: '#7c3aed',
+    blue: '#2563eb',
+    turquoise: '#0d9488',
+    green: '#4d9f3a',
+  },
+  roles: {
+    neutral: 'gray',
+    primary: 'violet',
+    info: 'blue',
+    success: 'green',
+    warning: 'orange',
+    critical: 'red',
+  },
+};
+
+// --- CSS ---
+
+const refVar: Record<Exclude<ColorRef, number>, Pair<string>> = {
+  origin: ['var(--ds-color-origin)', 'var(--ds-color-origin-dark)'],
+  originHover: ['var(--ds-color-origin-hover)', 'var(--ds-color-origin-hover-dark)'],
+  on: ['var(--ds-surface-on)', 'var(--ds-surface-on-dark)'],
+  inverse: ['var(--ds-surface-inverse)', 'var(--ds-surface-inverse-dark)'],
+  vibrant: ['var(--ds-color-vibrant)', 'var(--ds-color-vibrant)'],
+  vibrantHover: ['var(--ds-color-vibrant-hover)', 'var(--ds-color-vibrant-hover)'],
+  black: ['#000', '#000'],
+  white: ['#fff', '#fff'],
+};
+
+function paint(value: Paint, theme: 0 | 1): string {
+  if (Array.isArray(value)) return fade(paint(value[0], theme), value[1]);
+  return typeof value === 'number' ? `var(--ds-color-${value})` : refVar[value][theme];
+}
+
+const fade = (color: string, opacity: number) =>
+  opacity === 0 ? 'transparent' : `color-mix(in srgb, ${color} ${opacity * 100}%, transparent)`;
+
+function themed([light, dark]: Pair): string {
+  const values = [paint(light, 0), paint(dark, 1)];
+  return values[0] === values[1] ? values[0]! : `light-dark(${values.join(', ')})`;
+}
+
+const surfaceNames = Object.keys(surfaces) as SurfaceName[];
+const overlayNames = Object.keys(overlays) as OverlayName[];
+
+/*
+ * Switches: `initial` makes var() use its fallback, an empty value adds nothing. Listing one
+ * var() per material therefore leaves exactly the value of the current one. Unlike colours,
+ * switches can be inherited and still be combined with another colour further down.
+ */
+const switches = (prefix: string, names: readonly string[], on: string) =>
+  names.map((name) => `--ds-${prefix}-${name}: ${name === on ? 'initial' : ''};`).join(' ');
+
+const bySurface = (key: keyof Surface) =>
+  surfaceNames
+    .map((name) => `var(--ds-on-${name}, ${themed((surfaces[name] as Surface)[key])})`)
+    .join(' ');
+
+/** The value of the surface, or that of the overlay on it */
+const byLayer = (surface: string, overlay: (name: OverlayName) => string) =>
+  [
+    `var(--ds-over-none, ${surface})`,
+    ...overlayNames.map((name) => `var(--ds-over-${name}, ${overlay(name)})`),
+  ].join(' ');
+
+/** The content of styles/tokens/color.css for a theme. Throws if the theme does not add up. */
+export function themeCss({ colors, roles }: ColorTheme): string {
+  for (const name of Object.keys(colors)) {
+    if (!/^[a-z][a-z\d-]*$/.test(name)) throw new Error(`Not a valid colour name: ${name}`);
+    if ((roleNames as readonly string[]).includes(name)) {
+      throw new Error(`"${name}" is a role. Give the colour another name and set roles.${name}.`);
+    }
+  }
+  for (const role of roleNames) {
+    if (!(roles[role] in colors)) {
+      throw new Error(`Role "${role}" uses "${roles[role]}", which is not one of the colours.`);
+    }
+  }
+
+  const color = (name: string) => `[data-ds-color='${name}']`;
+  const material = (name: string) => `[data-ds-material='${name}']`;
+
+  const colorRules = Object.entries(colors).map(([name, input]) => {
+    const { steps, origin, vibrant } = colorScale(input);
+    const own = roleNames.filter((role) => roles[role] === name);
+    const selectors = [
+      ...(own.includes('neutral') ? [':root'] : []),
+      color(name),
+      ...own.map(color),
+    ];
+    const declarations = [
+      ...steps.map((hex, step) => `--ds-color-${step}: ${hex};`),
+      ...(['light', 'dark'] as const).flatMap((theme) => {
+        const suffix = theme === 'dark' ? '-dark' : '';
+        const { base, hover, on, inverse } = origin[theme];
+        return [
+          `--ds-color-origin${suffix}: ${base};`,
+          `--ds-color-origin-hover${suffix}: ${hover};`,
+          `--ds-color-on-origin${suffix}: ${on};`,
+          `--ds-color-inverse${suffix}: ${inverse};`,
+        ];
+      }),
+      `--ds-color-vibrant: ${vibrant.base};`,
+      `--ds-color-vibrant-hover: ${vibrant.hover};`,
+    ];
+    return {
+      root: own.includes('neutral'),
+      css: `${selectors.join(', ')} { ${declarations.join(' ')} }`,
+    };
+  });
+  // :root first: on <html data-ds-color> the attribute has to win
+  colorRules.sort((a, b) => Number(b.root) - Number(a.root));
+
+  return `/*
+ * Colour steps, roles and materials (docs/colors.md).
+ * Generated from src/colors.ts by \`npm run colors\`. Do not edit.
+ */
+
+/* Colours: steps 0 (dark) to 14 (light), and the colour itself */
+${colorRules.map((rule) => rule.css).join('\n\n')}
+
+/* Materials: switches only, so a change of colour further down keeps the material */
+${surfaceNames
+  .map(
+    (name, index) =>
+      `${index === 0 ? ':root, ' : ''}${material(name)} { ${switches('on', surfaceNames, name)} ${switches('over', ['none', ...overlayNames], 'none')} }`,
+  )
+  .join('\n\n')}
+
+${overlayNames.map((name) => `${material(name)} { ${switches('over', ['none', ...overlayNames], name)} }`).join('\n\n')}
+
+/* Text on the colour itself belongs to the surface. Overlays keep it, also with another colour. */
+:root, ${surfaceNames.map(material).join(', ')}, [data-ds-color]:where(:not([data-ds-material])) {
+  --ds-surface-on: var(--ds-color-on-origin);
+  --ds-surface-on-dark: var(--ds-color-on-origin-dark);
+  --ds-surface-inverse: var(--ds-color-inverse);
+  --ds-surface-inverse-dark: var(--ds-color-inverse-dark);
+}
+
+/*
+ * What components and products use. Worked out again wherever colour, material or theme change.
+ * .light and .dark are needed where a build tool replaces light-dark() for older browsers.
+ */
+:root, .light, .dark, [data-ds-color], [data-ds-material] {
+  --ds-color-text: ${bySurface('text')};
+  --ds-color-accent: ${bySurface('accent')};
+  --ds-color-accent-hover: ${bySurface('accentHover')};
+  --ds-color-icon: ${bySurface('icon')};
+  --ds-surface-tint: ${bySurface('tint')};
+  --ds-surface-line: ${bySurface('line')};
+  --ds-color-bg: ${byLayer(bySurface('bg'), (name) => fade('var(--ds-surface-tint)', overlays[name].opacity))};
+  --ds-color-bg-hover: ${byLayer(bySurface('bgHover'), (name) => fade('var(--ds-surface-tint)', overlays[name].hoverOpacity))};
+  --ds-color-line: ${byLayer('var(--ds-surface-line)', (name) => (overlays[name].line ? 'var(--ds-surface-line)' : 'transparent'))};
+}
+`;
+}

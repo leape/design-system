@@ -5,11 +5,14 @@
  *   1. tokens/base.css      raw scales (zinc, red, type, space, radius)
  *   2. tokens/semantic.css  meaning: shadcn colour names light/dark, accent interface,
  *                           focus, control heights, safe area
- *   3. tokens/motion.css    motion tokens (from MDK) and motion levels via data-motion
+ *   3. tokens/color.css    colour steps, roles and materials via data-ds-color and
+ *                           data-ds-material (generated, docs/colors.md)
+ *   4. tokens/motion.css    motion tokens (from MDK) and motion levels via data-motion
  *
  * Component usage tokens (e.g. --ds-button-height) live at the top of each
  * styles/components/<name>.css file.
  */
 @import './tokens/base.css';
 @import './tokens/semantic.css';
+@import './tokens/color.css';
 @import './tokens/motion.css';

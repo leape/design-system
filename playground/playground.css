@@ -554,6 +554,25 @@ body {
  * Accent demo: product-side colours. A product defines its own palette and hands it to
  * DS components only through --ds-tone / --ds-tone-foreground (or the tone prop).
  */
+/* A box that takes its colours from data-ds-color and data-ds-material */
+.pg-tone-surface {
+  display: grid;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: var(--ds-border-width) solid var(--ds-color-line);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg);
+  color: var(--ds-color-text);
+}
+
+.pg-tone-surface p {
+  margin: 0;
+}
+
+.pg-tone-accent {
+  color: var(--ds-color-accent);
+}
+
 .pg-product-tones {
   --product-sleep: 222 62% 36%;
   --product-mood: 262 48% 42%;

@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Colour tokens: 9 colours with 15 steps each, 6 roles (`neutral`, `primary`, `info`, `success`, `warning`, `critical`)
+  and 8 materials. Set `data-ds-color` and `data-ds-material` on an element and use `--ds-color-bg`, `--ds-color-text`,
+  `--ds-color-line` and others in it. Colour and material are inherited separately. Docs in `docs/colors.md`. The
+  components and the existing tokens have not changed.
+
 ## [0.5.0] - 2027-01-02
 
 ### Added

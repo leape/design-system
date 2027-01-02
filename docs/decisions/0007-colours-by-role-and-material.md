@@ -1,0 +1,45 @@
+# 0007: Colours by role and material
+
+- Status: accepted
+- Date: 2027-01-02
+- Affects: [Colours](../colors.md), later all components
+
+## Context
+
+There were two scales, gray and red, and one accent a product could set (`--ds-tone`). A product that wanted a whole
+area in one colour had to write every token by hand for each area. HSL made this harder: the same HSL lightness is much
+lighter in yellow than in blue, so the contrast had to be checked and corrected for every single colour. `soft` Badges
+and Chips have the same problem, because they do not know what is behind them.
+
+## Decision
+
+- **Steps:** each colour has 15 steps, calculated from one value. A step is equally light in every colour, so its
+  contrast is the same too.
+- **One rule for every colour.** No colour is adjusted by hand. Light steps share a limit for how colourful they are, but
+  keep at least half of what their hue can show. Without that, yellow, green and turquoise turn grey.
+- **Roles:** components use six meanings, never the name of a colour. A product can point a role at another colour.
+- **Materials** say which step is the background, the text, the line and so on. They are independent of the colour.
+  `outline`, `soft` and `solid` are variants of a component that choose a material.
+- **Two kinds of materials:** surfaces set every colour. Overlays keep the text of the surface and only tint it, so they
+  can be read on all of them.
+- **Two surface levels,** `filled-1` and `filled-2`.
+- The CSS is calculated in advance, not in the browser.
+- The attributes have a prefix (`data-ds-color`), as products already use `data-color` for themselves.
+
+The idea of steps with equal contrast and of adaptive materials comes from the
+[DB UX Design System](https://github.com/db-ux-design-system). The calculation and the CSS are our own.
+
+## Alternatives
+
+- **Only one hue as a token, steps with `lch()` or `oklch()` in CSS:** less CSS, but the contrast is not exact. At the
+  same lightness it varied from 4.3 to 4.6 with `lch()` and from 4.5 to 5.6 with `oklch()`.
+- **One rule per colour and material:** grows with every colour. Switches in CSS need only one rule per colour and one
+  per material.
+- **A third surface level:** not needed so far.
+
+## Consequences
+
+- Products get tested contrast for any colour they enter.
+- `light-dark()` and `color-mix()` are needed: Chrome 123, Safari 17.5, Firefox 120 or newer. Build tools may replace
+  `light-dark()` for older browsers.
+- The components follow step by step. Until then the existing tokens stay as they are.
