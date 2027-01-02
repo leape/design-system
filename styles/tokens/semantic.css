@@ -104,6 +104,29 @@
   --ds-shadow-float: 0 1px 2px hsl(var(--foreground) / 0.06);
 }
 
+/* Text roles: sizes, and what differs from the base steps (docs/components/text.md) */
+:root {
+  --ds-text-display-lg: clamp(2.25rem, 1.1rem + 4vw, 4.25rem);
+  --ds-text-display-md: clamp(1.75rem, 1.25rem + 2.5vw, 2.75rem);
+  --ds-text-heading-lg: clamp(1.5rem, 1.25rem + 1.5vw, var(--ds-text-3xl));
+  --ds-text-heading-md: var(--ds-text-2xl);
+  --ds-text-heading-sm: var(--ds-text-lg);
+  --ds-text-heading-xs: var(--ds-text-base);
+  --ds-text-body-lg: var(--ds-text-lg);
+  --ds-text-body-md: var(--ds-text-base);
+  --ds-text-body-sm: var(--ds-text-sm);
+  --ds-text-label-md: var(--ds-text-sm);
+  --ds-text-label-sm: var(--ds-text-xs);
+  --ds-text-eyebrow: var(--ds-text-xs);
+  --ds-text-caption: var(--ds-text-xs);
+
+  --ds-leading-display-lg: 1.05;
+  --ds-leading-display-md: 1.1;
+  --ds-tracking-display: -0.03em;
+  --ds-tracking-heading: var(--ds-tracking-tight);
+  --ds-tracking-eyebrow: 0.06em;
+}
+
 :root {
   /* Focus ring geometry */
   --ds-focus-ring-width: 2px;

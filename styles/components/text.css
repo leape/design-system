@@ -1,0 +1,87 @@
+/*
+ * Text: one class per text role (docs/components/text.md). Sets only the type, no colour and no
+ * margins. Loaded last, so a role also works on a part of a component, e.g. a card title.
+ */
+.ds-text-display-lg,
+.ds-text-display-md {
+  font-family: var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-display);
+  text-wrap: balance;
+}
+.ds-text-display-lg {
+  font-size: var(--ds-text-display-lg);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-display-lg);
+}
+.ds-text-display-md {
+  font-size: var(--ds-text-display-md);
+  font-weight: var(--ds-weight-heading);
+  line-height: var(--ds-leading-display-md);
+}
+
+.ds-text-heading-lg,
+.ds-text-heading-md,
+.ds-text-heading-sm,
+.ds-text-heading-xs {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: var(--ds-tracking-heading);
+}
+.ds-text-heading-lg {
+  font-size: var(--ds-text-heading-lg);
+  font-weight: var(--ds-weight-heading);
+}
+.ds-text-heading-md {
+  font-size: var(--ds-text-heading-md);
+  font-weight: var(--ds-weight-heading);
+}
+.ds-text-heading-sm {
+  font-size: var(--ds-text-heading-sm);
+}
+.ds-text-heading-xs {
+  font-size: var(--ds-text-heading-xs);
+  letter-spacing: normal;
+}
+
+.ds-text-body-lg,
+.ds-text-body-md,
+.ds-text-body-sm,
+.ds-text-caption {
+  font-family: var(--ds-font-sans);
+  font-weight: var(--ds-weight-regular);
+  line-height: var(--ds-leading-normal);
+  letter-spacing: normal;
+}
+.ds-text-body-lg {
+  font-size: var(--ds-text-body-lg);
+}
+.ds-text-body-md {
+  font-size: var(--ds-text-body-md);
+}
+.ds-text-body-sm {
+  font-size: var(--ds-text-body-sm);
+}
+.ds-text-caption {
+  font-size: var(--ds-text-caption);
+}
+
+.ds-text-label-md,
+.ds-text-label-sm,
+.ds-text-eyebrow {
+  font-family: var(--ds-font-sans);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-tight);
+  letter-spacing: normal;
+}
+.ds-text-label-md {
+  font-size: var(--ds-text-label-md);
+}
+.ds-text-label-sm {
+  font-size: var(--ds-text-label-sm);
+}
+.ds-text-eyebrow {
+  font-size: var(--ds-text-eyebrow);
+  letter-spacing: var(--ds-tracking-eyebrow);
+  text-transform: uppercase;
+}

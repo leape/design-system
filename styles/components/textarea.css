@@ -14,7 +14,7 @@
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-base);
+  font-size: var(--ds-text-body-md);
   line-height: var(--ds-leading-normal);
   resize: vertical;
   transition: border-color var(--ds-duration-fast) var(--ds-ease-standard);

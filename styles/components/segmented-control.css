@@ -55,7 +55,7 @@
   background: transparent;
   color: hsl(var(--muted-foreground));
   font: inherit;
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-label-md);
   font-weight: var(--ds-weight-medium);
   line-height: var(--ds-leading-tight);
   text-align: center;

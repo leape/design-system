@@ -46,7 +46,7 @@
   color: var(--ds-toast-foreground);
   box-shadow: var(--ds-shadow-float);
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-body-sm);
   line-height: var(--ds-leading-normal);
   pointer-events: auto;
 }

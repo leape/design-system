@@ -46,7 +46,7 @@
   background: transparent;
   color: hsl(var(--muted-foreground));
   font: inherit;
-  font-size: var(--ds-text-xs);
+  font-size: var(--ds-text-label-sm);
   font-weight: var(--ds-weight-medium);
   line-height: var(--ds-leading-tight);
   text-align: center;
@@ -117,5 +117,5 @@
 }
 
 .ds-tab-bar-action:where(.ds-tab-bar--text *) {
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-label-md);
 }

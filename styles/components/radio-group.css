@@ -83,7 +83,7 @@
 .ds-radio-group-label {
   color: hsl(var(--foreground));
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-label-md);
   font-weight: var(--ds-weight-medium);
   line-height: var(--ds-leading-tight);
   cursor: pointer;

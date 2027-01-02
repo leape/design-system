@@ -24,7 +24,7 @@
   color: var(--ds-tooltip-foreground);
   box-shadow: var(--ds-shadow-float);
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-body-sm);
   font-style: normal;
   font-weight: var(--ds-weight-regular);
   line-height: var(--ds-leading-normal);

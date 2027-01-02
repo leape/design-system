@@ -25,7 +25,7 @@
   color: hsl(var(--popover-foreground));
   box-shadow: var(--ds-shadow-float);
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-base);
+  font-size: var(--ds-text-body-md);
   line-height: var(--ds-leading-normal);
 }
 .ds-dialog:where(:focus-visible) {
@@ -49,15 +49,16 @@
 }
 .ds-dialog-title {
   margin: 0;
-  font-size: var(--ds-text-lg);
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-heading-sm);
   font-weight: var(--ds-weight-semibold);
   line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-tight);
+  letter-spacing: var(--ds-tracking-heading);
 }
 .ds-dialog-description {
   margin: 0;
   color: hsl(var(--muted-foreground));
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-body-sm);
 }
 .ds-dialog-footer {
   display: flex;

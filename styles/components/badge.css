@@ -5,7 +5,7 @@
 .ds-badge {
   --ds-badge-height: var(--ds-control-xs);
   --ds-badge-padding-inline: var(--ds-space-3);
-  --ds-badge-font-size: var(--ds-text-sm);
+  --ds-badge-font-size: var(--ds-text-label-md);
   --ds-badge-border-color: transparent;
   --ds-badge-background: hsl(var(--ds-tone) / 0.12);
   --ds-badge-foreground: hsl(var(--ds-tone));

@@ -20,16 +20,17 @@
 
 .ds-card-title {
   margin: 0;
-  font-size: var(--ds-text-lg);
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-heading-sm);
   font-weight: var(--ds-weight-semibold);
   line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-tight);
+  letter-spacing: var(--ds-tracking-heading);
 }
 
 .ds-card-description {
   margin: 0;
   color: hsl(var(--muted-foreground));
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-body-sm);
   line-height: var(--ds-leading-normal);
 }
 

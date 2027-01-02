@@ -9,6 +9,7 @@ Why the design system is the way it is. Each page records one decision: its cont
 | [0003: Badge to read, Chip to press](0003-badge-and-chip.md)                                  | accepted | 2027-01-01 |
 | [0004: One height scale, separate hit area](0004-height-scale-and-hit-area.md)                | accepted | 2027-01-01 |
 | [0005: Native popover for pages without React](0005-native-popover-without-react.md)          | accepted | 2027-01-01 |
+| [0006: Text roles instead of single type steps](0006-text-roles.md)                           | accepted | 2027-01-02 |
 
 ## When to add one
 

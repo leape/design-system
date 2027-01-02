@@ -22,6 +22,7 @@ import SheetPage from './pages/sheet.js';
 import SkipLinkPage from './pages/skip-link.js';
 import SwitchPage from './pages/switch.js';
 import TabBarPage from './pages/tab-bar.js';
+import TextPage from './pages/text.js';
 import TextareaPage from './pages/textarea.js';
 import ToastPage from './pages/toast.js';
 import TooltipPage from './pages/tooltip.js';
@@ -60,6 +61,7 @@ export const pages: PlaygroundPage[] = [
   { id: 'textarea', title: 'Textarea', group: 'Forms', Component: TextareaPage },
   { id: 'select', title: 'Select', group: 'Forms', Component: SelectPage },
   { id: 'label', title: 'Label', group: 'Forms', Component: LabelPage },
+  { id: 'text', title: 'Text', group: 'Content', Component: TextPage },
   { id: 'badge', title: 'Badge', group: 'Content', Component: BadgePage },
   { id: 'card', title: 'Card', group: 'Content', Component: CardPage },
   {

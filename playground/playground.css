@@ -489,6 +489,19 @@ body {
   width: min(100%, 24rem);
 }
 
+/* Role name above its example; the role itself sets no margins */
+.pg-text-role {
+  display: grid;
+  gap: var(--ds-space-1);
+}
+.pg-text-role > code {
+  color: hsl(var(--muted-foreground));
+  font-size: var(--ds-text-xs);
+}
+.pg-demo [class*='ds-text-'] {
+  margin: 0;
+}
+
 /* Smallest distance for chips of size xs (docs/sizes.md) */
 .pg-chip-rows {
   display: flex;

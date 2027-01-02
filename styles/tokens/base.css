@@ -22,8 +22,9 @@
   --ds-red-500: 0 84.2% 60.2%;
   --ds-red-600: 0 72.2% 50.6%;
 
-  /* Typography: system font only, no web fonts */
+  /* Typography: system font only, no web fonts. Headlines can have a font of their own. */
   --ds-font-sans: ui-sans-serif, system-ui, sans-serif;
+  --ds-font-display: var(--ds-font-sans);
   --ds-text-xs: 0.75rem;
   --ds-text-sm: 0.875rem;
   --ds-text-base: 1rem;
@@ -35,6 +36,7 @@
   --ds-weight-medium: 500;
   --ds-weight-semibold: 600;
   --ds-weight-heading: 650;
+  --ds-weight-bold: 700;
   --ds-leading-tight: 1.2;
   --ds-leading-normal: 1.5;
   --ds-tracking-tight: -0.025em;

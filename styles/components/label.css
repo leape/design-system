@@ -1,6 +1,6 @@
 /* Label: text label for a form control */
 .ds-label {
-  --ds-label-font-size: var(--ds-text-sm);
+  --ds-label-font-size: var(--ds-text-label-md);
 
   color: hsl(var(--foreground));
   font-family: var(--ds-font-sans);

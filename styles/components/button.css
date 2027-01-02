@@ -2,7 +2,7 @@
 .ds-button {
   --ds-button-height: var(--ds-control-md);
   --ds-button-padding-inline: var(--ds-space-4);
-  --ds-button-font-size: var(--ds-text-sm);
+  --ds-button-font-size: var(--ds-text-label-md);
   --ds-button-icon-size: 1rem;
   --ds-button-radius: var(--ds-radius-md);
   --ds-button-background: hsl(var(--primary));

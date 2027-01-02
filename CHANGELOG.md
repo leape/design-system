@@ -16,9 +16,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   with CSS anchor positioning. Works without a script; older browsers show it centred.
 - Popover: `openOnHover` also opens it while the mouse is over the trigger, a click keeps it open. For markup without
   React: `data-popover-hover` and `hoverPopovers` from `@leape/design-system/dom/popover`.
+- Text roles (`.ds-text-*` and `--ds-text-*`): 13 roles from `display-lg` to `caption` that set font, size, weight, line
+  height and letter spacing together. Docs in `docs/components/text.md`.
+- `--ds-font-display`: font for headings and the titles of Card, Dialog and Sheet, the system font by default.
+- `--ds-weight-bold` (700).
 
 ### Changed
 
+- The titles of Card, Dialog and Sheet set their font. If your product gives `h2` or `h3` its own font, set
+  `--ds-font-display` to it as well, or these titles fall back to the system font.
 - All optional props accept `undefined`, so products with `exactOptionalPropertyTypes` can pass values that may be
   missing.
 - Docs: the contrast an accent needs for `soft` Badges and Chips, `soft` on coloured surfaces, and when to set a smaller

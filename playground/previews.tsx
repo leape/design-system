@@ -53,6 +53,12 @@ export const previews: Record<string, ReactNode> = {
       </IconButton>
     </>
   ),
+  text: (
+    <div className="pg-stack">
+      <span className="ds-text-heading-md">Heading</span>
+      <span className="ds-text-body-sm">Body text</span>
+    </div>
+  ),
   field: (
     <Field label="Email" error="Enter a valid email address.">
       <Input defaultValue="ada@" />

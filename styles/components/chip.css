@@ -6,7 +6,7 @@
 .ds-chip {
   --ds-chip-height: var(--ds-control-sm);
   --ds-chip-padding-inline: var(--ds-space-3);
-  --ds-chip-font-size: var(--ds-text-sm);
+  --ds-chip-font-size: var(--ds-text-label-md);
   --ds-chip-border-width: var(--ds-border-width);
   --ds-chip-border-color: hsl(var(--ds-tone));
   --ds-chip-background: hsl(var(--background));

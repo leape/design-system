@@ -75,7 +75,7 @@ All components accept `className` (merged with the `ds-*` classes) and `ref` (Re
 Components rendering a single element offer `asChild` where it is useful (for example a `Button` that
 renders a router link).
 
-Some components also work without React, as markup with the `ds-*` classes (Badge, Link, Loader, Popover, Select, SkipLink, Tooltip). Some have
+Some components also work without React, as markup with the `ds-*` classes (Badge, Link, Loader, Popover, Select, SkipLink, Text, Tooltip). Some have
 framework-free helpers under `@leape/design-system/dom/*`, for example
 `import { dismissableTooltips } from '@leape/design-system/dom/tooltip';`.
 
@@ -145,6 +145,7 @@ native `<select>` for the same reason.
 | [Textarea](docs/components/textarea.md)                  | Multi-line text field                              |
 | [Select](docs/components/select.md)                      | Choice of one option from a list, native control   |
 | [Label](docs/components/label.md)                        | Form label                                         |
+| [Text](docs/components/text.md)                          | Text roles from display to caption, CSS only       |
 | [Badge](docs/components/badge.md)                        | Static label, only read, optionally numbered       |
 | [Card](docs/components/card.md)                          | Surface with header, content and footer parts      |
 | [VisuallyHidden](docs/components/visually-hidden.md)     | Content for assistive technology only              |
@@ -203,7 +204,7 @@ The package exports `./ui/*` and `./dom/*` cover new components automatically.
 1. `styles/tokens/base.css`: raw colour scales (gray, red) and the type, space and radius scales.
    Components never use the raw colour steps directly.
 2. `styles/tokens/semantic.css`: meaning (shadcn names such as `--background`, `--primary`, as HSL
-   channels), light and dark, accent interface, focus, control heights, hit area, shadows, safe area, layers.
+   channels), light and dark, accent interface, text roles, focus, control heights, hit area, shadows, safe area, layers.
 3. `styles/tokens/motion.css`: durations, easings, reveal values and the `data-motion` levels.
 4. Component usage tokens (`--ds-button-height`, `--ds-chip-border-color`, …) at the top of each
    component partial, derived from semantic and motion tokens. Products can override them per
@@ -222,6 +223,11 @@ themed element itself or on an element inside it (for example `.dark .mood { …
 `size` has the same names and heights in every component. The scale, the hit areas on touch devices and how to add
 a step are described in [docs/sizes.md](docs/sizes.md). The package contains `docs/`, so the pages for the installed
 version are in `node_modules/@leape/design-system/docs/`.
+
+### Text
+
+Components take their type from the text roles (`--ds-text-body-sm`, `--ds-text-label-md`, …), not from the base steps.
+The roles and when to use which are in [docs/components/text.md](docs/components/text.md).
 
 ### Decisions
 

@@ -10,7 +10,7 @@
   /* No `gap`: the status area stays in place while it is empty */
   min-width: 0;
   font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-sm);
+  font-size: var(--ds-text-body-sm);
   line-height: var(--ds-leading-normal);
 }
 

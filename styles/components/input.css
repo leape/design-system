@@ -15,7 +15,7 @@
   color: hsl(var(--foreground));
   font-family: var(--ds-font-sans);
   /* 1rem keeps iOS from zooming into the field */
-  font-size: var(--ds-text-base);
+  font-size: var(--ds-text-body-md);
   line-height: var(--ds-leading-normal);
   transition: border-color var(--ds-duration-fast) var(--ds-ease-standard);
 }
